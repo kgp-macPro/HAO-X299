@@ -1,0 +1,7 @@
+Golden Gate 26B131 under QEMU/HVF; successful offline setup.
+
+FileVault is Off.
+|   APFS Volume Disk (Role):   disk1s1 (Data)
+|   FileVault:                 No
+|   APFS Volume Disk (Role):   disk1s2 (System)
+|   FileVault:                 No

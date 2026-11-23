@@ -1,0 +1,86 @@
+{
+  "codeid_carrier": {
+    "sha256": "09790685b69650f494ab82c3b7d610b00354a121ac722e26a62ff71d31abe48e",
+    "upstream_sha256": "16120d970182b199587ceb963fe718d907eca038826126097e18a30db7e7cb7d",
+    "exact": false,
+    "project_relative_path": "build/intel-local-shims/artifacts/codeid-carrier-20261121-023c4fa97ad4"
+  },
+  "display_state_shim": {
+    "sha256": "13894225cce47b695e13018d674c8be48aaf8936bb859e3d66e6d8b449bd007a",
+    "upstream_sha256": "187c53cd08ac6ab27ece99fb1fdd8d154e7153b5d85f7e0dffdc0ba876c8d636",
+    "exact": false,
+    "project_relative_path": "build/intel-local-shims/artifacts/display-state/dss_shim.dylib"
+  },
+  "windowserver_filter_shim": {
+    "sha256": "4484485ee2977b3843be8fad1917d3f44c72be256ddbf43ff768cdd74d270746",
+    "upstream_sha256": "6cc11d3b15a93ef971448dd6bcfdecc23b3775d2573fc6a9d639cdf6e4653cf0",
+    "exact": false,
+    "project_relative_path": "build/intel-local-shims/artifacts/windowserver-filter-26B131-20261121-4484485ee297/windowserver_filter.dylib"
+  },
+  "corespotlight_compat_shim": {
+    "sha256": "d95d380dcbcfc9c8c4ef5676433a216fbaf99ac71d3c4d6875b68e4ddff20bfa",
+    "upstream_sha256": "7f7f5fcc7a732a7bcc04401ce8adf8361f15d6d41c64ab7b078ccbdb8e509200",
+    "exact": false,
+    "project_relative_path": "build/intel-local-shims/artifacts/corespotlight-compat-26A428-20261121-d95d380dcbcf/corespotlight_compat.dylib"
+  },
+  "intel_commpage_abi": {
+    "sha256": "9e389c17303fd438746e5e15b5c2853292f704b0c10f3cca3775cc9427f54d15",
+    "upstream_sha256": "9e389c17303fd438746e5e15b5c2853292f704b0c10f3cca3775cc9427f54d15",
+    "exact": true,
+    "project_relative_path": "build/intel-commpage-x299/build/commpage_abi.hpp"
+  },
+  "kernel_repair_efi": {
+    "sha256": "11bf65cd71c5cee22ccaeac77f5e3b8a4f047a582693e3e9d9224836a399b1a4",
+    "upstream_sha256": "acc92dff3821f849e34d244a639a385ff77c20c29fd9b27dfb48b87f42f21d38",
+    "exact": false,
+    "project_relative_path": "build/intel-kernel-repairs-x299"
+  },
+  "kernel_repair_binding": {
+    "sha256": "b1b29b414c0c6bc3e1950c0c471caf4505cd69511f9b8277683bb84f8f9756f6",
+    "upstream_sha256": "8f87fb25bae662e55c64789a1410438ff84c105ec5e73eed68086f7e046c6c5d",
+    "exact": false,
+    "project_relative_path": "build/intel-kernel-binding-x299"
+  },
+  "tahoe_native_donors": {
+    "sha256": "17d2cd6e385d9b4bd887f58a2d5ba6e2adf3e7773034bd8c308d1fce477576a7",
+    "upstream_sha256": "b29646a7bd3ece9ae72213911848a7012f5eae72fa7e05b1c3454c74619b547b",
+    "exact": false,
+    "project_relative_path": "build/intel-x299-donor-roles/native"
+  },
+  "tahoe_extensions_donors": {
+    "sha256": "a6f3cc6e391637bcae36bcd11d70191d2758b67e3f4e4ff4ffc380569f5c710d",
+    "upstream_sha256": "e0b2c6cf2180a8614d914114d4413ee4a8e0ebf6b19850a1d01ce922fb0a8595",
+    "exact": false,
+    "project_relative_path": "build/intel-x299-donor-roles/x299-extensions"
+  },
+  "tahoe_driverkit_donors": {
+    "sha256": "2d8f0993f870a0d6594e1fbd53d8dd045e99911051e79dbf2392614e7764e31f",
+    "upstream_sha256": "2d8f0993f870a0d6594e1fbd53d8dd045e99911051e79dbf2392614e7764e31f",
+    "exact": true,
+    "project_relative_path": "build/intel-x299-donor-roles/driverkit"
+  },
+  "tahoe_boot_donors": {
+    "sha256": "90ca020418ffa892225e7e175dbaf8868984604bae5d986b259a6cae5a7e5f40",
+    "upstream_sha256": "02a2dd2a6f8d15f2d3bd8b812180e3893e5b224ccdb85230a004f7932932a794",
+    "exact": false,
+    "project_relative_path": "build/intel-x299-donor-roles/boot"
+  },
+  "tahoe_recovery_donors": {
+    "sha256": "2cc8d4aa0ff2a49a126aabf7c45cf150c2a3df0270752b3b0f66073043484425",
+    "upstream_sha256": "7e0517e90b972d1d60267359901092082cf43e53e4e54ac07c27b30fb6e330a8",
+    "exact": false,
+    "project_relative_path": "build/intel-x299-donor-roles/recovery"
+  },
+  "hao_runtime": {
+    "sha256": "7ebd3912bf1ab7be68dd0277ddfceb21f794986425e71a65e14264085e1ef7df",
+    "upstream_sha256": "a9fff2dada2fde376028c86a11c66a406fa1fa42aafda5bc1e2b900e40896bdc",
+    "exact": false,
+    "project_relative_path": "build/intel-runtime-full-x299"
+  },
+  "corewifi_compat": {
+    "sha256": "9ba1cc660485d9470f41a61fb613564e5f4b005e815c819018c492501e1270bb",
+    "upstream_sha256": "ce944f715e31d8eec567f811c2b903be3bdb99b8a870bccb63b5a3b5b67c708b",
+    "exact": false,
+    "project_relative_path": "build/intel-x299-corewifi/artifacts/corewifi-compat-26B131-20261121-9ba1cc660485/corewifi_compat.dylib"
+  }
+}

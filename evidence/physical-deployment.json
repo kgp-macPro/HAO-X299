@@ -1,0 +1,16 @@
+{
+  "drive_model": "Samsung SSD 970 PRO 1TB",
+  "build": "26B131",
+  "image_bytes": 85899345920,
+  "source_prefix_sha256": "d3748862c4d923d4dc0ef6852d4256909c820b2655bdcf7659a583dbe7e8d1c3",
+  "gpt_and_apfs_validated": true,
+  "apfs_container_bytes_after_resize": 1023999787008,
+  "efi_file_count": 701,
+  "collection_sha256": {
+    "Boot": "cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d",
+    "System": "5853c29a5b1c632f936a11472b274fda5e369bec512f20bb70f0c4d87e64664a"
+  },
+  "startup_snapshot_verified": true,
+  "live_native_boot_confirmed": true,
+  "native_status_evidence": "physical-x299-metal-readback.txt"
+}

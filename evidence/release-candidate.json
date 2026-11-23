@@ -1,0 +1,14 @@
+{
+  "original_image_sha256": "db8b9ada687e0486d766841e74ab8ef310217d223885a1af1bbadce441a54643",
+  "boot_kc_sha256": "cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d",
+  "derivative": "HAO-X299-26B131-APFS-AVX2-test.img",
+  "changed_esp_files": [
+    "EFI/OC/config.plist",
+    "EFI/OC/Drivers/apfs_aligned.efi",
+    "EFI/BOOT/.contentVisibility"
+  ],
+  "driver_sha256": "b671a487460b26bc5db0f7f3e7149d40f0c0c53a9e42930ba9081286d178162d",
+  "source_tahoe_installer_sha256": "3d9551b7a18c1fa2f86e7002a132ec3db34d7915fa842cb1e890480b51be4ef3",
+  "cryptexfixup_force_avx": true,
+  "validated_esp_files": 701
+}

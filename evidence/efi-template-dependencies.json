@@ -1,0 +1,276 @@
+{
+  "opencore_version": "1.0.5",
+  "configuration_sha256": "d4ef587ca48082f0a645452d6549cd3544871c31137b7452432431ddbc4c3fce",
+  "acpi": [
+    {
+      "path": "DMAR.aml",
+      "enabled": false
+    },
+    {
+      "path": "SSDT-DTPG.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-XHCI-XHC1-XHC2.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-EC-RTC0.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-PLUG.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-USBX.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-ANS.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-ETH.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-HDEF.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-PMCR.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-SAT1.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-Slot1-Slot3-PC02-BR2A-SL05-RadeonVII-HDAU-ARPT.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-Slot1-Slot3-PC02-BR2A-SL05-RadeonVII-HDAU.aml",
+      "enabled": false
+    },
+    {
+      "path": "SSDT-X299-Slot1-Slot3-PC02-BR2A-SL05-RX6800XT-HDAU-ARPT.aml",
+      "enabled": false
+    },
+    {
+      "path": "SSDT-X299-RadeonVII.aml",
+      "enabled": false
+    },
+    {
+      "path": "SSDT-X299-Slot5-PC01-BR1A-SL01-ANS3.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-X299-THSS.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-TB3-HackinDROM.aml",
+      "enabled": true
+    },
+    {
+      "path": "SSDT-GPRW-COMPLETE.aml",
+      "enabled": false
+    },
+    {
+      "path": "SSDT-BTWAKE.aml",
+      "enabled": false
+    }
+  ],
+  "kexts": [
+    {
+      "path": "Lilu.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "SimpleBCM.kext",
+      "enabled": false,
+      "min_kernel": "25.0.0",
+      "max_kernel": "25.99.99"
+    },
+    {
+      "path": "AppleALC.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "SimpleHDA.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "AirportBrcmFixup.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "AirportBrcmFixup.kext/Contents/PlugIns/AirPortBrcmNIC_Injector.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "WhateverGreen.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "VirtualSMC.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "SMCProcessor.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "SMCSuperIO.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "SMCRadeonSensors.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "CpuTscSync.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "RTCMemoryFixup.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "IntelLucy.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "USBMap.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "AGPMEnabler.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "RadeonBoost.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "RestrictEvents.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "X299SageSATA.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "ASMedia.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "AdvancedMap.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "LGUltraWide.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "HibernationFixup.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "CryptexFixup.kext",
+      "enabled": true,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "FeatureUnlock.kext",
+      "enabled": false,
+      "min_kernel": "",
+      "max_kernel": ""
+    },
+    {
+      "path": "IntelCommpage.kext",
+      "enabled": true,
+      "min_kernel": "27.0.0",
+      "max_kernel": "27.99.99"
+    },
+    {
+      "path": "HaoExec.kext",
+      "enabled": true,
+      "min_kernel": "27.0.0",
+      "max_kernel": "27.99.99"
+    }
+  ],
+  "drivers": [
+    {
+      "path": "OpenCanopy.efi",
+      "enabled": true
+    },
+    {
+      "path": "OpenRuntime.efi",
+      "enabled": true
+    },
+    {
+      "path": "HfsPlus.efi",
+      "enabled": true
+    },
+    {
+      "path": "ResetNvramEntry.efi",
+      "enabled": false
+    },
+    {
+      "path": "apfs_aligned.efi",
+      "enabled": true
+    }
+  ],
+  "open_core": [
+    "EFI/BOOT/BOOTx64.efi",
+    "EFI/OC/OpenCore.efi"
+  ]
+}

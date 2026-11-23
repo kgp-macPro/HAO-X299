@@ -1,0 +1,87 @@
+# Intel-only build for 26B131
+
+| Input | Tested pin |
+| --- | --- |
+| HAO Patcher | `b3367205d7244fb4289a186cb487fea3f3a40235` |
+| HAO Runtime | `5a7d3fc49758f1555042a5a6f0fb6523a56b124b` |
+| Golden Gate target | macOS `27.2.1`, `26B131`, Darwin `27.2.0` |
+| Intel Tahoe host, recovery and donors | macOS `26.7.3`, `25G342` |
+| Donor KDK | Matching Apple `25G342` KDK |
+| QEMU | `11.1.3`, x86_64 with Apple's Hypervisor.framework and OVMF |
+| OpenCore | `1.0.5` |
+
+## Set up the source
+
+Use this kit as the working directory. Keep the upstream pins separate from the patched build tree. The following commands clone both sources, verify the patch and print the X299 recipe and input plan. They require Git and Python 3.14.
+
+```sh
+kit="$(pwd -P)"
+mkdir -p upstream build tmp
+git clone https://github.com/lythka/hao-patcher.git upstream/hao-patcher
+git -C upstream/hao-patcher checkout --detach b3367205d7244fb4289a186cb487fea3f3a40235
+git clone https://github.com/lythka/hao-runtime.git upstream/hao-runtime
+git -C upstream/hao-runtime checkout --detach 5a7d3fc49758f1555042a5a6f0fb6523a56b124b
+git clone --no-hardlinks upstream/hao-patcher build/intel-stage-source
+git -C build/intel-stage-source checkout --detach b3367205d7244fb4289a186cb487fea3f3a40235
+git -C build/intel-stage-source apply --check "$kit/patches/0001-hao-patcher-x299-local.patch"
+git -C build/intel-stage-source apply "$kit/patches/0001-hao-patcher-x299-local.patch"
+(
+  cd build/intel-stage-source
+  python3.14 -I pipeline/patches.py plan pipeline/sets/x299.txt pipeline/targets/x299.json 26B131/25G342 \
+    --locks pipeline/inputs/golden/26B131:pipeline/inputs/25G342:pipeline/inputs/common
+)
+```
+
+The [pinned HAO build guide](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/building.md) describes the upstream maintainers' VM flow. Use its [input manifest and producers](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/inputs.md) to acquire the inputs for this Intel flow. Obtain the matching KDK from Apple Developer and verify its build identity. Use `tools/tahoe-donors` for the donor roles. The Tahoe installer used here has SHA-256 `3d9551b7a18c1fa2f86e7002a132ec3db34d7915fa842cb1e890480b51be4ef3`.
+
+## Produce and register the X299 inputs
+
+1. Extract local Tahoe native, extensions, boot, DriverKit and Recovery donor roles. Register the matching x86_64 BaseSystem, KDK and rebuilt local KernelCollectionBuilder. The Tahoe extensions role includes the Vega 20 overlay. Build its userspace files using the Tahoe cache and preserve their paths and hashes. [Vega providers and collection fingerprints](../evidence/collection-binding.json)
+2. Build the HAO Runtime bootstrap on Intel, its two mandatory platform stubs, and the complete stub and trust scans. Use a private APFS work volume with ownership enabled and parent permissions that satisfy the Runtime producer. Preserve the local payload manifest and use its actual SHA-256. The tested lock hash is `7ebd3912bf1ab7be68dd0277ddfceb21f794986425e71a65e14264085e1ef7df`. The payload contained 2,905 files and 963 verified stub identities. The canonical asset returned HTTP 404 during the build. The experiment used its own variant without the external interface units, prebuilt ABI thunks or Swift async provider. AOT cache generation was outside the tested assembly. Apps that need those components remain unverified.
+3. Build HAO's CodeID carrier, display state, WindowServer and CoreSpotlight adapters with the local Intel SDK. Build the HAO CoreWiFi compatibility input through the pinned recipe. Wi-Fi device support is a separate test. Register local output hashes in the X299 lock rows. [Observed input variants](../evidence/input-variants.json)
+4. Build the private board EFI with the files in the [EFI dependency list](../evidence/efi-template-dependencies.json). Use the [configuration template](../efi/README.md) and fill in your local values in the private copy. Place the completed tree in `efi/test/EFI`. Register it from the repository root with:
+
+   ```sh
+   python3.14 -B sources/configure-intel-x299-kit.py efi/test \
+     --ocvalidate cache/OpenCore-1.0.5/ocvalidate
+   ```
+
+The X299 patch records the hashes and lock layout of the measured build. Point each local row at your actual output and hash it with HAO's lock rules before staging. The supplied [input registrar](../sources/register-intel-x299-inputs.py) regenerates the donor, shim and runtime rows for the layout below. Rebuild the Tahoe KernelCollectionBuilder and firmlink tool using the pinned HAO producers and update their lock rows to match your files. Required source trees, including the patched Patcher and local EFI directories, are laid out relative to this kit.
+
+| Local path | Contents |
+| --- | --- |
+| `build/intel-x299-donor-roles/` | `native`, `extensions`, `boot`, `driverkit`, `recovery` from Tahoe `25G342` |
+| `build/vega20-overlay-25G342/` | `manifest.json` and `root/System/Library/Extensions/` with the [expected Vega bundle roles](../evidence/vega20-overlay-sha256.json) |
+| `build/intel-local-shims/artifacts/` | Locally compiled CodeID, display-state, WindowServer and CoreSpotlight artifacts |
+| `build/intel-commpage-x299/build/commpage_abi.hpp` | IntelCommpage ABI header from the HAO producer |
+| `build/intel-kernel-repairs-x299/`, `build/intel-kernel-binding-x299/` | Locally compiled repair EFI and kernel binding |
+| `build/intel-runtime-full-x299/` | Complete local Runtime variant with `payload-manifest.json` |
+| `build/intel-x299-corewifi/artifacts/` | A single built `corewifi_compat.dylib` from the patched recipe |
+| `build/intel-runtime-full-work/runtime-exit` | Runtime producer exit status, `0` for success |
+| `cache/OpenCore-1.0.5/ocvalidate`, `downloads/OpenCore-1.0.5-DEBUG.zip` | OpenCore 1.0.5 validator and debug package, supplied locally |
+
+The paths and producer identities in the [variant ledger](../evidence/input-variants.json) and [source patch](../patches/0001-hao-patcher-x299-local.patch) describe the observed layout. Use the [pinned Runtime build guide](https://github.com/lythka/hao-runtime/blob/5a7d3fc49758f1555042a5a6f0fb6523a56b124b/README.md) for the runtime, launcher, generator, stubs and payload build. Source preparation and output verification are supported by this kit. An independent full rebuild of the local Runtime variant and every donor on a fresh machine remains unverified.
+
+## Assemble and verify
+
+Prepare two file-backed APFS disks with the [media tool](../sources/prepare-intel-assembly-media.py). It targets newly created virtual files. The kit stays mounted until staging. Supply your validated Intel `HAOBOOT` Tahoe Recovery image, the x86_64 QEMU/HVF build with OVMF and the local VM security probes required by the [Recovery launcher](../sources/intel-recovery-console.py). The launcher's paths describe the tested local layout. You can also use your own QEMU frontend with the prepared kit and work images.
+
+```sh
+python3.14 -B sources/prepare-intel-assembly-media.py
+sources/stage-and-boot.sh --stage-only
+```
+
+The staging script checks the kit volume UUID, runs the HAO `golden-run` staging entry point and generates `assemble.sh` with the exact kit and work volume UUIDs. Attach the staged kit as read-only or snapshot-backed media and the work image as a writable virtual disk. In the Tahoe Recovery shell in that VM run:
+
+```sh
+/bin/sh /Volumes/HAOX299KIT/assemble.sh
+cat /Volumes/HAOX299WORK/assembly.exit
+```
+
+The guest must be x86_64 Recovery `25G342`, have EUID 0, honor ownership on the work mount, and meet the filesystem SIP and AMFI preconditions of the pinned HAO assembly. The tested guest used `amfi=0x80`. A deliberately corrupted signature was rejected in the separate control. The Tahoe host kept its security settings.
+
+Before linking, check that the staged kext tree is `root:wheel` and that bundle permissions and executable files match the staging record. The guest links the BootKC and SystemKC in order with Tahoe's `kmutil create -a x86_64`. Correcting ownership changed the diagnostic from one BootKC member to 203 BootKC and 173 SystemKC members. Adding the Tahoe `KextExcludeList` alone left the kernel-only case unchanged.
+
+The end-link changes the offsets that the boot patches and IntelCommpage table depend on. Let the pinned HAO binder regenerate them against the BootKC in the new image, stamp HaoExec and validate the resulting EFI. Compare the two collections, their member lists, the System/Data group, Preboot, Recovery, root snapshot, three runtime binaries, the Vega overlay and the ESP to your recorded output. Build the release boot candidate using the matching Tahoe `apfs_aligned.efi` and APFS `GlobalConnect`. Keep `-crypt_force_avx` for the AVX2 CryptexFixup path. The MacPro7,1 X299 configuration retains its physical Booter quirks.
+
+The QEMU test used a virtual NVMe without SATA, Standard VGA, a VM-only MCE reporter disabler and eight OVMF-specific Booter changes. Keep that test on its own copy. The published EFI template does not contain the VM-only settings or a Darwin-27 FileVault patch. The [release candidate record](../evidence/release-candidate.json) describes the three ESP changes after assembly. Reproduction from a second clean machine remains unverified.

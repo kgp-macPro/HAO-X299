@@ -1,0 +1,718 @@
+diff --git a/patches/golden-gate-userspace/src/corewifi/make b/patches/golden-gate-userspace/src/corewifi/make
+index cd89032..b918f4b 100755
+--- a/patches/golden-gate-userspace/src/corewifi/make
++++ b/patches/golden-gate-userspace/src/corewifi/make
+@@ -203,7 +203,7 @@ def main(args):
+                                       if e['path'] == f'{DONOR}/{LEAF}'):
+         sys.exit(f'{tahoe_dir/LEAF}: differs from its donor manifest')
+     sources = {str(p.relative_to(TOP)): sha256(p) for p in sorted(HERE.iterdir()) if p.is_file()}
+-    for helper in (COVERAGE, COVERAGE.parent/'methods.py'):
++    for helper in (COVERAGE, COVERAGE.parent/'methods.py', COVERAGE.parent/'arch_output.py'):
+         sources[str(helper.relative_to(TOP))] = sha256(helper)
+     sources['tools/cache-dylib/dsc.py' if DSC.resolve() == (TOP/'tools'/'cache-dylib').resolve() else str(DSC/'dsc.py')] = \
+         sha256(DSC/'dsc.py')
+diff --git a/patches/golden-gate-userspace/src/io80211/coverage.py b/patches/golden-gate-userspace/src/io80211/coverage.py
+index 5a353a0..294e8d4 100644
+--- a/patches/golden-gate-userspace/src/io80211/coverage.py
++++ b/patches/golden-gate-userspace/src/io80211/coverage.py
+@@ -15,11 +15,11 @@ its errors join this check's.
+ Host tools: ipsw (dyld patches, dyld extract, dyld macho, macho info), xcrun dyld_info, otool, nm."""
+ from pathlib import Path
+ import re
+-import subprocess
+ import sys
+ import tempfile
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
++from arch_output import run_arch_tool
+ import methods  # noqa: E402
+ 
+ LEAF = 'IO80211'
+@@ -31,7 +31,7 @@ MACHO = (b'\xcf\xfa\xed\xfe', b'\xca\xfe\xba\xbe', b'\xca\xfe\xba\xbf')
+ 
+ 
+ def out(*args):
+-    return subprocess.run(list(map(str, args)), check=True, capture_output=True, text=True).stdout
++    return run_arch_tool(args, check=True, capture_output=True, text=True).stdout
+ 
+ 
+ def exports(path):
+diff --git a/patches/golden-gate-userspace/src/io80211/methods.py b/patches/golden-gate-userspace/src/io80211/methods.py
+index 2bda8de..f48a9da 100644
+--- a/patches/golden-gate-userspace/src/io80211/methods.py
++++ b/patches/golden-gate-userspace/src/io80211/methods.py
+@@ -34,7 +34,7 @@ name selectors relative to that cache's selector base), with the selectors clien
+ Host tools: ipsw (dyld macho/imports/patches, macho info), xcrun dyld_info."""
+ from pathlib import Path
+ import re
+-import subprocess
++from arch_output import run_arch_tool
+ 
+ NSOBJECT_IMAGES = ('libobjc.A.dylib', 'CoreFoundation', 'Foundation')
+ CACHE = 'shared cache'
+@@ -45,7 +45,7 @@ CLASS_SYMBOL = re.compile(r'^_OBJC_CLASS_\$_(\S+)$')
+ 
+ 
+ def out(*args):
+-    return subprocess.run(list(map(str, args)), capture_output=True).stdout.decode('utf-8', 'replace')
++    return run_arch_tool(args, capture_output=True).stdout.decode('utf-8', 'replace')
+ 
+ 
+ def parse_classes(text):
+diff --git a/pipeline/golden-run b/pipeline/golden-run
+index 4591276..171c09e 100755
+--- a/pipeline/golden-run
++++ b/pipeline/golden-run
+@@ -512,7 +512,7 @@ def run(recipe_path, repository, work=None, record=None, base=None, timeout=1440
+             shutil.copy2(share/'optional.json',record/'optional.json')
+             opencore_row=opencore_row_of(recipe)
+             # base qemu_reference: the ESP's base tree is the qemu_reference_efi row
+-            reference_row='qemu_reference_efi' if efi_build.get('base')=='qemu_reference' else None
++            reference_row={'qemu_reference': 'qemu_reference_efi', 'x299_reference': 'x299_reference_efi'}.get(efi_build.get('base'))
+             used_rows=set(recipe['inputs'].values()) | {'kdk','python_arm64','python_x86_64','python_site','fl',opencore_row}
+             if reference_row:used_rows.add(reference_row)
+             for line in (share/'patches.txt').read_text().splitlines():
+diff --git a/pipeline/inputs/25G342/corespotlight_compat_shim b/pipeline/inputs/25G342/corespotlight_compat_shim
+index 00ba72c..c1c58f5 100644
+--- a/pipeline/inputs/25G342/corespotlight_compat_shim
++++ b/pipeline/inputs/25G342/corespotlight_compat_shim
+@@ -1,2 +1,2 @@
+-# CoreSpotlight compatibility dylib made by patches/golden-gate-corespotlight-compat/make.
+-7f7f5fcc7a732a7bcc04401ce8adf8361f15d6d41c64ab7b078ccbdb8e509200 store/artifacts/corespotlight-compat-26A428-20261106-7f7f5fcc7a73/corespotlight_compat.dylib
++# Local X299 build. Canonical SHA-256 7f7f5fcc7a732a7bcc04401ce8adf8361f15d6d41c64ab7b078ccbdb8e509200 retained in upstream.
++d95d380dcbcfc9c8c4ef5676433a216fbaf99ac71d3c4d6875b68e4ddff20bfa ../intel-local-shims/artifacts/corespotlight-compat-26A428-20261121-d95d380dcbcf/corespotlight_compat.dylib
+diff --git a/pipeline/inputs/25G342/tahoe_kc_builder b/pipeline/inputs/25G342/tahoe_kc_builder
+index b85d0a7..440ef93 100644
+--- a/pipeline/inputs/25G342/tahoe_kc_builder
++++ b/pipeline/inputs/25G342/tahoe_kc_builder
+@@ -1,5 +1,2 @@
+-# Tahoe 26.7.3 (25G342) /usr/lib/libKernelCollectionBuilder.dylib (x86_64h), cut out of its OS cryptex shared cache
+-# (row tahoe_os_cache_x86_64h) by pipeline/unpack/kc-builder at 93a3b5bc with a private cache-dylib extractor r7 (9d554a3),
+-# signed ad hoc, check.py 0 errors; build.json and extraction.json beside it. darwin27-kernel's kmutil loads it on an
+-# Intel host, where the running system's builder (Golden Gate's) refuses x86_64.
+-a8653d9b46c5fb90bca8625565558406549f3097d171c566ccb23ff0ba3c69ef store/artifacts/tahoe-kc-builder-25G342-93a3b5bc/libKernelCollectionBuilder.dylib
++# Own X299 variant matched against native Tahoe kmutil on the same image. Original pin remains in upstream.
++40c59e47b869f8249be6bdf5b853e7f4eaf92b6c706725783ddc585de8720a98 store/artifacts/tahoe-kc-builder-25G342-x299-local/libKernelCollectionBuilder.dylib
+diff --git a/pipeline/inputs/common/codeid_carrier b/pipeline/inputs/common/codeid_carrier
+index a9d267d..57b6b6f 100644
+--- a/pipeline/inputs/common/codeid_carrier
++++ b/pipeline/inputs/common/codeid_carrier
+@@ -1,5 +1,3 @@
+-# Code identity carrier objects made by patches/golden-gate-userspace/src/codeid/make: carrier.o and libhao_codeid.a from
+-# hao-runtime 33a0a04 (code-identity sources identical to 53d26c3); build.json pins every hash. Planned against the 26A428
+-# and 26B131 x86_64 caches.
++# Local X299 build. Canonical SHA-256 16120d970182b199587ceb963fe718d907eca038826126097e18a30db7e7cb7d retained in upstream.
+ # hash: without build.json  # build.json has no date or cache plan and names the producer's commit (ae09c83d), so a rebuild matches it
+-16120d970182b199587ceb963fe718d907eca038826126097e18a30db7e7cb7d store/artifacts/codeid-carrier-20261117-002baf5f2e03-ae09c83d
++09790685b69650f494ab82c3b7d610b00354a121ac722e26a62ff71d31abe48e ../intel-local-shims/artifacts/codeid-carrier-20261121-023c4fa97ad4
+diff --git a/pipeline/inputs/common/fl b/pipeline/inputs/common/fl
+index 0a3829d..c673239 100644
+--- a/pipeline/inputs/common/fl
++++ b/pipeline/inputs/common/fl
+@@ -1,3 +1,2 @@
+-# Builder-VM firmlink tool built from pipeline/unpack/pristine-tools by build-fl at 53815151 (signed with its entitlement).
+-# Same code and data as the earlier store/inputs/pristine-tools/fl (3fa90beb...); only the UUID, the ld 27106.1 and SDK 27.2 stamps, libSystem's recorded current version and the ad hoc signature differ.
+-b4fb876f0d60f5f63c274fa9115be1196575b0f5f1037fa94b23f53ca8f7140e store/artifacts/fl-53815151/fl
++# X299 local Xcode 26.5 variant. Canonical pin retained in upstream and original staging checkout.
++8c40ed1edb2d7adc5ecd3d23f25e1696100ae90b90f27cf78157aca5fd3277fd store/artifacts/fl-x299-xcode26.5/fl
+diff --git a/pipeline/inputs/golden/26B131/corewifi_compat b/pipeline/inputs/golden/26B131/corewifi_compat
+index 4dd630c..d6b687b 100644
+--- a/pipeline/inputs/golden/26B131/corewifi_compat
++++ b/pipeline/inputs/golden/26B131/corewifi_compat
+@@ -1,3 +1,2 @@
+-# CoreWiFi compatibility dylib made by patches/golden-gate-userspace/src/corewifi/make (r50; environment, symbol and
+-# method coverage checked on 26B131 against the Tahoe CoreWiFi of row tahoe_native_donors).
+-ce944f715e31d8eec567f811c2b903be3bdb99b8a870bccb63b5a3b5b67c708b store/artifacts/corewifi-compat-26B131-20261111-ce944f715e31/corewifi_compat.dylib
++# Local X299 build. Canonical SHA-256 ce944f715e31d8eec567f811c2b903be3bdb99b8a870bccb63b5a3b5b67c708b retained in upstream.
++9ba1cc660485d9470f41a61fb613564e5f4b005e815c819018c492501e1270bb ../intel-x299-corewifi/artifacts/corewifi-compat-26B131-20261121-9ba1cc660485/corewifi_compat.dylib
+diff --git a/pipeline/inputs/golden/26B131/display_state_shim b/pipeline/inputs/golden/26B131/display_state_shim
+index 6af0ec4..15156db 100644
+--- a/pipeline/inputs/golden/26B131/display_state_shim
++++ b/pipeline/inputs/golden/26B131/display_state_shim
+@@ -1,2 +1,2 @@
+-# Display-state shim dylib made by tools/display-state-shim (r4; builds 26A428, 26B131).
+-187c53cd08ac6ab27ece99fb1fdd8d154e7153b5d85f7e0dffdc0ba876c8d636 store/artifacts/dss-shim-26B131-20261111-187c53cd08ac/dss_shim.dylib
++# Local X299 build. Canonical SHA-256 187c53cd08ac6ab27ece99fb1fdd8d154e7153b5d85f7e0dffdc0ba876c8d636 retained in upstream.
++13894225cce47b695e13018d674c8be48aaf8936bb859e3d66e6d8b449bd007a ../intel-local-shims/artifacts/display-state/dss_shim.dylib
+diff --git a/pipeline/inputs/golden/26B131/hao_runtime b/pipeline/inputs/golden/26B131/hao_runtime
+index 04cfe73..48543d1 100644
+--- a/pipeline/inputs/golden/26B131/hao_runtime
++++ b/pipeline/inputs/golden/26B131/hao_runtime
+@@ -1,5 +1,4 @@
+-# hao runtime payload for the unfolded 26B131 x86_64 cache (A family, 262FA161), from hao-runtime 5a7d3fc
+-# (the RC runtime 1691020 plus the JIT arena (Maps refusal, #84), release/v0.0.1).
++# Local X299 build. Canonical SHA-256 a9fff2dada2fde376028c86a11c66a406fa1fa42aafda5bc1e2b900e40896bdc retained in upstream.
+ # hash: without root/usr/lib/hao/aot  # made on the user's Mac after the first boot (made_on_mac_files)
+-# check: payload os_build=26B131 layout_version=1 manifest_sha256=19efe61f1212314cfad0f4cc5b32a2b605d7ec4e7903791f5c9035c0535e51ee
+-a9fff2dada2fde376028c86a11c66a406fa1fa42aafda5bc1e2b900e40896bdc store/artifacts/hao-runtime-26B131-20261119-5a7d3fc-stock/payload
++# check: payload os_build=26B131 layout_version=1 manifest_sha256=2df3305851df959fead720161053a57571dab529a1b8d3efa894724eb3683972
++7ebd3912bf1ab7be68dd0277ddfceb21f794986425e71a65e14264085e1ef7df ../intel-runtime-full-x299
+diff --git a/pipeline/inputs/golden/26B131/intel_commpage_abi b/pipeline/inputs/golden/26B131/intel_commpage_abi
+index e759e09..a889d09 100644
+--- a/pipeline/inputs/golden/26B131/intel_commpage_abi
++++ b/pipeline/inputs/golden/26B131/intel_commpage_abi
+@@ -1,3 +1,2 @@
+-# commpage_abi.hpp IntelCommpage.kext (row kernel_repair_efi) was compiled with; the kernel_repair_binding profile pins it.
+-# r42: the load-time address table (__DATA,__ic_table); every r41 line kept with its value.
+-9e389c17303fd438746e5e15b5c2853292f704b0c10f3cca3775cc9427f54d15 store/artifacts/commpage-26B131-r42/build/commpage_abi.hpp
++# Reproduced locally and matches the canonical SHA-256.
++9e389c17303fd438746e5e15b5c2853292f704b0c10f3cca3775cc9427f54d15 ../intel-commpage-x299/build/commpage_abi.hpp
+diff --git a/pipeline/inputs/golden/26B131/kernel_repair_binding b/pipeline/inputs/golden/26B131/kernel_repair_binding
+index 0fbfd45..6727be4 100644
+--- a/pipeline/inputs/golden/26B131/kernel_repair_binding
++++ b/pipeline/inputs/golden/26B131/kernel_repair_binding
+@@ -1,5 +1,3 @@
+-# Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json.
+-# r44: profile of kernel-repairs-26B131-r44 (same inputs as r42); differs from r42 only in payload_files (the rebuilt
+-# IntelCommpage executable and the repairs' build.json); abi_bindings and patch sites identical.
++# Local X299 build. Canonical SHA-256 8f87fb25bae662e55c64789a1410438ff84c105ec5e73eed68086f7e046c6c5d retained in upstream.
+ # hash: release-files  (lock.py scope(): the published files plus the made-on-Mac ones, release-classes.json)
+-8f87fb25bae662e55c64789a1410438ff84c105ec5e73eed68086f7e046c6c5d store/artifacts/kernel-binding-26B131-r44
++b1b29b414c0c6bc3e1950c0c471caf4505cd69511f9b8277683bb84f8f9756f6 ../intel-kernel-binding-x299
+diff --git a/pipeline/inputs/golden/26B131/kernel_repair_efi b/pipeline/inputs/golden/26B131/kernel_repair_efi
+index ff2a31e..32426e5 100644
+--- a/pipeline/inputs/golden/26B131/kernel_repair_efi
++++ b/pipeline/inputs/golden/26B131/kernel_repair_efi
+@@ -1,4 +1,2 @@
+-# Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json.
+-# r44 (kernel-foundation r44): IntelCommpage without the ic_csr_internal probe and with the Sandbox adapter's shared-list
+-# fix; built from r42's recorded inputs. config.plist byte-identical to r42; only IntelCommpage's executable differs.
+-acc92dff3821f849e34d244a639a385ff77c20c29fd9b27dfb48b87f42f21d38 store/artifacts/kernel-repairs-26B131-r44
++# Local X299 build. Canonical SHA-256 acc92dff3821f849e34d244a639a385ff77c20c29fd9b27dfb48b87f42f21d38 retained in upstream.
++11bf65cd71c5cee22ccaeac77f5e3b8a4f047a582693e3e9d9224836a399b1a4 ../intel-kernel-repairs-x299
+diff --git a/pipeline/inputs/golden/26B131/tahoe_boot_donors b/pipeline/inputs/golden/26B131/tahoe_boot_donors
+index cc85a18..257ef2f 100644
+--- a/pipeline/inputs/golden/26B131/tahoe_boot_donors
++++ b/pipeline/inputs/golden/26B131/tahoe_boot_donors
+@@ -1,5 +1,3 @@
+-# Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json.
+-# r16: tools/tahoe-donors r16 (no host attributes such as com.apple.provenance in the manifest); payload identical.
+-# r14: tools/tahoe-donors r14 (no extraction times, sources by input); payload identical to the previous row.
++# Local X299 build. Canonical SHA-256 02a2dd2a6f8d15f2d3bd8b812180e3893e5b224ccdb85230a004f7932932a794 retained in upstream.
+ # hash: without build.json  # build records and intermediates: a remake of the same payload matches
+-02a2dd2a6f8d15f2d3bd8b812180e3893e5b224ccdb85230a004f7932932a794 store/artifacts/minimal-boot-25G342-26B131-r16
++90ca020418ffa892225e7e175dbaf8868984604bae5d986b259a6cae5a7e5f40 ../intel-x299-donor-roles/boot
+diff --git a/pipeline/inputs/golden/26B131/tahoe_driverkit_donors b/pipeline/inputs/golden/26B131/tahoe_driverkit_donors
+index 1b5f09c..55bd854 100644
+--- a/pipeline/inputs/golden/26B131/tahoe_driverkit_donors
++++ b/pipeline/inputs/golden/26B131/tahoe_driverkit_donors
+@@ -1,4 +1,3 @@
+-# Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json.
+-# r15: tools/tahoe-donors r15 (manifest without times or local paths; cache-images.json names the cache by role); payload identical to the previous row; a fresh store made on another Mac gives the same hash.
++# Reproduced locally and matches the canonical SHA-256.
+ # hash: without build.json  # build records and intermediates: a remake of the same payload matches
+-2d8f0993f870a0d6594e1fbd53d8dd045e99911051e79dbf2392614e7764e31f store/artifacts/minimal-driverkit-25G342-26B131-r15
++2d8f0993f870a0d6594e1fbd53d8dd045e99911051e79dbf2392614e7764e31f ../intel-x299-donor-roles/driverkit
+diff --git a/pipeline/inputs/golden/26B131/tahoe_extensions_donors b/pipeline/inputs/golden/26B131/tahoe_extensions_donors
+index b5cc07a..ebf0f86 100644
+--- a/pipeline/inputs/golden/26B131/tahoe_extensions_donors
++++ b/pipeline/inputs/golden/26B131/tahoe_extensions_donors
+@@ -1,4 +1,3 @@
+-# Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json.
+-# r15: tools/tahoe-donors r15 (manifest without times or local paths; cache-images.json names the cache by role); payload identical to the previous row; a fresh store made on another Mac gives the same hash.
++# Local X299 build. Canonical SHA-256 e0b2c6cf2180a8614d914114d4413ee4a8e0ebf6b19850a1d01ce922fb0a8595 retained in upstream.
+ # hash: without build.json  # build records and intermediates: a remake of the same payload matches
+-e0b2c6cf2180a8614d914114d4413ee4a8e0ebf6b19850a1d01ce922fb0a8595 store/artifacts/minimal-extensions-25G342-26B131-r15
++a6f3cc6e391637bcae36bcd11d70191d2758b67e3f4e4ff4ffc380569f5c710d ../intel-x299-donor-roles/x299-extensions
+diff --git a/pipeline/inputs/golden/26B131/tahoe_native_donors b/pipeline/inputs/golden/26B131/tahoe_native_donors
+index e55a588..ecf844a 100644
+--- a/pipeline/inputs/golden/26B131/tahoe_native_donors
++++ b/pipeline/inputs/golden/26B131/tahoe_native_donors
+@@ -1,10 +1,3 @@
+-# Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json. tools/tahoe-donors r13 `native` (cache-dylib r3) over the
+-# same donor-inputs output as minimal-native-25G342-26B131 (recipe-cache-images-awdl.json = its recipe.json plus intel-donors'
+-# os_cache/cache_images and the awdl_d2d.bundle system root) with --cache = row tahoe_os_cache_x86_64h: the previous row's
+-# entries (minimal-native-25G342-26B131-corewifi-r3, every file byte for byte) plus Tahoe's DeviceToDeviceManager AWDL plugin
+-# (x86_64 + arm64e): 27.x ships it arm64e only, so the native mDNSResponder never loaded it and AirDrop discovery over AWDL
+-# never started (diag#0044). Tahoe's CoreWiFi is cut from the x86_64h OS cache at its own path (cache-images.json).
+-# r14: tools/tahoe-donors r14 (no extraction times, sources by input); payload identical to the previous row (CoreWiFi 7d8694dd, cut by the pinned cache-dylib r3).
+-# r15: tools/tahoe-donors r15 (manifest without times or local paths; cache-images.json names the cache by role); payload identical to the previous row; a fresh store made on another Mac gives the same hash.
++# Local X299 build. Canonical SHA-256 b29646a7bd3ece9ae72213911848a7012f5eae72fa7e05b1c3454c74619b547b retained in upstream.
+ # hash: without build.json  # build records and intermediates: a remake of the same payload matches
+-b29646a7bd3ece9ae72213911848a7012f5eae72fa7e05b1c3454c74619b547b store/artifacts/minimal-native-25G342-26B131-corewifi-awdl-r15
++17d2cd6e385d9b4bd887f58a2d5ba6e2adf3e7773034bd8c308d1fce477576a7 ../intel-x299-donor-roles/native
+diff --git a/pipeline/inputs/golden/26B131/tahoe_recovery_donors b/pipeline/inputs/golden/26B131/tahoe_recovery_donors
+index 587aa94..40ecf2c 100644
+--- a/pipeline/inputs/golden/26B131/tahoe_recovery_donors
++++ b/pipeline/inputs/golden/26B131/tahoe_recovery_donors
+@@ -1,5 +1,3 @@
+-# Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json.
+-# r16: tools/tahoe-donors r16 (no host attributes such as com.apple.provenance in the manifest); payload identical.
+-# r14: tools/tahoe-donors r14 (no extraction times, sources by input); payload identical to the previous row.
++# Local X299 build. Canonical SHA-256 7e0517e90b972d1d60267359901092082cf43e53e4e54ac07c27b30fb6e330a8 retained in upstream.
+ # hash: without build.json  # build records and intermediates: a remake of the same payload matches
+-7e0517e90b972d1d60267359901092082cf43e53e4e54ac07c27b30fb6e330a8 store/artifacts/minimal-recovery-25G342-26B131-r16
++2cc8d4aa0ff2a49a126aabf7c45cf150c2a3df0270752b3b0f66073043484425 ../intel-x299-donor-roles/recovery
+diff --git a/pipeline/inputs/golden/26B131/windowserver_filter_shim b/pipeline/inputs/golden/26B131/windowserver_filter_shim
+index fedad29..8ff6125 100644
+--- a/pipeline/inputs/golden/26B131/windowserver_filter_shim
++++ b/pipeline/inputs/golden/26B131/windowserver_filter_shim
+@@ -1,2 +1,2 @@
+-# WindowServer filter dylib made by patches/golden-gate-windowserver-filter/make (r5; profiles 26A428, 26B131).
+-6cc11d3b15a93ef971448dd6bcfdecc23b3775d2573fc6a9d639cdf6e4653cf0 store/artifacts/windowserver-filter-26B131-20261111-6cc11d3b15a9/windowserver_filter.dylib
++# Local X299 build. Canonical SHA-256 6cc11d3b15a93ef971448dd6bcfdecc23b3775d2573fc6a9d639cdf6e4653cf0 retained in upstream.
++4484485ee2977b3843be8fad1917d3f44c72be256ddbf43ff768cdd74d270746 ../intel-local-shims/artifacts/windowserver-filter-26B131-20261121-4484485ee297/windowserver_filter.dylib
+diff --git a/pipeline/stages/build-efi.py b/pipeline/stages/build-efi.py
+index b0cf661..90dafc4 100644
+--- a/pipeline/stages/build-efi.py
++++ b/pipeline/stages/build-efi.py
+@@ -28,7 +28,7 @@ import types
+ ROOT = Path(__file__).resolve().parents[2]
+ SETTINGS = {'sip_status', 'secure_status', 'serial_settings', 'opencore_debug',
+             'showpicker', 'oc_timeout', 'disable_mediaanalysisd', 'boot_efi'}
+-BASES = ('oclp', 'qemu_reference')
++BASES = ('oclp', 'qemu_reference', 'x299_reference')
+ REFERENCE_KEYS = {'base', 'comment'}
+ 
+ 
+@@ -39,7 +39,7 @@ def base_of(recipe, name):
+     base = recipe['efi_build'].get('base', 'oclp')
+     if base not in BASES:
+         raise ValueError('target %s: unknown "efi_build" base %r (known: %s)' % (name, base, ', '.join(BASES)))
+-    if base == 'qemu_reference' and set(recipe['efi_build']) - REFERENCE_KEYS:
++    if base in ('qemu_reference', 'x299_reference') and set(recipe['efi_build']) - REFERENCE_KEYS:
+         raise ValueError('target %s: "efi_build" base qemu_reference takes no %s' % (
+             name, ', '.join(sorted(set(recipe['efi_build']) - REFERENCE_KEYS))))
+     return base
+@@ -108,6 +108,22 @@ def build(source, site, target, revision, opencore, out, reference=None):
+         raise ValueError('EFI output must be new')
+     if base == 'qemu_reference':
+         return build_reference(recipe, target, opencore, selected, reference, out)
++    if base == 'x299_reference':
++        if recipe['model'] != 'MacPro7,1' or reference is None:
++            raise ValueError('X299 requires MacPro7,1 and the checked X299 EFI row')
++        reference = Path(reference).resolve()
++        required = ('EFI/BOOT/BOOTx64.efi', 'EFI/OC/OpenCore.efi', 'EFI/OC/config.plist')
++        for relative in required:
++            if not (reference/relative).is_file():
++                raise ValueError('X299 EFI is missing '+relative)
++        cfg = plistlib.loads((reference/'EFI/OC/config.plist').read_bytes())
++        if cfg['PlatformInfo']['Generic']['SystemProductName'] != recipe['model']:
++            raise ValueError('X299 EFI model differs from the target')
++        shutil.copytree(reference/'EFI', out/'EFI')
++        return dict(schema=1, operation='x299-reference-base-efi', base=base,
++                    model=recipe['model'], opencore_version=selected[1], opencore_variant=selected[2],
++                    target_sha256=hashlib.sha256(target.read_bytes()).hexdigest(), files=files_of(out),
++                    scope='Local X299 test reference EFI; the image assembly binds the final BootKC')
+     if reference is not None:
+         raise ValueError('target %s: --reference is for "efi_build" base qemu_reference only' % target.stem)
+     source = Path(source).resolve()
+diff --git a/pipeline/stages/inputs.sh b/pipeline/stages/inputs.sh
+index 1bb1793..ddb64a4 100755
+--- a/pipeline/stages/inputs.sh
++++ b/pipeline/stages/inputs.sh
+@@ -24,8 +24,8 @@ case $FOUNDATION in legacy|golden-first) ;; *) print -u2 "unknown foundation: $F
+ mkdir -p $SHARE
+ # Archives that are extracted or run (KDK, OCLP source, CPython) are copied into V, checked against their rows as they
+ # are copied, and extracted from there afresh on every run.
+-V=$(mktemp -d ${SHARE:A:h}/.inputs.XXXXXX); trap 'rm -rf $V' EXIT
+-take() { $L take $1 $2 $(mktemp -d $V/$2.XXXXXX) ${3:-}; }
++V=$(mktemp -d ${TMPDIR:-${SHARE:A:h}}/.inputs.XXXXXX); trap 'rm -rf $V' EXIT
++take() { $L take $1 $2 "$(mktemp -d "$V/$2.XXXXXX")" ${3:-}; }
+ KDKDMG=$(take $LOCK kdk)
+ mkdir -p $SHARE/pristine $SHARE/oclp $SHARE/kdk $SHARE/hooks $SHARE/post
+ cp -p $HERE/copy-hooks.py $SHARE/copy-hooks.py
+@@ -106,12 +106,12 @@ while read -r stage name ins; do
+     # stick writer moves it into the kit on that drive.
+     # The checked copy of such a row is made on that drive (clones) and linked.
+     for n in ${=ins}; do
+-        if [[ -n ${staged[$n]:-} && -L ${staged[$n]} ]]; then ln -s $(realpath ${staged[$n]}) $d/inputs/$n; continue; fi
++        if [[ -n ${staged[$n]:-} && -L ${staged[$n]} ]]; then ln -s "$(realpath ${staged[$n]})" $d/inputs/$n; continue; fi
+         if [[ -n ${staged[$n]:-} ]]; then cp -Rpc ${staged[$n]} $d/inputs/$n; continue; fi
+-        src=$($L where $(lock_of $n) $n)
++        src=$($L where "$(lock_of $n)" $n)
+         if [[ -n ${KIT_ON_DRIVE:-} && -e $src && $(realpath $src) == ${KIT_ON_DRIVE:-}/* ]]; then
+-            c=$(mktemp -d $KIT_ON_DRIVE/.checked.XXXXXX)/$n; stage $(lock_of $n) $n $c; ln -s $c $d/inputs/$n
+-        else stage $(lock_of $n) $n $d/inputs/$n; fi
++            c=$(mktemp -d $KIT_ON_DRIVE/.checked.XXXXXX)/$n; stage "$(lock_of $n)" $n $c; ln -s $c $d/inputs/$n
++        else stage "$(lock_of $n)" $n $d/inputs/$n; fi
+         staged[$n]=$d/inputs/$n
+     done
+ done < $SHARE/patches.txt
+diff --git a/patches/golden-gate-userspace/src/io80211/arch_output.py b/patches/golden-gate-userspace/src/io80211/arch_output.py
+new file mode 100644
+index 0000000..d117aff
+--- /dev/null
++++ b/patches/golden-gate-userspace/src/io80211/arch_output.py
+@@ -0,0 +1,39 @@
++"""Keep 26B131 ARM slices whose subtype the available lipo cannot name."""
++from pathlib import Path
++import re
++import struct
++import subprocess
++import tempfile
++
++def run_arch_tool(args, **kwargs):
++    command = list(map(str, args))
++    slot = next((i for i, token in enumerate(command[:-1])
++                 if token in ('-arch','--arch')), None)
++    unknown = re.fullmatch(r'unknown\((\d+),(\d+)\)', command[slot+1]) if slot is not None else None
++    if unknown is None:
++        return subprocess.run(command, **kwargs)
++    source_slot = slot-1 if command[slot]=='--arch' else len(command)-1
++    source = Path(command[source_slot])
++    cpu, subtype = map(int,unknown.groups())
++    with source.open('rb') as stream:
++        magic, count=struct.unpack('>II',stream.read(8))
++        layout={0xcafebabe:struct.Struct('>IIIII'),0xcafebabf:struct.Struct('>IIQQII')}.get(magic)
++        if layout is None or not 1 <= count <= 64:
++            raise ValueError(f'{source}: unrecognized multi-architecture header')
++        rows=[layout.unpack(stream.read(layout.size)) for _ in range(count)]
++        (offset,length),=[(row[2],row[3]) for row in rows if row[0]==cpu and row[1]&0x00ffffff==subtype]
++        if offset+length > source.stat().st_size:
++            raise ValueError(f'{source}: invalid slice size')
++        stream.seek(offset)
++        with tempfile.TemporaryDirectory(prefix='hao-thin-slice-') as temp:
++            selected=Path(temp)/source.name
++            with selected.open('wb') as out:
++                while length:
++                    block=stream.read(min(length,1<<20))
++                    if not block:
++                        raise ValueError(f'{source}: truncated slice')
++                    out.write(block)
++                    length-=len(block)
++            command[source_slot]=str(selected)
++            del command[slot:slot+2]
++            return subprocess.run(command, **kwargs)
+diff --git a/pipeline/assemblies/x299-26B131-local.json b/pipeline/assemblies/x299-26B131-local.json
+new file mode 100644
+index 0000000..bcf77c6
+--- /dev/null
++++ b/pipeline/assemblies/x299-26B131-local.json
+@@ -0,0 +1,19 @@
++{
++  "schema": 1,
++  "target": "x299",
++  "golden_build": "26B131",
++  "donor_build": "25G342",
++  "oclp": "fd83bda09",
++  "patch_set": "x299",
++  "name": "macOS",
++  "size_bytes": 85899345920,
++  "inputs": {
++    "native": "tahoe_native_donors",
++    "extensions": "tahoe_extensions_donors",
++    "boot": "tahoe_boot_donors",
++    "driverkit": "tahoe_driverkit_donors",
++    "recovery": "tahoe_recovery_donors"
++  },
++  "workspace_size_bytes": 171798691840,
++  "repo": "store/images/x299-26B131-local"
++}
+diff --git a/pipeline/inputs/25G342/x299_reference_efi b/pipeline/inputs/25G342/x299_reference_efi
+new file mode 100644
+index 0000000..c594b71
+--- /dev/null
++++ b/pipeline/inputs/25G342/x299_reference_efi
+@@ -0,0 +1,2 @@
++# Separate X299 test copy from the confirmed Broadcom reference.
++dd7877ae8ac66bc6b108c664027f0045a71da7087a828603cbba67a6ec152db5 ../intel-x299-kit-inputs/x299-base-efi
+diff --git a/pipeline/profiles/x299.json b/pipeline/profiles/x299.json
+new file mode 100644
+index 0000000..eb6c5ab
+--- /dev/null
++++ b/pipeline/profiles/x299.json
+@@ -0,0 +1,24 @@
++{
++  "target": "x299",
++  "packs": [],
++  "recipes": [
++    "darwin27-kernel",
++    "golden-gate-userspace",
++    "hao-runtime",
++    "golden-gate-dyld-internal",
++    "golden-gate-launchd-warm",
++    "golden-gate-windowserver-filter",
++    "golden-gate-corespotlight-compat",
++    "golden-gate-native-identities",
++    "hao-opencore",
++    "golden-gate-user-seed",
++    "golden-gate-user-template",
++    "golden-gate-font-registry",
++    "golden-gate-icon-caches",
++    "golden-gate-update-policy",
++    "golden-gate-deep-sleep-off",
++    "golden-gate-unsupported-daemons",
++    "hao-command"
++  ],
++  "release": false
++}
+diff --git a/pipeline/sets/x299.txt b/pipeline/sets/x299.txt
+new file mode 100644
+index 0000000..fa0c045
+--- /dev/null
++++ b/pipeline/sets/x299.txt
+@@ -0,0 +1,17 @@
++darwin27-kernel
++golden-gate-userspace
++hao-runtime
++golden-gate-dyld-internal
++golden-gate-launchd-warm
++golden-gate-windowserver-filter
++golden-gate-corespotlight-compat
++golden-gate-native-identities
++hao-opencore
++golden-gate-user-seed
++golden-gate-user-template
++golden-gate-font-registry
++golden-gate-icon-caches
++golden-gate-update-policy
++golden-gate-deep-sleep-off
++golden-gate-unsupported-daemons
++hao-command
+diff --git a/pipeline/targets/x299.json b/pipeline/targets/x299.json
+new file mode 100644
+index 0000000..c89edd3
+--- /dev/null
++++ b/pipeline/targets/x299.json
+@@ -0,0 +1,235 @@
++{
++  "model": "MacPro7,1",
++  "generic": true,
++  "comment": "Local Intel X299 target with a checked board-specific OpenCore reference EFI.",
++  "facts": {
++    "gpu": [
++      "amd-vega"
++    ],
++    "firmware": "none",
++    "cpu": {
++      "class": "Skylake-X",
++      "why": "CPU-Featureliste direkt aus machdep.cpu.features und machdep.cpu.leaf7_features am produktiven 25G342 erfasst.",
++      "flags": [
++        "FPU",
++        "VME",
++        "DE",
++        "PSE",
++        "TSC",
++        "MSR",
++        "PAE",
++        "MCE",
++        "CX8",
++        "APIC",
++        "SEP",
++        "MTRR",
++        "PGE",
++        "MCA",
++        "CMOV",
++        "PAT",
++        "PSE36",
++        "CLFSH",
++        "DS",
++        "ACPI",
++        "MMX",
++        "FXSR",
++        "SSE",
++        "SSE2",
++        "SS",
++        "HTT",
++        "TM",
++        "PBE",
++        "SSE3",
++        "PCLMULQDQ",
++        "DTES64",
++        "MON",
++        "DSCPL",
++        "VMX",
++        "EST",
++        "TM2",
++        "SSSE3",
++        "FMA",
++        "CX16",
++        "TPR",
++        "PDCM",
++        "SSE4.1",
++        "SSE4.2",
++        "x2APIC",
++        "MOVBE",
++        "POPCNT",
++        "AES",
++        "PCID",
++        "XSAVE",
++        "OSXSAVE",
++        "SEGLIM64",
++        "TSCTMR",
++        "AVX1.0",
++        "RDRAND",
++        "F16C",
++        "RDWRFSGS",
++        "TSC_THREAD_OFFSET",
++        "BMI1",
++        "HLE",
++        "AVX2",
++        "FDPEO",
++        "SMEP",
++        "BMI2",
++        "ERMS",
++        "INVPCID",
++        "RTM",
++        "PQM",
++        "FPU_CSDS",
++        "MPX",
++        "PQE",
++        "AVX512F",
++        "AVX512DQ",
++        "RDSEED",
++        "ADX",
++        "SMAP",
++        "CLFSOPT",
++        "CLWB",
++        "IPT",
++        "AVX512CD",
++        "AVX512BW",
++        "AVX512VL",
++        "MDCLEAR",
++        "TSXFA",
++        "IBRS",
++        "STIBP",
++        "L1DF",
++        "ACAPMSR",
++        "SSBD"
++      ]
++    }
++  },
++  "platform_data": {
++    "opencore_reasons": {
++      "acpi:SSDT-DTPG.aml": "DTGP-Methode f\u00fcr die bestehende X299-ACPI-Injektion.",
++      "acpi:SSDT-EC-RTC0.aml": "EC- und RTC0-Beschreibung des Tahoe-Boardprofils.",
++      "acpi:SSDT-PLUG.aml": "XCPM-Plugin-Typ f\u00fcr die vorhandene CPU-Topologie.",
++      "acpi:SSDT-TB3-HackinDROM.aml": "UNTRACED: \u00fcbernommene Thunderbolt-DROM-Injektion, unter Darwin 27 auf diesem Board zu pr\u00fcfen.",
++      "acpi:SSDT-USBX.aml": "USB-Leistungswerte des Tahoe-Boardprofils.",
++      "acpi:SSDT-X299-ANS.aml": "Beibehaltung der X299-Speicher-ACPI-Topologie f\u00fcr Boot und NVMe.",
++      "acpi:SSDT-X299-ETH.aml": "ACPI-Zuordnung der X550-AT2-Funktionen am X299.",
++      "acpi:SSDT-X299-HDEF.aml": "HDEF-ACPI-Pfad der Tahoe-Referenz, HDA-Start im Test getrennt.",
++      "acpi:SSDT-X299-PMCR.aml": "UNTRACED: \u00fcbernommener PMCR-Eintrag des X299, Runtime-Verhalten zu pr\u00fcfen.",
++      "acpi:SSDT-X299-SAT1.aml": "UNTRACED: SATA-ACPI-Eintrag passend zur vorhandenen X299-Storage-Konfiguration, Darwin-27-Test offen.",
++      "acpi:SSDT-X299-Slot1-Slot3-PC02-BR2A-SL05-RadeonVII-HDAU-ARPT.aml": "Radeon-VII-PCI-Pfad und HDAU/ARPT der Broadcom-Referenz.",
++      "acpi:SSDT-X299-Slot5-PC01-BR1A-SL01-ANS3.aml": "Boot-NVMe-Pfad der Broadcom-Referenz bleibt f\u00fcr die X299-Pr\u00fcfung erhalten.",
++      "acpi:SSDT-X299-THSS.aml": "UNTRACED: \u00fcbernommener THSS-Eintrag des X299, Runtime-Verhalten zu pr\u00fcfen.",
++      "acpi:SSDT-XHCI-XHC1-XHC2.aml": "XHCI-Namenszuordnung passend zu den USBMap-Personalitys.",
++      "booter-quirk:AvoidRuntimeDefrag": "\u00dcbernommener X299-Schutz f\u00fcr UEFI-Runtime-Services.",
++      "booter-quirk:DevirtualiseMmio": "\u00dcbernommene X299-MMIO-Abbildung f\u00fcr die UEFI-Speicherkarte, Darwin-27-Bootpr\u00fcfung ausstehend.",
++      "booter-quirk:EnableSafeModeSlide": "Bewahrt das Slide-Verhalten des X299-Booters im Safe Mode.",
++      "booter-quirk:ProtectUefiServices": "\u00dcbernommener Schutz der UEFI-Servicezeiger.",
++      "booter-quirk:ProvideCustomSlide": "\u00dcbernommene Auswahl f\u00fcr den Kernel-Slide auf X299.",
++      "booter-quirk:RebuildAppleMemoryMap": "Nutzt die Tahoe-erprobte X299-Abbildung der Apple-Speicherkarte.",
++      "booter-quirk:SyncRuntimePermissions": "\u00dcbernimmt die X299-Runtime-Speicherattribute der Broadcom-Referenz.",
++      "kernel-quirk:PowerTimeoutKernelPanic": "\u00dcbernommene Schutzoption f\u00fcr Tahoe; Schlaf- und Wake-Pr\u00fcfung unter Darwin 27 ausstehend.",
++      "kernel-quirk:ProvideCurrentCpuInfo": "Bestehende CPU-Topologie des i9-7980XE weiterverwenden.",
++      "kernel-patch:850C0868 6AC53D7B 90A5DDAB 2224DE96": "Exakte Referenz erhalten. MaxKernel 25.99.99 schlie\u00dft Darwin 27 aus.",
++      "kext:AGPMEnabler.kext": "UNTRACED: codeless AGPM-Injektion der Broadcom-Referenz. Match und Zusammenspiel mit RadeonBoost auf MacPro7,1 pr\u00fcfen.",
++      "kext:ASMedia.kext": "Codeless Match f\u00fcr den bestehenden ASMedia-2142-Controller.",
++      "kext:CpuTscSync.kext": "UNTRACED: \u00fcbernommene X299-TSC-Synchronisierung. Start und CPU-Topologie mit Darwin 27 pr\u00fcfen.",
++      "kext:IntelLucy.kext": "Aktiver Tahoe-Treiber f\u00fcr die beiden X550-AT2-Funktionen. Darwin-27-Attach und DMA mit AppleVTD pr\u00fcfen.",
++      "kext:LGUltraWide.kext": "Codeless Monitor-Identit\u00e4t der bestehenden X299-Anzeige.",
++      "kext:RTCMemoryFixup.kext": "Fortf\u00fchrung der vorhandenen RTC-Schutzkonfiguration und ihres NVRAM-Bereichs.",
++      "kext:RadeonBoost.kext": "Codeless Radeon-VII-Personality f\u00fcr 1002:66AF wie in der Broadcom-Referenz.",
++      "kext:USBMap.kext": "MacPro7,1-Portmap f\u00fcr die \u00fcbernommenen XHCI-Pfade, XhciPortLimit bleibt aus.",
++      "kext:VirtualSMC.kext": "SMC-Emulation f\u00fcr die Nicht-Apple-Firmware des X299. Bundle entspricht dem HAO-Pin.",
++      "kext:WhateverGreen.kext": "Lilu-basierte Radeon- und AGDP-Behandlung der Broadcom-Referenz. Lilu-Beta-Schalter ist kein Darwin-27-Hardwarebeleg.",
++      "kext:X299SageSATA.kext": "Codeless Match f\u00fcr den X299-SATA-Controller der Zielplattform.",
++      "nvram:WriteFlash=False": "Testdelta. OpenCores NVRAM Add schreibt keine Werte in Flash. Die R\u00fcckkehr durch die Broadcom-EFI setzt deren Werte erneut.",
++      "security:AllowSetDefault=False": "Der Test-Picker erh\u00e4lt keine Option zum Setzen des Standard-Bootziels.",
++      "security:ExposeSensitiveData=6": "Vorhandene Diagnose-Policy aus der Broadcom-EFI, der Release-Test schaltet OpenCore-Dateilogging aus.",
++      "nvram-add:4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:rtc-blacklist": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
++      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:SystemAudioVolume": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
++      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothExternalDongleFailed": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
++      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothinternalControllerinfo": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
++      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:prev-lang:kbd": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
++      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:run-efi-updater": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
++      "nvram-delete:4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14:UIScale": "Vorhandene Broadcom-Bereinigung f\u00fcr die jeweilige Anzeige- oder RTC-Variable.",
++      "nvram-delete:4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:rtc-blacklist": "Vorhandene Broadcom-Bereinigung f\u00fcr die jeweilige Anzeige- oder RTC-Variable."
++    },
++    "kext_provenance": {
++      "WhateverGreen.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "6e973a3dc47f4b707828cb8f790f3a4cc4e32d9b01accfcb6c2433f8e6cffb45",
++          "Contents/MacOS/WhateverGreen": "17944705056d6d929661da2b60dd859e753228aad3ea96a3e8d0d803bc30bd45"
++        }
++      },
++      "CpuTscSync.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "76c0260c990efc402218ce1e280aef023556cdc47d2d41f1c944c2272d6f97a1",
++          "Contents/MacOS/CpuTscSync": "b646a6c4b93eaa4b7603b42fbdf1280840cb6e0f079b2fb4cede13c7a22ddbc4"
++        }
++      },
++      "RTCMemoryFixup.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "8627285a81591919e82ec1533050551ff583ebe3ed90f281d647158ff34165e1",
++          "Contents/MacOS/RTCMemoryFixup": "b5cded358ab2e65739c42326f42297e6f34ba0e3bc21ecce4686e3b7e3977355"
++        }
++      },
++      "IntelLucy.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "83c398d2d6b0195948d05ae7b173b6c0d7f6f26f2554802db9f35ff97bc3f85e",
++          "Contents/MacOS/IntelLucy": "08f7366777177c98f49de6f88b73c70dcffc90bf2bf8d3876816097cb34f3320",
++          "Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
++        }
++      },
++      "USBMap.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "c680d7fd42bc39393d598e36a7738e52f756bad34651fee0b55f2035b2a5861b"
++        }
++      },
++      "AGPMEnabler.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "ec4018ac9485ebf89bbc33ddebf23223d74eab40cb790e0880200b90dddb901d"
++        }
++      },
++      "RadeonBoost.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "25fc823bf874116af11f203977c24cb70679709a4d027f645671029fc6fcb45e"
++        }
++      },
++      "X299SageSATA.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "c9d8ea908a77dbe50f4ca59fb33d9ad97734b16946041856c1b36c94700a888a"
++        }
++      },
++      "ASMedia.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "9a84d7b2f5527c43e443b5b8d27729e9a486b35f98e7478ab7582f74f7c846c5"
++        }
++      },
++      "LGUltraWide.kext": {
++        "kind": "x299-reference",
++        "source": "SHA-256-verifizierte lokale Broadcom EFI",
++        "files": {
++          "Contents/Info.plist": "1a23170dda2521761c401211d3cd83507c81e531edf127fc8de71d04d0653e68"
++        }
++      }
++    }
++  },
++  "efi_build": {
++    "base": "x299_reference"
++  }
++}
+diff --git a/tools/oclp-hardware/profiles/x299.json b/tools/oclp-hardware/profiles/x299.json
+new file mode 100644
+index 0000000..12c1743
+--- /dev/null
++++ b/tools/oclp-hardware/profiles/x299.json
+@@ -0,0 +1,9 @@
++{
++  "schema": 1,
++  "name": "x299-no-oclp-patchsets",
++  "model": "MacPro7,1",
++  "comment": "Local X299 image uses the verified Vega 20 extensions donor. No OCLP root patch sets.",
++  "patchset_order": [],
++  "patches": {},
++  "entries": []
++}

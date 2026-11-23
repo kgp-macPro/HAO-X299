@@ -1,0 +1,7 @@
+Golden Gate 26B131, Intel QEMU/HVF guest, Standard VGA, after restart.
+Selected fields from the restarted guest's serial trace:
+com.apple.xpc.launchd|2026-11-21 10:39:11.950390 (gui/501/com.apple.Finder [420]
+
+The recorded UI reached the desktop with Finder selected. The post-restart
+terminal verification and the offline setup-completion marker are recorded
+in vm-filevault-terminal-excerpt.txt and vm-filevault-status.json.

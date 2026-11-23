@@ -1,0 +1,16 @@
+{
+  "build": "26B131",
+  "fdesetup": "FileVault is Off.",
+  "roles": {
+    "Data": {
+      "FileVault": false,
+      "Encryption": false,
+      "CryptoMigrationOn": false
+    },
+    "System": {
+      "FileVault": false,
+      "Encryption": false,
+      "CryptoMigrationOn": false
+    }
+  }
+}

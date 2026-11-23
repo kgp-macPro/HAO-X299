@@ -1,0 +1,32 @@
+{
+  "build": "26B131",
+  "model": "MacPro7,1",
+  "boot_kc_sha256": "cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d",
+  "system_kc_sha256": "5853c29a5b1c632f936a11472b274fda5e369bec512f20bb70f0c4d87e64664a",
+  "boot_fileset_count": 203,
+  "system_fileset_count": 173,
+  "vega_providers": [
+    "com.apple.kext.AMD10000Controller",
+    "com.apple.kext.AMDFramebuffer",
+    "com.apple.kext.AMDRadeonServiceManager",
+    "com.apple.kext.AMDRadeonX5000",
+    "com.apple.kext.AMDRadeonX5000HWLibs",
+    "com.apple.kext.AMDRadeonX5000HWServices",
+    "com.apple.kext.AMDSupport"
+  ],
+  "binder_mode": "binder-only",
+  "darwin_filters": {
+    "HaoExec.kext": [
+      "27.0.0",
+      "27.99.99"
+    ],
+    "IntelCommpage.kext": [
+      "27.0.0",
+      "27.99.99"
+    ]
+  },
+  "disable_io_mapper": false,
+  "intellucy_active": true,
+  "assembly_efi_file_count": 699,
+  "release_efi_file_count": 701
+}

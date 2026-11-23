@@ -1,0 +1,21 @@
+{
+  "build": "26B131",
+  "apple_setup_done": true,
+  "fdesetup": "FileVault is Off.",
+  "apfs_system_data_unencrypted": true,
+  "encryption_in_progress": false,
+  "apfs": {
+    "Data": {
+      "FileVault": false,
+      "Encryption": false,
+      "CryptoMigrationOn": false
+    },
+    "System": {
+      "FileVault": false,
+      "Encryption": false,
+      "CryptoMigrationOn": false
+    }
+  },
+  "vm_mode": "offline local account, no Darwin 27 FileVault kernel patch",
+  "requires_filevault_without_opt_out": false
+}
