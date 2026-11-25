@@ -4,7 +4,7 @@ Open a section to see the evidence and its test conditions. Each image links to 
 
 ## November 25 hardware follow-up
 
-The four public copies mask account names, private network and device labels, and unrelated identifiers. Each link opens the full-resolution public copy.
+These four images are the original full-resolution captures.
 
 These are physical X299 captures from Golden Gate 27.2.1 (`26B131`). The desktop image is from November 24. The audio and Wi-Fi captures are from November 25.
 
