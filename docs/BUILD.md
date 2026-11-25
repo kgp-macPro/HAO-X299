@@ -85,3 +85,22 @@ Before linking, check that the staged kext tree is `root:wheel` and that bundle 
 The end-link changes the offsets that the boot patches and IntelCommpage table depend on. Let the pinned HAO binder regenerate them against the BootKC in the new image, stamp HaoExec and validate the resulting EFI. Compare the two collections, their member lists, the System/Data group, Preboot, Recovery, root snapshot, three runtime binaries, the Vega overlay and the ESP to your recorded output. Build the release boot candidate using the matching Tahoe `apfs_aligned.efi` and APFS `GlobalConnect`. Keep `-crypt_force_avx` for the AVX2 CryptexFixup path. The MacPro7,1 X299 configuration retains its physical Booter quirks.
 
 The QEMU test used a virtual NVMe without SATA, Standard VGA, a VM-only MCE reporter disabler and eight OVMF-specific Booter changes. Keep that test on its own copy. The published EFI template does not contain the VM-only settings or a Darwin-27 FileVault patch. The [release candidate record](../evidence/release-candidate.json) describes the three ESP changes after assembly. Reproduction from a second clean machine remains unverified.
+
+## Desktop overlays and rollback
+
+Assemble a base 26B131 system first. Apply [the compressed-hardlink fix](../tools/apfs-livepatch/README.md) to the local pinned HAO Patcher checkout before using live patch on APFS. Keep the patched HAO tools and local overlays with the test image. The source kit adds two optional build steps:
+
+- Build the [four-module desktop profile](../tools/desktop-profile/README.md) with the pinned HAO Runtime and an Apple-signed Tahoe 25G422 Intel Finder agent. Keep this donor separate from the 25G342 base assembly.
+- Build the [Radeon VII RenderBox overlay](../tools/renderbox/README.md) from the original 26B131 x86_64 OS Cryptex and matching installed Framework resources. The output includes an Apple system binary and must be stored locally.
+
+Run the HAO live-patch command only from the backed-up Golden Gate test system. Supply the path of the locally patched HAO executable and one locally built overlay. Confirm the dry run before applying. Reboot before starting another transaction.
+
+```sh
+hao=/path/to/hao-patcher/tools/hao/hao
+overlay=/path/to/local/overlay
+sudo python3.14 -I "$hao" patch "$overlay" --live --dry-run
+sudo python3.14 -I "$hao" patch "$overlay" --live --i-have-a-backup
+sudo python3.14 -I "$hao" patch --list --live
+```
+
+HAO's live revert selects the snapshot that ran before the most recent transaction. If the test system fails to boot, use the separate maintenance system to select the previously verified test snapshot. After confirming fresh icon rendering, [recover affected caches for the signed-in user](../tools/icon-cache/README.md) if needed. [Hardware acceptance](FIRST-BOOT.md)

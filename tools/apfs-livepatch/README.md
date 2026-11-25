@@ -29,4 +29,4 @@ python3.14 -B tools/apfs-livepatch/transaction-fixture.py "$fixed/tools/hao/src"
 
 On X299 Tahoe `25G342`, the four control operations reduced the peer's logical payload from 5,400,000 bytes to zero. The corrected replacement, removal, flag update and rollback preserved both peers' data and their inode. The public HAO test suite passed `19/19` before and after. A full apply/revert and a forced snapshot failure both preserved the APFS peer in a separate transaction fixture. The forced failure uses a directory backend so the fixture can run without blessing a system volume.
 
-This is a source-tool correction with APFS fixture coverage. A Golden Gate system snapshot, restart and native hardware test remain separate validation steps.
+The correction was also present in the local HAO tool that staged the all-on desktop profile for the hardware test. The compressed-peer regression was measured separately on a disposable APFS volume.

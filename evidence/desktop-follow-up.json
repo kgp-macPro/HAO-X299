@@ -1,0 +1,88 @@
+{
+  "os_build": "26B131",
+  "platform": "ASUS WS X299 Sage/10G, Intel Core i9-7980XE, AMD Radeon VII",
+  "renderbox": {
+    "native_x86_64_os_cache_uuid": "262FA161-F25B-34F2-B18B-C7ED4369D620",
+    "readback_reference_payload_sha256": {
+      "RenderBox": "7f12ae3198383bed19adf04aa1918249ba94d8b3ee04eae656a7ed11fa650375",
+      "rbfix.dylib": "7d174a716b104fa38efd9cc685eb1848a3ed80271b9bb413961e99fd2bc20e51",
+      "Resources/default.metallib": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230",
+      "_CodeSignature/CodeResources": "c5427a554083e5721bc0afae99fe947bbe76aecdcce654dfc1172a4748e34ff2"
+    },
+    "adapted_renderbox_uuid": "2CF372BB-BC24-FCEF-3C07-1DFA5844E9F7",
+    "adapter_uuid": "D4CA2368-8ABD-3935-9D12-8570B212C398",
+    "physical_snapshot_xid": 109791,
+    "loaded_in_live_iconservicesagent": true,
+    "ordered_comparison": {
+      "app_bundles": 7,
+      "scales": 2,
+      "identical_rgba_results": 14
+    },
+    "unsupported_geometry_control": {
+      "matching_native_pixels": 256,
+      "destination_copies": 0
+    }
+  },
+  "user_icon_recovery": {
+    "scope": [
+      "signed-in user IconServices cache",
+      "signed-in user Dock icon cache"
+    ],
+    "observed_finder_apps": [
+      "App Store",
+      "Calendar",
+      "Games",
+      "Preview",
+      "iPhone Mirroring"
+    ],
+    "replaced_inode_seen_for_both_caches": true,
+    "persistent_dock_tiles_unchanged": true,
+    "calendar_dynamic_date": "Open. The static Dock icon works."
+  },
+  "combined_hardware_follow_up": {
+    "physical_snapshot_xid": 182837,
+    "metal": {
+      "pci": "1002:66af",
+      "render_pixels_passed": 256,
+      "compute_words_passed": 64
+    },
+    "audio": {
+      "simplehda": "1.0.2 RELEASE",
+      "lilu": "1.7.2",
+      "applealc": "1.9.8",
+      "hdef_input_layout": 2,
+      "boot_argument": "shda-lang=en",
+      "codec": "Realtek ALC S1220A (10ec:1168)",
+      "optical_spdif": {
+        "observed_audible": true,
+        "device": "Edifier 361S",
+        "rate_hz": 44100,
+        "channels": 2
+      },
+      "analog_playback": "Untested. Internal Speakers and Line Out were listed."
+    },
+    "wifi": {
+      "provider": "laobamac SimpleBCM",
+      "profile": "1.2.1 DEBUG built locally for 26B131 and the matching BootKC",
+      "local_profile_revision": "74b43f647398505b5968b517019451a5548fe5b6",
+      "loaded_kext_uuid": "0FC034C6-5BD3-37F1-A529-E18C4039C6C5",
+      "pci": "14e4:43ba",
+      "model": "BCM943602CDP",
+      "binding": "AirPort_BrcmNIC",
+      "applevtd": true,
+      "wpa_mode": "WPA3-Personal",
+      "interface": "en5",
+      "https_status": 200,
+      "tls_verify_result": 0,
+      "phy": "802.11ac, 5 GHz, channel 44, 80 MHz"
+    },
+    "continuity": {
+      "iphone_hotspot": "Worked, tester observation.",
+      "airdrop": "Discovered both ways. Transfers failed.",
+      "screen_mirroring": "MacBook Pro to X299 worked. The reverse direction was blocked by the X299 Control Center crash.",
+      "airplay_video": "MacBook Pro to X299 failed. Reverse untested because local TV movie playback failed.",
+      "continuity_camera": "The iPhone was not listed."
+    },
+    "display": "The tester reported no flicker or black Dock shadows after the diagnostic restart. Cause and persistence remain open."
+  }
+}

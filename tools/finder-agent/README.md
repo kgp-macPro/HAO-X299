@@ -1,6 +1,6 @@
 # Finder IconServices for Golden Gate 26B131
 
-This opt-in HAO overlay replaces `System/Library/CoreServices/iconservicesagent` with the Apple-signed Intel agent from Tahoe 25G422. It restores app icon rendering in the Golden Gate 26B131 Intel VM. The separate SkyLight Dock unit is outside this overlay. The local hardware test is still pending.
+This opt-in HAO overlay replaces `System/Library/CoreServices/iconservicesagent` with the Apple-signed Intel agent from Tahoe 25G422. It restores app icon rendering in the Golden Gate 26B131 Intel VM. The separate SkyLight Dock unit is outside this overlay. X299 later used this agent as part of the verified desktop profile. See the [combined hardware profile](../desktop-profile/README.md) and [icon-rendering adapter](../renderbox/README.md).
 
 StefanAlMare measured the same Apple executable on GoldenGate-MBP91. This kit verifies its SHA-256, architecture and Apple code requirement before preparing the one-file HAO pack. The update leaves the Apple signature and the file bytes intact. Follow the original build instructions to supply Apple inputs locally. [Pinned MBP9,1 evidence](https://github.com/StefanAlMare/GoldenGate-MBP91/blob/551b6c20184b103486b51aa9af90e77a1c874e7e/golden-gate/REGISTRU-TEHNIC-B.md) · [Build instructions](../../docs/BUILD.md)
 

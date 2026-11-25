@@ -12,3 +12,17 @@ The template retains `MacPro7,1` and the tested physical boot settings. Replace 
 Keep a single copy of each placeholder field. Supply the ACPI tables, port map, OpenCore 1.0.5 drivers and kexts from your local build inputs. The [dependency inventory](../evidence/efi-template-dependencies.json) lists their paths. The template directory contains the configuration and picker visibility setting.
 
 The kernel patch entries represent the tested BootKC. Regenerate them with HAO's binder for each newly linked collection and validate with matching OpenCore 1.0.5 `ocvalidate`. Keep the existing Tahoe FileVault guard limited to Darwin 21–25. Select **Later** in the Golden Gate FileVault prompt. The tested boot path used Tahoe's `apfs_aligned.efi`, APFS `GlobalConnect` and `-crypt_force_avx`. The desktop baseline had WhateverGreen and RadeonBoost disabled.
+
+## Local inputs and BootKC binding
+
+Supply matching OpenCore 1.0.5 `BOOTx64.efi`, `OpenCore.efi`, `OpenRuntime.efi`, `OpenCanopy.efi`, its resources, HfsPlus and the Tahoe APFS driver. Bring compatible ACPI tables, a board-specific USB map, and the enabled local kext bundles listed in the dependency inventory, including Lilu, VirtualSMC, CpuTscSync, RTCMemoryFixup, IntelLucy, AGPMEnabler, RestrictEvents, the board and display injectors, CryptexFixup, IntelCommpage and HaoExec. Confirm each device path and board table before enabling its entry.
+
+The four early VM/page-alias XNU patches and the HAO AMFI patch are bound by HAO against the newly linked BootKC. Regenerate them and stamp HaoExec with the matching build inputs. The existing Tahoe-compatible guards and patch entries have their own kernel ranges. Use `plutil -lint` and OpenCore 1.0.5 `ocvalidate` on the final EFI. [Collection binding evidence](../evidence/collection-binding.json) · [Assembly guide](../docs/BUILD.md)
+
+## SimpleHDA 1.0.2 and optical audio
+
+The tested release variant loads Lilu 1.7.2, AppleALC 1.9.8 and SimpleHDA 1.0.2 RELEASE in that order, with `DisableLinkeditJettison`, `shda-lang=en`, and a Darwin 27 range for SimpleHDA. Supply those bundles locally. The enabled board HDEF SSDT must provide input `layout-id` 2 at the X299 HDEF path. Select **Digital Out** in Sound and play known audio. The test confirmed audible two-channel optical S/PDIF at 44.1 kHz through the Realtek ALC S1220A and Edifier 361S. Internal Speakers and Line Out were listed. [SimpleHDA 1.0.2 release](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2) · [Selected hardware results](../evidence/desktop-follow-up.json)
+
+## Optional SimpleBCM compatibility
+
+The template leaves SimpleBCM disabled. The hardware test used laobamac's SimpleBCM 1.2.1 with a local 26B131 DEBUG profile at `74b43f647398505b5968b517019451a5548fe5b6`, bound to the matching local BootKC. Keep that binary local. Enable its single Darwin-27 entry only when you have verified a matched build. Keep AppleVTD active for this tested Wi-Fi configuration (`DisableIoMapper=false`), use native IOSkywalkFamily and IO80211Family, and leave the competing legacy injectors disabled. See the [hardware and Continuity results](../README.md#continuity-results) and the [SimpleBCM release](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1). Driver development belongs in laobamac's project.

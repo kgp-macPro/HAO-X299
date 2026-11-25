@@ -2,6 +2,33 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## November 25 hardware follow-up
+
+The four public copies mask account names, private network and device labels, and unrelated identifiers. Each link opens the full-resolution public copy.
+
+These are physical X299 captures from Golden Gate 27.2.1 (`26B131`). The desktop image is from November 24. The audio and Wi-Fi captures are from November 25.
+
+<details>
+<summary>Restored app icons, SimpleHDA and Broadcom Wi-Fi</summary>
+
+[![Distinct application icons in Finder and Dock after the X299 desktop fixes](images/breaking-news/finder-dock-restored.png)](images/breaking-news/finder-dock-restored.png)
+
+The app icons are visible in Finder and Dock in the main account after loading the Radeon VII RenderBox adapter and rebuilding the affected per-user caches. Calendar displays the static app icon. [Desktop video](https://youtu.be/PfnWvd7GKYI)
+
+[![Hackintool showing AppleHDA and the Realtek codec, with Digital Out in the Sound menu](images/breaking-news/simplehda-digital-out.png)](images/breaking-news/simplehda-digital-out.png)
+
+The screenshot shows AppleHDA binding to the Realtek ALC S1220A and the **Digital Out** entry. The user later confirmed optical S/PDIF playback on the Edifier 361S after selecting that output.
+
+[![Golden Gate build information and Wi-Fi settings showing a connected network](images/breaking-news/simplebcm-wifi-connected.png)](images/breaking-news/simplebcm-wifi-connected.png)
+
+The Wi-Fi pane shows the network connected. The separate interface-bound HTTPS test verified traffic over Wi-Fi interface `en5` while Ethernet was also available.
+
+[![iPhone 18 Pro Personal Hotspot selected in the Wi-Fi menu](images/breaking-news/iphone-personal-hotspot.png)](images/breaking-news/iphone-personal-hotspot.png)
+
+The Wi-Fi menu shows the iPhone 18 Pro Personal Hotspot selected. The user confirmed the connection worked.
+
+</details>
+
 <details>
 <summary>Physical X299 boot and Radeon VII</summary>
 

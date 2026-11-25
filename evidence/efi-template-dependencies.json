@@ -1,6 +1,6 @@
 {
   "opencore_version": "1.0.5",
-  "configuration_sha256": "d4ef587ca48082f0a645452d6549cd3544871c31137b7452432431ddbc4c3fce",
+  "configuration_sha256": "0c0979da29ede671dd2c880f1377e5bd6f17a8e5d7b28daa887107861a9b44d9",
   "acpi": [
     {
       "path": "DMAR.aml",
@@ -91,22 +91,22 @@
       "max_kernel": ""
     },
     {
-      "path": "SimpleBCM.kext",
-      "enabled": false,
-      "min_kernel": "25.0.0",
-      "max_kernel": "25.99.99"
-    },
-    {
       "path": "AppleALC.kext",
-      "enabled": false,
+      "enabled": true,
       "min_kernel": "",
       "max_kernel": ""
     },
     {
       "path": "SimpleHDA.kext",
+      "enabled": true,
+      "min_kernel": "27.0.0",
+      "max_kernel": "27.99.99"
+    },
+    {
+      "path": "SimpleBCM.kext",
       "enabled": false,
-      "min_kernel": "",
-      "max_kernel": ""
+      "min_kernel": "27.0.0",
+      "max_kernel": "27.99.99"
     },
     {
       "path": "AirportBrcmFixup.kext",
@@ -269,8 +269,5 @@
       "enabled": true
     }
   ],
-  "open_core": [
-    "EFI/BOOT/BOOTx64.efi",
-    "EFI/OC/OpenCore.efi"
-  ]
+  "open_core": "EFI/BOOT/BOOTx64.efi"
 }

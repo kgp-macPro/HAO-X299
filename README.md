@@ -2,11 +2,32 @@
 
 **This project is built on HAO by lythka and the HAO contributors.** HAO provides the Golden Gate image assembly pipeline, the Intel boot and recovery workflow, the kernel-collection tools, the OpenCore patch binder and the runtime. This repository documents our X299 adaptation and the results of running it on physical hardware. [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
 
-Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. The build is experimental and has known desktop and application failures.
+Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. Finder and Dock are now fully usable on the physical X299, and application icons render correctly in both. This remains an experimental build for this specific hardware configuration.
 
-![About This Hack on the physical X299 displays Golden Gate 27.2.1 and Radeon VII Metal 3](screenshots/images/physical-x299/about-this-hack-metal-3.png)
+## Breaking News
 
-*Physical X299 desktop. About This Hack (Glass) reports an AMD Radeon VII with 16 GB and Metal 3. The render and compute test below ran separately on the same Radeon VII.*
+The November 25, 2026 hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, Radeon VII and dedicated 970 PRO.
+
+- **Finder, Dock and app icons are back.** We adapted StefanAlMare's Finder/IconServices, Dock, Option-key and Foundation desktop work. Our Radeon VII RenderBox adapter keeps Golden Gate's native blend shader and gives it a separate copy of the destination texture to read. The live IconServices service loaded the adapter, and rebuilding the affected per-user icon caches restored the app icons in the main account.
+- **The desktop workflows we retested work again.** Finder copied and launched About This Hack from its DMG, the Intel ChatGPT app installed and ran with Codex, and Apple Account sign-in succeeded. KGP now uses Golden Gate directly for day-to-day work on the X299 port. Brave works through a dedicated Dock launcher with its own profile and `--disable-features=AperitifHelpers`. YouTube opens from the Dock as a Safari web app.
+- **Optical audio works with SimpleHDA.** AppleHDA detected the Realtek ALC S1220A. We heard playback over optical S/PDIF on the Edifier 361S with **Digital Out** selected.
+- **Broadcom Wi-Fi works in the SimpleBCM hardware test.** An X299 test build of laobamac's SimpleBCM 1.2.1 DEBUG joined WPA3-Personal on the BCM943602CDP with AppleVTD active. An HTTPS request bound to Wi-Fi interface `en5` returned HTTP 200 with successful TLS verification. iPhone 18 Pro Personal Hotspot also worked.
+- **The Radeon VII still passes Metal render and compute tests.** The combined audio and Wi-Fi test boot returned all 256 RGBA pixels and 64 compute values correctly.
+
+[![Restored application icons in Finder and Dock on the physical X299](screenshots/images/breaking-news/finder-dock-restored.png)](screenshots/images/breaking-news/finder-dock-restored.png)
+
+[Watch the Finder, Dock and restored app icons on the physical X299](https://youtu.be/PfnWvd7GKYI)
+
+<details>
+<summary>SimpleHDA, Broadcom Wi-Fi and Personal Hotspot screenshots</summary>
+
+| SimpleHDA and Digital Out | Broadcom Wi-Fi connected | iPhone 18 Pro Personal Hotspot |
+| --- | --- | --- |
+| [![Hackintool shows AppleHDA and the Sound menu lists Digital Out](screenshots/images/breaking-news/simplehda-digital-out.png)](screenshots/images/breaking-news/simplehda-digital-out.png) | [![Golden Gate and the connected Wi-Fi network in System Settings](screenshots/images/breaking-news/simplebcm-wifi-connected.png)](screenshots/images/breaking-news/simplebcm-wifi-connected.png) | [![iPhone 18 Pro Personal Hotspot selected in the Wi-Fi menu](screenshots/images/breaking-news/iphone-personal-hotspot.png)](screenshots/images/breaking-news/iphone-personal-hotspot.png) |
+
+</details>
+
+[All screenshots and test details](screenshots/README.md#november-25-hardware-follow-up) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
 
 ## What comes from HAO and what we added
 
@@ -20,6 +41,9 @@ The tested upstream pins are HAO Patcher [`b3367205`](https://github.com/lythka/
 | Local HAO runtime inputs | Built and recorded the payload and shim variants from pinned HAO sources after the packaged runtime asset returned HTTP 404 during the build. The tested variant lacks the external interface units, prebuilt ABI thunks and Swift async provider. |
 | Radeon VII support and evidence | Selected the Tahoe Vega 20 kexts and the Radeon Metal plug-in with its userspace dependencies. Verified seven Vega 20 providers in the collections and wrote a Metal test that reads back rendered pixels and compute results from the physical Radeon VII. |
 | Boot and installation verification | Diagnosed APFS discovery and AVX2 Cryptex startup on the test image. The working candidate used the Tahoe APFS EFI driver and HAO’s AVX2 option. Verified VM setup, FileVault status, and readback of the image deployed to the 970 PRO. |
+| Desktop recovery | Adapted StefanAlMare's four desktop modules to the X299. Built and verified the X299-specific RenderBox adapter and traced the stale IconServices and Dock cache entries in the main hardware account. The isolated adapter comparison passed 14 pixel readbacks across seven apps. |
+| APFS live patching | Ported StefanAlMare's fix for compressed APFS hardlinks into the local HAO live-patch tool. Tested that peer links retain their contents and inode on a disposable APFS volume, including an interrupted patch with rollback. |
+| Audio and wireless compatibility | Validated laobamac's SimpleHDA and SimpleBCM on physical X299 hardware. SimpleBCM is an upstream driver. The reported Wi-Fi result applies to the specific build-bound test configuration described below. |
 
 ### Contributions back to HAO
 
@@ -29,14 +53,14 @@ HAO maintainers are welcome to review, adapt or incorporate these changes. The f
 
 | Check | Result |
 | --- | --- |
-| Boot and desktop | Golden Gate `26B131`, Darwin `27.2.0 x86_64`, and a local desktop on the 970 PRO. The successful baseline used OpenCore 1.0.5 with `MacPro7,1`, WhateverGreen disabled and RadeonBoost disabled. An earlier start reached a black screen. |
+| Boot and desktop | Golden Gate `26B131`, Darwin `27.2.0 x86_64`, reached the desktop on the 970 PRO with OpenCore 1.0.5 and `MacPro7,1`. The later hardware follow-up used diagnostic snapshot XID 182837. Finder, Dock and app icons are usable there. Earlier starts intermittently reached a black screen. |
 | Radeon VII | Physical output to the LG HDR 5K display. The AMD Vega 20 driver and accelerator were present. About This Hack reports Metal 3. GPU render and compute readbacks passed. Hackintool reported a VDA decoder failure. |
 | Ethernet | IntelLucy bound both X550-AT2 ports. The connected `en0` port reported 10GBASE-T and completed an HTTPS request with successful TLS verification. |
 | Bluetooth | Magic Keyboard and Magic Mouse showed as connected in Bluetooth settings. |
-| Audio | USB Audio and LG display audio via HDAU were listed as outputs. Playback and onboard analog audio remain unverified. |
+| Audio | SimpleHDA 1.0.2, Lilu 1.7.2, AppleALC 1.9.8, HDEF input layout 2 and `shda-lang=en`. AppleHDA drove the Realtek ALC S1220A (`10ec:1168`). Optical S/PDIF playback passed at 44.1 kHz with two channels. Internal Speakers and two Line Out entries were listed, and analog playback remains untested. USB Audio and LG display audio via HDAU were also listed. |
 | Sleep and wake | Sleep and wake worked in the physical X299 test. |
 | FileVault | The post-setup desktop run reported FileVault off. APFS reported no encryption or migration on System or Data. |
-| Wi-Fi | The BCM943602CDP (`14e4:43ba`) appeared on PCI. WLAN driver binding and Wi-Fi connectivity were absent. |
+| Wi-Fi | BCM943602CDP (`14e4:43ba`) bound to `AirPort_BrcmNIC` as `en5` with AppleVTD active. The X299 DEBUG profile depends on the matching `26B131` BootKC. WPA3-Personal and interface-bound HTTPS passed on 802.11ac, 5 GHz, channel 44 at 80 MHz. |
 
 ```text
 PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU expectations
@@ -44,14 +68,33 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 
 [Hardware screenshot gallery](screenshots/README.md) · [Metal readback excerpt](evidence/physical-x299-metal-readback.txt) · [Physical FileVault record](evidence/physical-x299-filevault.json)
 
+### Continuity results
+
+| Check | Result |
+| --- | --- |
+| Personal Hotspot | Connected to the iPhone 18 Pro and reported working. |
+| AirDrop | The MacBook Pro and X299 discovered each other in both directions. The attempted file transfers did not complete. |
+| Screen Mirroring | MacBook Pro to X299 worked. In the reverse direction, the Control Center icon disappeared from the X299 menu bar when clicked, blocking the test. |
+| AirPlay video | MacBook Pro to X299 failed. Local movie playback in the Apple TV app on the X299 also failed, leaving X299 to MacBook Pro AirPlay video untested. |
+| Continuity Camera | The iPhone did not appear as a camera option. |
+
 ### Known issues
 
-- Finder became unresponsive when a window was opened during the live test.
-- Safari’s toolbar and the Dock flickered intermittently. Empty icon placeholders were visible on hardware and in the Standard VGA VM.
-- The tested DMGs mounted. Their graphical installation flows immediately became unresponsive when dragging About This Hack to Applications or launching Install ChatGPT from the mounted image. About This Hack later ran from an extracted app bundle.
-- Apple’s **System Information** and **About This Mac** failed to open. A direct launch of System Information returned exit 126 and a HAO code-signature page hash error. The installed file at snapshot XID 1382 matched the build manifest. Both ARM slices passed the static CodeDirectory check for the reported slice-relative offset `0x28000`. The runtime cause remains open.
-- Apple Account sign-in failed.
-- Geekbench 7’s Metal test aborted. Hardware video decoding and repeatable display startup still need validation.
+- **Control Center** crashes when opened. Early crash reports show the same Swift key-path fault before the SimpleHDA and SimpleBCM tests.
+- **System Information** returned exit 126 with a HAO signing-page hash error. The installed executable matched the build artifact, and both ARM slices passed the static CodeDirectory check at the reported offset `0x28000`. The runtime cause remains open. The native Apple-menu **About This Mac** action also fails. **About This Hack** runs.
+- **Dock and window graphics** improved in the later hardware session. The tester reported that flicker and black Dock shadows were absent after the reboot into XID 182837 with the WindowServer capture setting enabled and the SimpleHDA EFI. The Radeon userspace driver and kernel-collection hashes matched the earlier configuration. The cause remains unknown, and the improvement still needs repeat testing.
+- **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
+- **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
+- **GPU benchmarks and video** remain incomplete. Geekbench 7's GPU Metal test aborted, and Hackintool reported a VDA decoder failure. The independent Metal render and compute readbacks passed.
+
+### Next work for HAO-X299
+
+1. Reproduce the long-standing Control Center crash and trace the first failing SwiftUI state update against the early boot logs.
+2. Trace the native System Information and About This Mac launch paths for the actual architecture and runtime signing-page read.
+3. Qualify repeatable display startup and isolate the first incorrect WindowServer render pass. The standalone AppKit Liquid Glass probe reproduced the flicker in `glassBackground`. A private render target stabilized that probe, and the live Metal System Trace captured pass and surface metadata. A comparable live pixel readback remains open.
+4. Validate the dynamic Calendar tile in the real Dock host. Revisit media playback and video decoding with local playback as the first check.
+
+SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardware and configuration.
 
 ## How the image was built
 
@@ -65,14 +108,20 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 ## Contributors
 
 - **KGP ([kgp-macPro](https://github.com/kgp-macPro))** led the X299 project, defined the build and test scope, supplied the system and reference EFI, and performed the physical hardware tests.
-- **Codex** implemented the X299 build and verification work with KGP, including the recipe and EFI support, Intel build diagnostics, Vega 20 donor verification, VM and hardware test tooling, and release preparation.
+- **Codex** implemented the X299 build and verification work with KGP, including the recipe and EFI support, Intel build diagnostics, Vega 20 donor verification, the desktop adaptations, the Radeon VII RenderBox adapter, VM and hardware test tooling, and release preparation.
 - **ChatGPT** helped interpret results and prepare the technical documentation.
 
 ## Upstream Credits
 
 - **lythka and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
-- **Acidanthera** for OpenCore, Lilu, CryptexFixup and related tooling, **Dortania** for OpenCore Legacy Patcher and PatcherSupportPkg, and the **IntelLucy** maintainers for the X550 Ethernet driver. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
+- **Acidanthera** for OpenCore, Lilu, CryptexFixup and AppleALC, **Dortania** for OpenCore Legacy Patcher and PatcherSupportPkg, and the **IntelLucy** maintainers for the X550 Ethernet driver. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
 - **QEMU**, **TianoCore/OVMF**, and **Apple** for the virtualization, firmware, system and toolchain components used locally.
 - **Alexander Skula (2009-Nissan-Cube), perez987 (miliuco) and the About This Hack contributors** for the app shown in the physical screenshot. [About This Hack](https://github.com/perez987/About-This-Hack)
+- **StefanAlMare** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
+- **laobamac (laobamac_yyds)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
 
-StefanAlMare’s **GoldenGate-MBP91** was reviewed as an independent hardware reference. [Comparison at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/6b70fde2cb79e882904af43c1aa2ec983ed51a05)
+[Source and component provenance](docs/PROVENANCE.md)
+
+## Follow-up build tools
+
+[Desktop profile](tools/desktop-profile/README.md) · [Radeon VII RenderBox adapter](tools/renderbox/README.md) · [Per-user icon-cache recovery](tools/icon-cache/README.md) · [APFS live-patch regression](tools/apfs-livepatch/README.md) · [EFI configuration](efi/README.md)
