@@ -1,0 +1,11 @@
+--- a/efi/EFI/OC/config.plist
++++ b/efi/EFI/OC/config.plist
+@@ -3175,7 +3175,7 @@
+ 				<key>Comment</key>
+ 				<string>V1.3 @chinamobilemag.de</string>
+ 				<key>Enabled</key>
+-				<false/>
++				<true/>
+ 				<key>ExecutablePath</key>
+ 				<string></string>
+ 				<key>MaxKernel</key>

@@ -26,3 +26,9 @@ The tested release variant loads Lilu 1.7.2, AppleALC 1.9.8 and SimpleHDA 1.0.2 
 ## Optional SimpleBCM compatibility
 
 The template leaves SimpleBCM disabled. The hardware test used laobamac's SimpleBCM 1.2.1 with a local 26B131 DEBUG profile at `74b43f647398505b5968b517019451a5548fe5b6`, bound to the matching local BootKC. Keep that binary local. Enable its single Darwin-27 entry only when you have verified a matched build. Keep AppleVTD active for this tested Wi-Fi configuration (`DisableIoMapper=false`), use native IOSkywalkFamily and IO80211Family, and leave the competing legacy injectors disabled. See the [hardware and Continuity results](../README.md#continuity-results) and the [SimpleBCM release](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1). Driver development belongs in laobamac's project.
+
+## Optional RadeonBoost comparison
+
+The sanitised template carries the disabled `RadeonBoost.kext` entry. For the tested Radeon VII comparison, supply the original RadeonBoost 1.3 bundle credited to CMMChris (ChinaMobileMag) as a local input and apply the [single-flag delta](radeonboost.patch) to a separate copy of the source kit. Alternatively, set `Enabled = true` on the RadeonBoost entry in a private configuration. Validate the resulting EFI with OpenCore 1.0.5 `ocvalidate`.
+
+The only EFI change between the two observed Geekbench 7.1.0 Metal runs was the RadeonBoost enable flag. Both runs used 26B131 on XID 219510 with the same kernel collections. Metal rose from 54,600 to 66,929 (+22.6%). The OpenCL comparison against an earlier system build is a separate historical result. [Benchmark and hardware evidence](../evidence/november-26-radeon-results.json)

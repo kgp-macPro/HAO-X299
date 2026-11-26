@@ -6,7 +6,27 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
-The November 25, 2026 hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, Radeon VII and dedicated 970 PRO.
+### November 26, 2026 · Radeon VII benchmarks and Final Cut Pro
+
+On the physical ASUS WS X299 Sage/10G, the Core i9-7980XE completed the single- and multi-core tests in both benchmark suites. The Radeon VII completed all eleven Geekbench 7 workloads under both Metal and OpenCL and rendered the full Cinebench Redshift scene over Metal. These results exercise CPU workloads, GPU compute through two APIs, and GPU rendering on the same Golden Gate installation.
+
+The benchmark system ran macOS 27.2.1 (`26B131`) from APFS snapshot XID 219510 on the Samsung 970 PRO with RadeonBoost enabled. It has an 18-core, 36-thread Core i9-7980XE, 128 GB of DDR4 and a Radeon VII with 16 GB of VRAM.
+
+| Benchmark | CPU single-core | CPU multi-core | Radeon VII Metal | Radeon VII OpenCL |
+| --- | ---: | ---: | ---: | ---: |
+| Geekbench 7.1.0 AVX2 | 1,419 | 14,776 | **66,929** | **54,120** |
+| Cinebench 2024.1 | 69 | 1,482 | **4,658** (Redshift GPU render) | — |
+
+- **Metal.** Geekbench used to abort in Background Blur because MPSGraph requested a Shared Placement Heap on the discrete Radeon VII. A helper loaded by the Radeon Metal userspace driver uses Private storage for that heap and its associated buffers at the two affected allocation sites. The original Geekbench app now completes the suite. A separate Metal check matched 256 RGBA pixels and 64 compute values against the CPU reference.
+- **OpenGL and OpenCL.** A Mach-O subtype adjustment to the Radeon OpenGL plug-in restored accelerated RGB8 and RGB10 contexts and exposed the Radeon VII to OpenCL. We retained Golden Gate's OpenCL frontend and restored the AMD compiler chain and CVMS services from Tahoe `25G342`. The regular system services compiled and ran a test kernel on the Radeon VII, with all 256 output values matching the reference.
+- **RadeonBoost.** Enabling it was the only EFI change between the two Geekbench 7.1.0 Metal runs on XID 219510. Metal went from **54,600 to 66,929 (+22.6%)**, and Background Blur went from **54.9 to 74.9 images/s**. An OpenCL A/B run on the same snapshot is pending.
+- **Final Cut Pro Creator Studio 13.0 (460023).** On XID 211445, a separate Dock launcher with local administrator authorisation opened the Apple-signed Intel app. We imported a clip, played it in the timeline, exported H.264 with AAC and decoded all **5,121** frames of the export. The regular launch still hits a `dyld` path-resolution error. Hardware encoding was unverified.
+
+[November 26 screenshots](screenshots/README.md#november-26-radeon-vii-benchmarks-and-final-cut-pro) · [Hardware results and release checks](evidence/november-26-radeon-results.json)
+
+### November 25, 2026 · Desktop, audio and Wi-Fi
+
+This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, Radeon VII and dedicated 970 PRO.
 
 - **Finder, Dock and app icons are back.** We adapted StefanAlMare's Finder/IconServices, Dock, Option-key and Foundation desktop work. Our Radeon VII RenderBox adapter keeps Golden Gate's native blend shader and gives it a separate copy of the destination texture to read. The live IconServices service loaded the adapter, and rebuilding the affected per-user icon caches restored the app icons in the main account.
 - **The desktop workflows we retested work again.** Finder copied and launched About This Hack from its DMG, the Intel ChatGPT app installed and ran with Codex, and Apple Account sign-in succeeded. KGP now uses Golden Gate directly for day-to-day work on the X299 port. Brave works through a dedicated Dock launcher with its own profile and `--disable-features=AperitifHelpers`. YouTube opens from the Dock as a Safari web app.
@@ -39,7 +59,7 @@ The tested upstream pins are HAO Patcher [`b3367205`](https://github.com/lythka/
 | Intel build and kext linking | Ran the complete HAO assembly in Intel Tahoe Recovery on the X299. Isolated the kernel-only link to the staged kext files’ ownership. Added a diagnostic probe for that condition and verified that correcting the files to `root:wheel` allowed Tahoe’s `kmutil` to link both collections. |
 | Build-tool fixes | Updated staging to handle paths with spaces and respect `TMPDIR`. Added a fallback for CoreWiFi and IO80211 inspection when the Intel host tools cannot name an ARM Mach-O subtype in `26B131`. It selects the slice by numeric CPU type and subtype. WLAN device support is a separate issue. |
 | Local HAO runtime inputs | Built and recorded the payload and shim variants from pinned HAO sources after the packaged runtime asset returned HTTP 404 during the build. The tested variant lacks the external interface units, prebuilt ABI thunks and Swift async provider. |
-| Radeon VII support and evidence | Selected the Tahoe Vega 20 kexts and the Radeon Metal plug-in with its userspace dependencies. Verified seven Vega 20 providers in the collections and wrote a Metal test that reads back rendered pixels and compute results from the physical Radeon VII. |
+| Radeon VII support and evidence | Selected the Tahoe Vega 20 kexts and Radeon Metal plug-in, verified seven Vega 20 providers in the collections, and built a Metal readback test. The latest follow-up adds the build-specific MPSGraph allocation fix, the OpenGL subtype adjustment and the AMD OpenCL compiler overlay. |
 | Boot and installation verification | Diagnosed APFS discovery and AVX2 Cryptex startup on the test image. The working candidate used the Tahoe APFS EFI driver and HAO’s AVX2 option. Verified VM setup, FileVault status, and readback of the image deployed to the 970 PRO. |
 | Desktop recovery | Adapted StefanAlMare's four desktop modules to the X299. Built and verified the X299-specific RenderBox adapter and traced the stale IconServices and Dock cache entries in the main hardware account. The isolated adapter comparison passed 14 pixel readbacks across seven apps. |
 | APFS live patching | Ported StefanAlMare's fix for compressed APFS hardlinks into the local HAO live-patch tool. Tested that peer links retain their contents and inode on a disposable APFS volume, including an interrupted patch with rollback. |
@@ -53,8 +73,8 @@ HAO maintainers are welcome to review, adapt or incorporate these changes. The f
 
 | Check | Result |
 | --- | --- |
-| Boot and desktop | Golden Gate `26B131`, Darwin `27.2.0 x86_64`, reached the desktop on the 970 PRO with OpenCore 1.0.5 and `MacPro7,1`. The later hardware follow-up used diagnostic snapshot XID 182837. Finder, Dock and app icons are usable there. Earlier starts intermittently reached a black screen. |
-| Radeon VII | Physical output to the LG HDR 5K display. The AMD Vega 20 driver and accelerator were present. About This Hack reports Metal 3. GPU render and compute readbacks passed. Hackintool reported a VDA decoder failure. |
+| Boot and desktop | Golden Gate `26B131`, Darwin `27.2.0 x86_64`, boots on the 970 PRO with OpenCore 1.0.5 and `MacPro7,1`. The November 26 benchmark snapshot is XID 219510. Finder, Dock and app icons are usable. Earlier starts intermittently reached a black screen. |
+| Radeon VII | Physical output to the LG HDR 5K display. We verified accelerated OpenGL contexts, OpenCL kernel execution, and Metal render and compute readbacks. Geekbench 7 Metal and OpenCL and Cinebench 2024.1 Redshift all completed. [Benchmarks](#november-26-2026--radeon-vii-benchmarks-and-final-cut-pro) |
 | Ethernet | IntelLucy bound both X550-AT2 ports. The connected `en0` port reported 10GBASE-T and completed an HTTPS request with successful TLS verification. |
 | Bluetooth | Magic Keyboard and Magic Mouse showed as connected in Bluetooth settings. |
 | Audio | SimpleHDA 1.0.2, Lilu 1.7.2, AppleALC 1.9.8, HDEF input layout 2 and `shda-lang=en`. AppleHDA drove the Realtek ALC S1220A (`10ec:1168`). Optical S/PDIF playback passed at 44.1 kHz with two channels. Internal Speakers and two Line Out entries were listed, and analog playback remains untested. USB Audio and LG display audio via HDAU were also listed. |
@@ -82,17 +102,18 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 
 - **Control Center** crashes when opened. Early crash reports show the same Swift key-path fault before the SimpleHDA and SimpleBCM tests.
 - **System Information** returned exit 126 with a HAO signing-page hash error. The installed executable matched the build artifact, and both ARM slices passed the static CodeDirectory check at the reported offset `0x28000`. The runtime cause remains open. The native Apple-menu **About This Mac** action also fails. **About This Hack** runs.
-- **Dock and window graphics** improved in the later hardware session. The tester reported that flicker and black Dock shadows were absent after the reboot into XID 182837 with the WindowServer capture setting enabled and the SimpleHDA EFI. The Radeon userspace driver and kernel-collection hashes matched the earlier configuration. The cause remains unknown, and the improvement still needs repeat testing.
+- **Liquid Glass artifacts** can recur in Dock backgrounds and window toolbars, and can persist after closing a window or locking and unlocking. A session after restarting showed a stable desktop. The first failing pass in the live WindowServer remains open.
 - **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
 - **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
-- **GPU benchmarks and video** remain incomplete. Geekbench 7's GPU Metal test aborted, and Hackintool reported a VDA decoder failure. The independent Metal render and compute readbacks passed.
+- **Hardware video decoding** remains unverified. Hackintool reported a VDA decoder failure.
 
 ### Next work for HAO-X299
 
-1. Reproduce the long-standing Control Center crash and trace the first failing SwiftUI state update against the early boot logs.
-2. Trace the native System Information and About This Mac launch paths for the actual architecture and runtime signing-page read.
-3. Qualify repeatable display startup and isolate the first incorrect WindowServer render pass. The standalone AppKit Liquid Glass probe reproduced the flicker in `glassBackground`. A private render target stabilized that probe, and the live Metal System Trace captured pass and surface metadata. A comparable live pixel readback remains open.
-4. Validate the dynamic Calendar tile in the real Dock host. Revisit media playback and video decoding with local playback as the first check.
+1. Fix the Liquid Glass artifacts by isolating the first incorrect WindowServer render pass. The standalone AppKit probe reproduced the flicker in `glassBackground`. A private render target stabilized that probe, and the live Metal System Trace captured pass and surface metadata. A comparable live pixel readback remains open.
+2. Qualify repeatable display startup.
+3. Reproduce the long-standing Control Center crash and trace the first failing SwiftUI state update against the early boot logs.
+4. Trace the native System Information and About This Mac launch paths for the actual architecture and runtime signing-page read.
+5. Validate the dynamic Calendar tile in the real Dock host. Revisit media playback and video decoding with local playback as the first check.
 
 SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardware and configuration.
 
@@ -123,5 +144,7 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 [Source and component provenance](docs/PROVENANCE.md)
 
 ## Follow-up build tools
+
+[Radeon VII OpenGL and OpenCL](tools/radeon-opencl/README.md) · [Radeon VII MPSGraph heap compatibility](tools/mpsgraph-heap/README.md) · [Optional RadeonBoost comparison](efi/README.md#optional-radeonboost-comparison)
 
 [Desktop profile](tools/desktop-profile/README.md) · [Radeon VII RenderBox adapter](tools/renderbox/README.md) · [Per-user icon-cache recovery](tools/icon-cache/README.md) · [APFS live-patch regression](tools/apfs-livepatch/README.md) · [EFI configuration](efi/README.md)

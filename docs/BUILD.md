@@ -88,10 +88,12 @@ The QEMU test used a virtual NVMe without SATA, Standard VGA, a VM-only MCE repo
 
 ## Desktop overlays and rollback
 
-Assemble a base 26B131 system first. Apply [the compressed-hardlink fix](../tools/apfs-livepatch/README.md) to the local pinned HAO Patcher checkout before using live patch on APFS. Keep the patched HAO tools and local overlays with the test image. The source kit adds two optional build steps:
+Assemble a base 26B131 system first. Apply [the compressed-hardlink fix](../tools/apfs-livepatch/README.md) to the local pinned HAO Patcher checkout before using live patch on APFS. Keep the patched HAO tools and local overlays with the test image.
 
 - Build the [four-module desktop profile](../tools/desktop-profile/README.md) with the pinned HAO Runtime and an Apple-signed Tahoe 25G422 Intel Finder agent. Keep this donor separate from the 25G342 base assembly.
 - Build the [Radeon VII RenderBox overlay](../tools/renderbox/README.md) from the original 26B131 x86_64 OS Cryptex and matching installed Framework resources. The output includes an Apple system binary and must be stored locally.
+- Build the [Radeon VII OpenGL and OpenCL overlay](../tools/radeon-opencl/README.md) from the original 26B131 X299 OpenGL input and the matching 25G342 compiler and cache inputs. The archived physical qualification used XID 211445.
+- Build the [Radeon VII MPSGraph overlay](../tools/mpsgraph-heap/README.md) from the original Radeon Metal bundle used in the 26B131 X299 assembly. The archived XID 219510 hardware run carried forward the OpenGL and OpenCL overlay and used XID 211445 as the rollback point. [RadeonBoost](../efi/README.md#optional-radeonboost-comparison) is a separate EFI option.
 
 Run the HAO live-patch command only from the backed-up Golden Gate test system. Supply the path of the locally patched HAO executable and one locally built overlay. Confirm the dry run before applying. Reboot before starting another transaction.
 

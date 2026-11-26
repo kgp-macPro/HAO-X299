@@ -24,6 +24,6 @@ swiftc -O -target x86_64-apple-macos26.0 tools/metal-readback.swift -o metal-rea
 ./metal-readback
 ```
 
-The probe matches PCI `1002:66af` in IORegistry and tests a 16×16 off-screen render with 256 expected pixels and a compute dispatch with 64 expected output words. Save the complete output and note whether both comparisons passed. An account sign-in can follow through **System Settings → Sign In** once networking works. Recheck the FileVault and APFS state after signing in. [Apple sign-in steps](https://support.apple.com/guide/mac-help/sign-in-to-your-apple-account-mchla99dc8da/mac)
+The probe matches PCI `1002:66af` in IORegistry and tests a 16×16 off-screen render with 256 expected pixels and a compute dispatch with 64 expected output words. Save the complete output and note whether both comparisons passed. An account sign-in can follow through **System Settings → Sign In** once networking works. Recheck the FileVault and APFS state after signing in. [Apple sign-in steps](https://support.apple.com/en-ie/guide/mac-help/mchla99dc8da/mac)
 
 If the new system stalls, save the visible last screen. Use the one-time firmware picker to boot back through the production Broadcom EFI and choose Tahoe. That EFI reapplies the recorded Tahoe NVRAM values. The current EFI template enables the locally supplied Lilu, AppleALC and SimpleHDA audio stack. SimpleBCM remains an opt-in third-party compatibility test. Confirm boot and Metal before evaluating audio or Wi-Fi. [EFI inputs and test steps](../efi/README.md)

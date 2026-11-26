@@ -1,0 +1,13 @@
+{
+  "hardware_snapshot_xid": 219510,
+  "hash_scope": "The three bundle-relative files used for the archived hardware run. Local signing can change output hashes.",
+  "helper_image_uuid": "AEE3A3CC-B75D-349D-AFA1-780886CE52E4",
+  "metal_driver_image_uuid": "362C4E48-225A-57F9-9C39-51A1A09B21B3",
+  "mpsgraph_image_uuid": "D4FFAE50-02E4-37FD-A965-3844E111951A",
+  "payload_sha256": {
+    "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "ca0694b05de412fe560bc000b76ace1e9996b4e2f21af01cfe28078df4191a6d",
+    "Contents/MacOS/AMDRadeonX5000MTLDriver": "24eb70cd84e810f1526bb8e2687189164884aa2cfeb4077b5b7b841347dd6e08",
+    "Contents/_CodeSignature/CodeResources": "1a3cf38384f223a2be71e15567009b01533de68e15aa34d186266678670f061a"
+  },
+  "target_build": "26B131"
+}

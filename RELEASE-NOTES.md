@@ -1,30 +1,38 @@
-# HAO-X299 v0.1.0-experimental.2
+# HAO-X299 v0.1.0-experimental.3
 
-**Finder, Dock and app icon rendering are back on the physical X299.** This follow-up to the first experimental release covers macOS Golden Gate 27.2.1 (`26B131`) on an ASUS WS X299 Sage/10G with a Core i9-7980XE, Radeon VII and dedicated Samsung 970 PRO.
-
-HAO-X299 is based on the build, boot and Intel runtime work by **lythka and the HAO contributors**. We adapted **StefanAlMare's GoldenGate-MBP91** desktop modules and compressed-APFS-hardlink fix. X299 adds the Radeon VII RenderBox adapter, the per-user icon recovery procedure, and board-specific integration and verification. **laobamac** develops SimpleHDA and SimpleBCM, which we used for the hardware tests. [HAO Patcher](https://github.com/lythka/hao-patcher) · [GoldenGate-MBP91](https://github.com/StefanAlMare/GoldenGate-MBP91) · [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
+**Geekbench 7 now completes Metal and OpenCL on the Radeon VII, and Cinebench 2024.1 completes a full Redshift GPU render over Metal.** On the same physical Intel X299 running macOS 27.2.1 Golden Gate (`26B131`), the Core i9-7980XE also completed both suites' single- and multi-core tests. These runs exercise the CPU, two GPU compute APIs, and GPU rendering.
 
 ## What changed
 
-- **Finder, Dock and icons.** The four-module desktop profile covers Finder/IconServices, Dock, Option-key handling and Foundation `DateComponents`. The Radeon VII icon workaround preserves the original blend shader and reads the destination from a separate texture. On hardware, rebuilding the affected user caches restored the Finder and Dock icons. [Desktop demonstration](https://youtu.be/PfnWvd7GKYI)
-- **Desktop workflows.** The tested DMG installation flows work again, including About This Hack and the Intel ChatGPT app with Codex. Apple Account sign-in succeeded. The Brave Dock launcher works with a dedicated profile and the Aperitif helper disabled. Safari's YouTube web app also opens from the Dock.
-- **Optical S/PDIF.** AppleHDA detected the Realtek ALC S1220A with SimpleHDA 1.0.2, and playback was audible on the Edifier 361S through `Digital Out`. Built-in speaker and analog Line Out entries were visible.
-- **Broadcom Wi-Fi.** The build-specific SimpleBCM 1.2.1 DEBUG test joined WPA3-Personal on the BCM943602CDP with AppleVTD active. An HTTPS request bound to `en5` returned HTTP 200 with successful TLS verification. iPhone 18 Pro Personal Hotspot and MacBook Pro to X299 Screen Mirroring also worked. SimpleBCM remains a third-party driver, and this hardware result applies to the tested DEBUG profile and matching BootKC.
-- **Metal regression test.** All 256 rendered pixels and 64 compute values matched the CPU reference on the combined audio and Wi-Fi hardware boot.
-- **APFS live-patch tool.** The compressed-hardlink correction preserved peer contents and inode identity in local APFS testing, including a forced rollback case.
+- **Metal on Radeon VII.** During Geekbench's Background Blur workload, MPSGraph requested a shared placement heap on the discrete Radeon VII, and Metal rejected the allocation. The Radeon Metal userspace helper uses private storage for the heap and its associated buffers at the two affected allocation sites. The original Geekbench app completed all eleven Metal workloads on XID 219510. Separate hardware checks matched 256 RGBA pixels and 64 compute values against the CPU reference.
+- **OpenGL and OpenCL.** An x86_64 subtype adjustment to the Radeon OpenGL plug-in restored accelerated RGB8 and RGB10 contexts. The OpenCL overlay retains Golden Gate's native frontend and restores the AMD compiler chain and CVMS services from Tahoe `25G342`. A test kernel compiled and ran through those services on the Radeon VII, with all 256 output values matching the reference.
+- **RadeonBoost.** Enabling RadeonBoost was the only EFI change between the two Geekbench 7.1.0 Metal runs on XID 219510. The score rose from **54,600 to 66,929 (+22.6%)**. Background Blur rose from 54.9 to 74.9 images/s. An OpenCL comparison with and without RadeonBoost on the same snapshot is pending.
+- **Final Cut Pro Creator Studio 13.0 (460023).** In the hardware test on XID 211445, a separate Dock launcher with local administrator authorisation opened the Apple-signed Intel app. Import, timeline playback and H.264/AAC export passed. All 5,121 video frames in the export decoded successfully. The regular app launch still hits the `dyld` path-resolution error. Hardware encoding was unverified.
 
-[Breaking News and hardware results](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.2/README.md#breaking-news) · [Screenshots](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.2/screenshots/README.md#november-25-hardware-follow-up)
+## Physical X299 results
 
-## Known issues
+ASUS WS X299 Sage/10G, Core i9-7980XE (18 cores, 36 threads), 128 GB DDR4 and AMD Radeon VII (16 GB). The benchmarks ran on Golden Gate 27.2.1 (`26B131`), snapshot XID 219510 on the Samsung 970 PRO, with RadeonBoost enabled.
 
-- Control Center still crashes. Its icon disappears when clicked and blocks Screen Mirroring from the X299 to the MacBook Pro. System Information and the native Apple-menu About This Mac also remain open issues.
-- AirDrop discovery works in both directions. File transfers failed. AirPlay video from the MacBook Pro to the X299 failed. Local Apple TV movie playback failed on the X299, leaving reverse AirPlay video untested. Continuity Camera did not list the iPhone.
-- Dock and toolbar flicker and black Dock shadows were absent in the later diagnostic session. The cause, persistence and faulty live WindowServer pass remain open. Boot and display startup still need repeatability testing.
-- Calendar shows its static Dock icon. Its dynamic date remains open in the live Dock. Geekbench 7's GPU Metal test aborted, and hardware video decoding remains unverified.
+| Benchmark | CPU single-core | CPU multi-core | Radeon VII Metal | Radeon VII OpenCL |
+| --- | ---: | ---: | ---: | ---: |
+| Geekbench 7.1.0 AVX2 | 1,419 | 14,776 | **66,929** | **54,120** |
+| Cinebench 2024.1 | 69 | 1,482 | **4,658** (Redshift GPU render) | — |
+
+[Hardware screenshots](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.3/screenshots/README.md#november-26-radeon-vii-benchmarks-and-final-cut-pro) · [Hardware results and release checks](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.3/evidence/november-26-radeon-results.json)
+
+## Release verification
+
+The OpenGL/OpenCL and MPSGraph builders were rerun on physical Golden Gate 26B131 using the pinned local inputs and the Intel toolchain. The rebuilt payloads were staged and signature-checked locally. On the existing XID 219510 installation, the release checks passed accelerated RGB8 and RGB10 contexts, the 256-word OpenCL readback, Metal render and compute readbacks, the private-heap blit and the small MPSGraph workload. The score table and the Final Cut results are from the archived November 26 runs.
+
+## Next work
+
+The next priority is the Liquid Glass rendering fault that causes intermittent toolbar flicker and dark patches in the Dock. The first failing pass in the live WindowServer remains open. Hardware video decoding and the regular Final Cut launch also remain open.
 
 ## Release assets
 
-- `HAO-X299-0.1.0-experimental.2.tar.gz` contains the X299 sources, build and verification tools, updated sanitised OpenCore EFI template, documentation, screenshots and selected hardware evidence.
-- `HAO-X299-0.1.0-experimental.2.tar.gz.sha256` carries the archive checksum.
+- `HAO-X299-0.1.0-experimental.3.tar.gz` contains the X299 sources and build tools, sanitised EFI template, documentation, approved screenshots and selected hardware evidence.
+- `HAO-X299-0.1.0-experimental.3.tar.gz.sha256` contains the archive checksum.
 
-Use local Golden Gate and Tahoe inputs, your own SMBIOS values and the EFI patches bound to your BootKC. The archive contains configuration and source material. Apple installers, system images, donor binaries and the SimpleBCM DEBUG kext are local inputs. [Build guide](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.2/docs/BUILD.md) · [EFI guide](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.2/efi/README.md)
+Use local Apple inputs, your own SMBIOS values and the EFI patches bound to your BootKC. [Build guide](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.3/docs/BUILD.md) · [EFI guide](https://github.com/kgp-macPro/HAO-X299/blob/v0.1.0-experimental.3/efi/README.md)
+
+This hardware update builds on lythka and the HAO contributors' build, boot and Intel runtime work and on StefanAlMare's desktop work adapted for X299. [Previous pre-release and credits](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.2)

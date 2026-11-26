@@ -2,6 +2,61 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## November 26 Radeon VII benchmarks and Final Cut Pro
+
+The main benchmark results are from macOS 27.2.1 Golden Gate (`26B131`) on the physical X299, snapshot XID 219510 on the Samsung 970 PRO with RadeonBoost enabled. The Metal control and the earlier Geekbench captures are labelled below.
+
+<details open>
+<summary>Geekbench 7.1.0 results and Cinebench 2024.1 GPU render</summary>
+
+| Geekbench 7.1.0 AVX2 CPU | Geekbench 7.1.0 AVX2 Metal |
+| --- | --- |
+| [![Geekbench CPU result of 1,419 single-core and 14,776 multi-core](images/november-26-hardware/geekbench-7-cpu-result.png)](images/november-26-hardware/geekbench-7-cpu-result.png) | [![Radeon VII Geekbench Metal result of 66,929 with Background Blur completed](images/november-26-hardware/geekbench-7-metal-result.png)](images/november-26-hardware/geekbench-7-metal-result.png) |
+
+| Geekbench 7.1.0 AVX2 OpenCL | Cinebench 2024.1 Redshift GPU |
+| --- | --- |
+| [![Radeon VII Compute Engine Geekbench OpenCL result of 54,120](images/november-26-hardware/geekbench-7-opencl-result.png)](images/november-26-hardware/geekbench-7-opencl-result.png) | [![Cinebench 2024 GPU view showing a Radeon VII Metal render score of 4,658 and both CPU scores](images/november-26-hardware/cinebench-2024-gpu-result.png)](images/november-26-hardware/cinebench-2024-gpu-result.png) |
+
+Cinebench 2024.1 completed the Redshift scene over Metal and reported a CPU MP Ratio of 21.48×. The app was launched from the Tahoe volume while Golden Gate was running.
+
+[![Geekbench 7.1.0 Metal control result of 54,600 on XID 219510 before RadeonBoost was enabled](images/november-26-hardware/geekbench-7-metal-without-radeonboost.png)](images/november-26-hardware/geekbench-7-metal-without-radeonboost.png)
+
+The control ran on XID 219510. Enabling RadeonBoost was the only EFI change for the subsequent result of 66,929.
+
+</details>
+
+<details>
+<summary>Geekbench 7 device selection and earlier results</summary>
+
+| Metal device selection | OpenCL device selection |
+| --- | --- |
+| [![Geekbench set to Metal on AMD Radeon VII](images/november-26-hardware/geekbench-7-metal-device.png)](images/november-26-hardware/geekbench-7-metal-device.png) | [![Geekbench set to OpenCL on AMD Radeon VII Compute Engine](images/november-26-hardware/geekbench-7-opencl-device.png)](images/november-26-hardware/geekbench-7-opencl-device.png) |
+
+The device selections were captured before the XID 219510 benchmark runs.
+
+| Earlier CPU result | Earlier OpenCL result |
+| --- | --- |
+| [![Earlier Geekbench CPU result of 1,423 single-core and 14,831 multi-core](images/november-26-hardware/geekbench-7-earlier-cpu.png)](images/november-26-hardware/geekbench-7-earlier-cpu.png) | [![Earlier Geekbench OpenCL result of 46,354 on the Radeon VII Compute Engine](images/november-26-hardware/geekbench-7-earlier-opencl.png)](images/november-26-hardware/geekbench-7-earlier-opencl.png) |
+
+The earlier OpenCL capture is from a different system state. A RadeonBoost OpenCL A/B test on the same snapshot is pending.
+
+</details>
+
+<details>
+<summary>Final Cut Pro 13.0 on XID 211445</summary>
+
+The separate Dock launcher with local administrator authorisation opened Final Cut Pro 13.0 (460023). A clip was imported and played in the timeline, then exported as H.264 with AAC at 910 × 512 and 30 fps. The exported file lasted 170.7 seconds and decoded through all 5,121 video frames. The encoder path remains unverified. [Export verification record](../evidence/november-26-radeon-results.json)
+
+[![Final Cut Pro editor showing the imported IMG_4405 clip in the timeline on Golden Gate 27.2.1 with Radeon VII](images/november-26-hardware/final-cut-editor-timeline.png)](images/november-26-hardware/final-cut-editor-timeline.png)
+
+The editor shows the `IMG_4405 Hardwaretest` timeline paused at `00:00:43:08`. About This Hack identifies Golden Gate build `26B131` and the Radeon VII.
+
+[![macOS error dialog for the regular Final Cut Pro launch](images/november-26-hardware/final-cut-direct-launch-error.png)](images/november-26-hardware/final-cut-direct-launch-error.png)
+
+The screenshot records the regular launch error, which remains reproducible. The tested editor and export workflow used the separate Dock launcher.
+
+</details>
+
 ## November 25 hardware follow-up
 
 These four images are the original full-resolution captures.
