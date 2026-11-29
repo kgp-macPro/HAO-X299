@@ -6,6 +6,12 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### November 29, 2026 · Full system tour on the physical X299
+
+[Watch the 16:21 demonstration video](https://youtu.be/IHKebvZ7570) of macOS 27.2.1 Golden Gate running on the ASUS WS X299 Sage/10G with an 18-core Core i9-7980XE and Radeon VII. It shows the desktop and Dock; a broad System Settings tour with connected Wi-Fi, Bluetooth devices and Ethernet, General → About, Appearance and displays; web video and Music playback; Geekbench 7 result pages; the Final Cut Pro timeline; the App Store, Hackintool and About This Hack.
+
+This is a system walkthrough. The benchmark figures below come from the separately archived XID 219510 runs, and the verified Final Cut H.264 export was tested on XID 211445. Intermittent Liquid Glass flicker remains under investigation. The native About This Mac window and the separate System Information app remain open issues; General → About inside System Settings is shown working in the video.
+
 ### November 26, 2026 · Radeon VII benchmarks and Final Cut Pro
 
 On the physical ASUS WS X299 Sage/10G, the Core i9-7980XE completed the single- and multi-core tests in both benchmark suites. The Radeon VII completed all eleven Geekbench 7 workloads under both Metal and OpenCL and rendered the full Cinebench Redshift scene over Metal. These results exercise CPU workloads, GPU compute through two APIs, and GPU rendering on the same Golden Gate installation.
@@ -100,9 +106,9 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 
 ### Known issues
 
-- **Control Center** crashes when opened. Early crash reports show the same Swift key-path fault before the SimpleHDA and SimpleBCM tests.
+- **Control Center and menu bar.** The Sound popover opens in later hardware sessions, but the Wi-Fi and Bluetooth menu-bar symbols can remain missing, and opening Control Center can make additional symbols disappear. Earlier sessions recorded a Swift key-path crash; its current reproducibility remains open.
 - **System Information** returned exit 126 with a HAO signing-page hash error. The installed executable matched the build artifact, and both ARM slices passed the static CodeDirectory check at the reported offset `0x28000`. The runtime cause remains open. The native Apple-menu **About This Mac** action also fails. **About This Hack** runs.
-- **Liquid Glass artifacts** can recur in Dock backgrounds and window toolbars, and can persist after closing a window or locking and unlocking. A session after restarting showed a stable desktop. The first failing pass in the live WindowServer remains open.
+- **Liquid Glass artifacts** can recur in the Dock, active app windows and menu-bar popovers. A later experimental snapshot delayed the recurrence but did not eliminate it. The live WindowServer cause remains under investigation.
 - **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
 - **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
 - **Hardware video decoding** remains unverified. Hackintool reported a VDA decoder failure.
