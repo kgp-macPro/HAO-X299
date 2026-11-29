@@ -81,7 +81,7 @@ HAO maintainers are welcome to review, adapt or incorporate these changes. The f
 | --- | --- |
 | Boot and desktop | Golden Gate `26B131`, Darwin `27.2.0 x86_64`, boots on the 970 PRO with OpenCore 1.0.5 and `MacPro7,1`. The November 26 benchmark snapshot is XID 219510. Finder, Dock and app icons are usable. Earlier starts intermittently reached a black screen. |
 | Radeon VII | Physical output to the LG HDR 5K display. We verified accelerated OpenGL contexts, OpenCL kernel execution, and Metal render and compute readbacks. Geekbench 7 Metal and OpenCL and Cinebench 2024.1 Redshift all completed. [Benchmarks](#november-26-2026--radeon-vii-benchmarks-and-final-cut-pro) |
-| Ethernet | IntelLucy bound both X550-AT2 ports. The connected `en0` port reported 10GBASE-T and completed an HTTPS request with successful TLS verification. |
+| Ethernet | [IntelLucy](https://github.com/Mieze/IntelLucy) by Mieze (Laura Müller) drives both onboard Intel X550-AT2 ports. The connected `en0` port reported 10GBASE-T and completed an HTTPS request with successful TLS verification. |
 | Bluetooth | Magic Keyboard and Magic Mouse showed as connected in Bluetooth settings. |
 | Audio | SimpleHDA 1.0.2, Lilu 1.7.2, AppleALC 1.9.8, HDEF input layout 2 and `shda-lang=en`. AppleHDA drove the Realtek ALC S1220A (`10ec:1168`). Optical S/PDIF playback passed at 44.1 kHz with two channels. Internal Speakers and two Line Out entries were listed, and analog playback remains untested. USB Audio and LG display audio via HDAU were also listed. |
 | Sleep and wake | Sleep and wake worked in the physical X299 test. |
@@ -141,7 +141,8 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 ## Upstream Credits
 
 - **lythka and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
-- **Acidanthera** for OpenCore, Lilu, CryptexFixup and AppleALC, **Dortania** for OpenCore Legacy Patcher and PatcherSupportPkg, and the **IntelLucy** maintainers for the X550 Ethernet driver. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
+- **Acidanthera** for OpenCore, Lilu, CryptexFixup and AppleALC, and **Dortania** for OpenCore Legacy Patcher and PatcherSupportPkg. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
+- **Mieze (Laura Müller)** for [IntelLucy](https://github.com/Mieze/IntelLucy), the driver providing Ethernet on this X299's onboard Intel X550-AT2 ports.
 - **QEMU**, **TianoCore/OVMF**, and **Apple** for the virtualization, firmware, system and toolchain components used locally.
 - **Alexander Skula (2009-Nissan-Cube), perez987 (miliuco) and the About This Hack contributors** for the app shown in the physical screenshot. [About This Hack](https://github.com/perez987/About-This-Hack)
 - **StefanAlMare** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
