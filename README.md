@@ -6,6 +6,26 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 1, 2026 · About This Hack adds Network reporting on Golden Gate
+
+Thanks to the tremendous progress [@miliuco](https://www.insanelymac.com/forum/profile/23030-miliuco/) has made with **About This Hack**, the app now correctly reports what’s working on our X299 under **macOS 27.2.1 Golden Gate (26B131)**. The screenshots below show our **Radeon VII with Metal 3 support**, the **LG UltraWide connected via DisplayPort**, the **system disk**, **Realtek ALC S1220A audio** via [@laobamac_yyds](https://www.insanelymac.com/forum/profile/2650717-laobamac_yyds/)’s **SimpleHDA**, **Ethernet** via [@Mieze](https://www.insanelymac.com/forum/profile/983225-mieze/)’s **IntelLucy**, and **BCM943602CDP Wi-Fi** via laobamac’s **SimpleBCM**.
+
+Thanks, man, for the extra effort and excellent work! The new Network pane looks fantastic. 👍
+
+| Overview: Radeon VII / Metal 3 | Displays: LG UltraWide / DisplayPort |
+| --- | --- |
+| [![About This Hack Overview shows the Radeon VII with Metal 3](screenshots/images/december-1-about-this-hack/about-this-hack-overview.png)](screenshots/images/december-1-about-this-hack/about-this-hack-overview.png) | [![About This Hack Displays shows the LG UltraWide connected via DisplayPort](screenshots/images/december-1-about-this-hack/about-this-hack-displays.png)](screenshots/images/december-1-about-this-hack/about-this-hack-displays.png) |
+
+| System disk | Audio: SimpleHDA / Realtek ALC S1220A / Layout ID 2 |
+| --- | --- |
+| [![About This Hack System disk shows the macOS volume](screenshots/images/december-1-about-this-hack/about-this-hack-system-disk.png)](screenshots/images/december-1-about-this-hack/about-this-hack-system-disk.png) | [![About This Hack Audio shows SimpleHDA, Realtek ALC S1220A and Layout ID 2](screenshots/images/december-1-about-this-hack/about-this-hack-audio.png)](screenshots/images/december-1-about-this-hack/about-this-hack-audio.png) |
+
+| Network: Ethernet / IntelLucy | Network: Wi-Fi / SimpleBCM |
+| --- | --- |
+| [![About This Hack Network reports Ethernet through IntelLucy](screenshots/images/december-1-about-this-hack/about-this-hack-network-ethernet.png)](screenshots/images/december-1-about-this-hack/about-this-hack-network-ethernet.png) | [![About This Hack Network reports the connected Wi-Fi interface](screenshots/images/december-1-about-this-hack/about-this-hack-network-wifi.png)](screenshots/images/december-1-about-this-hack/about-this-hack-network-wifi.png) |
+
+[View all six About This Hack screenshots](screenshots/README.md#december-1-about-this-hack-network-reporting)
+
 ### November 29, 2026 · Full system tour on the physical X299
 
 [Watch the 16:21 demonstration video](https://youtu.be/IHKebvZ7570) of macOS 27.2.1 Golden Gate running on the ASUS WS X299 Sage/10G with an 18-core Core i9-7980XE and Radeon VII. It shows the desktop and Dock; a broad System Settings tour with connected Wi-Fi, Bluetooth devices and Ethernet, General → About, Appearance and displays; web video and Music playback; Geekbench 7 result pages; the Final Cut Pro timeline; the App Store, Hackintool and About This Hack.
