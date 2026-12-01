@@ -10,6 +10,8 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 Thanks to the tremendous progress [@miliuco](https://www.insanelymac.com/forum/profile/23030-miliuco/) has made with **About This Hack**, the app now correctly reports what’s working on our X299 under **macOS 27.2.1 Golden Gate (26B131)**. The screenshots below show our **Radeon VII with Metal 3 support**, the **LG UltraWide connected via DisplayPort**, the **system disk**, **Realtek ALC S1220A audio** via [@laobamac_yyds](https://www.insanelymac.com/forum/profile/2650717-laobamac_yyds/)’s **SimpleHDA**, **Ethernet** via [@Mieze](https://www.insanelymac.com/forum/profile/983225-mieze/)’s **IntelLucy**, and **BCM943602CDP Wi-Fi** via laobamac’s **SimpleBCM**.
 
+**GitHub profiles:** [perez987 (miliuco)](https://github.com/perez987), [Mieze (Laura Müller)](https://github.com/Mieze), and [laobamac](https://github.com/laobamac).
+
 Thanks, man, for the extra effort and excellent work! The new Network pane looks fantastic. 👍
 
 | Overview: Radeon VII / Metal 3 | Displays: LG UltraWide / DisplayPort |
