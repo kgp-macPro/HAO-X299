@@ -162,13 +162,13 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 
 ## Upstream Credits
 
-- **lythka and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
-- **Acidanthera** for OpenCore, Lilu, CryptexFixup and AppleALC, and **Dortania** for OpenCore Legacy Patcher and PatcherSupportPkg. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
-- **Mieze (Laura Müller)** for [IntelLucy](https://github.com/Mieze/IntelLucy), the driver providing Ethernet on this X299's onboard Intel X550-AT2 ports.
-- **QEMU**, **TianoCore/OVMF**, and **Apple** for the virtualization, firmware, system and toolchain components used locally.
-- **Alexander Skula (2009-Nissan-Cube), perez987 (miliuco) and the About This Hack contributors** for the app shown in the physical screenshot. [About This Hack](https://github.com/perez987/About-This-Hack)
-- **StefanAlMare** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
-- **laobamac (laobamac_yyds)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
+- **[lythka](https://github.com/lythka) and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
+- **[Acidanthera](https://github.com/acidanthera)** for OpenCore, Lilu, CryptexFixup and AppleALC, and **[Dortania](https://github.com/dortania)** for OpenCore Legacy Patcher and PatcherSupportPkg. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
+- **[Mieze (Laura Müller)](https://github.com/Mieze)** for [IntelLucy](https://github.com/Mieze/IntelLucy), the driver providing Ethernet on this X299's onboard Intel X550-AT2 ports.
+- **[QEMU](https://github.com/qemu)**, **[TianoCore/OVMF](https://github.com/tianocore)**, and **[Apple](https://github.com/apple)** for the virtualization, firmware, system and toolchain components used locally.
+- **[Alexander Skula (0xCUB3)](https://github.com/0xCUB3), [perez987 (miliuco)](https://github.com/perez987) and the About This Hack contributors** for the app shown in the physical screenshot. [About This Hack](https://github.com/perez987/About-This-Hack) · [Original 2009-Nissan-Cube repository](https://github.com/2009-Nissan-Cube/About-This-Hack)
+- **[StefanAlMare](https://github.com/StefanAlMare)** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
+- **[laobamac (laobamac_yyds)](https://github.com/laobamac)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
 
 [Source and component provenance](docs/PROVENANCE.md)
 
