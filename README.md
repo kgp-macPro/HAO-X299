@@ -4,6 +4,10 @@
 
 Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. Finder and Dock are now fully usable on the physical X299, and application icons render correctly in both. This remains an experimental build for this specific hardware configuration.
 
+[![About This Hack on the physical X299 displays Golden Gate 27.2.1 and Radeon VII Metal 3](screenshots/images/physical-x299/about-this-hack-metal-3.png)](screenshots/images/physical-x299/about-this-hack-metal-3.png)
+
+*Physical X299 desktop with About This Hack (Glass), Radeon VII and Metal 3.*
+
 ## Breaking News
 
 ### December 1, 2026 · About This Hack adds Network reporting on Golden Gate
