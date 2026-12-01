@@ -2,6 +2,29 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 1 About This Hack Network reporting
+
+These six original, unmodified captures show About This Hack on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). They appear in application order, from Overview through both Network connections.
+
+<details open>
+<summary>Overview, Displays, System disk, Audio, Ethernet and Wi-Fi</summary>
+
+| Overview: Radeon VII with Metal 3 | Displays: LG UltraWide via DisplayPort |
+| --- | --- |
+| [![About This Hack Overview shows Golden Gate 27.2.1, Intel Core i9-7980XE, Radeon VII with Metal 3 and LG UltraWide](images/december-1-about-this-hack/about-this-hack-overview.png)](images/december-1-about-this-hack/about-this-hack-overview.png) | [![About This Hack Displays shows the LG UltraWide at 3440 by 1440, 60 Hz, connected via DisplayPort](images/december-1-about-this-hack/about-this-hack-displays.png)](images/december-1-about-this-hack/about-this-hack-displays.png) |
+
+| System disk: 970 PRO system volume | Audio: Realtek ALC S1220A via SimpleHDA |
+| --- | --- |
+| [![About This Hack System disk shows the macOS volume on an internal PCI Express disk](images/december-1-about-this-hack/about-this-hack-system-disk.png)](images/december-1-about-this-hack/about-this-hack-system-disk.png) | [![About This Hack Audio shows SimpleHDA driving the Realtek ALC S1220A codec](images/december-1-about-this-hack/about-this-hack-audio.png)](images/december-1-about-this-hack/about-this-hack-audio.png) |
+
+| Network: Ethernet via IntelLucy | Network: BCM943602CDP Wi-Fi via SimpleBCM |
+| --- | --- |
+| [![About This Hack Network reports the Intel X550-AT2 10 Gigabit Ethernet controller with IntelLucy on en0](images/december-1-about-this-hack/about-this-hack-network-ethernet.png)](images/december-1-about-this-hack/about-this-hack-network-ethernet.png) | [![About This Hack Network reports the connected Wi-Fi interface en5 and its wireless details](images/december-1-about-this-hack/about-this-hack-network-wifi.png)](images/december-1-about-this-hack/about-this-hack-network-wifi.png) |
+
+</details>
+
+[Back to the December 1 Breaking News entry](../README.md#december-1-2026--about-this-hack-adds-network-reporting-on-golden-gate)
+
 ## November 26 Radeon VII benchmarks and Final Cut Pro
 
 The main benchmark results are from macOS 27.2.1 Golden Gate (`26B131`) on the physical X299, snapshot XID 219510 on the Samsung 970 PRO with RadeonBoost enabled. The Metal control and the earlier Geekbench captures are labelled below.
