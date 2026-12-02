@@ -18,19 +18,25 @@ Thanks to the tremendous progress [@miliuco](https://www.insanelymac.com/forum/p
 
 Thanks, man, for the extra effort and excellent work! The new Network pane looks fantastic. 👍
 
+**December 2 update:** About This Hack **5.3.0 (1680)** also reports our native Bluetooth controller as **On** (`BCM_20703A1`, Apple vendor ID, USB transport). All eight screenshots below were retaken with 5.3.0 on the same Golden Gate installation. Serial and MAC addresses are hidden in the captures.
+
 | Overview: Radeon VII / Metal 3 | Displays: LG UltraWide / DisplayPort |
 | --- | --- |
-| [![About This Hack Overview shows the Radeon VII with Metal 3](screenshots/images/december-1-about-this-hack/about-this-hack-overview.png)](screenshots/images/december-1-about-this-hack/about-this-hack-overview.png) | [![About This Hack Displays shows the LG UltraWide connected via DisplayPort](screenshots/images/december-1-about-this-hack/about-this-hack-displays.png)](screenshots/images/december-1-about-this-hack/about-this-hack-displays.png) |
+| [![About This Hack Overview shows the Radeon VII with Metal 3](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-overview.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-overview.png) | [![About This Hack Displays shows the LG UltraWide connected via DisplayPort](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-displays.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-displays.png) |
 
 | System disk | Audio: SimpleHDA / Realtek ALC S1220A / Layout ID 2 |
 | --- | --- |
-| [![About This Hack System disk shows the macOS volume](screenshots/images/december-1-about-this-hack/about-this-hack-system-disk.png)](screenshots/images/december-1-about-this-hack/about-this-hack-system-disk.png) | [![About This Hack Audio shows SimpleHDA, Realtek ALC S1220A and Layout ID 2](screenshots/images/december-1-about-this-hack/about-this-hack-audio.png)](screenshots/images/december-1-about-this-hack/about-this-hack-audio.png) |
+| [![About This Hack System disk shows the macOS volume](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-system-disk.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-system-disk.png) | [![About This Hack Audio shows SimpleHDA, Realtek ALC S1220A and Layout ID 2](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-audio.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-audio.png) |
 
 | Network: Ethernet / IntelLucy | Network: Wi-Fi / SimpleBCM |
 | --- | --- |
-| [![About This Hack Network reports Ethernet through IntelLucy](screenshots/images/december-1-about-this-hack/about-this-hack-network-ethernet.png)](screenshots/images/december-1-about-this-hack/about-this-hack-network-ethernet.png) | [![About This Hack Network reports the connected Wi-Fi interface](screenshots/images/december-1-about-this-hack/about-this-hack-network-wifi.png)](screenshots/images/december-1-about-this-hack/about-this-hack-network-wifi.png) |
+| [![About This Hack Network reports Ethernet through IntelLucy](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-network-ethernet.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-network-ethernet.png) | [![About This Hack Network reports the connected Wi-Fi interface](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-network-wifi.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-network-wifi.png) |
 
-[View all six About This Hack screenshots](screenshots/README.md#december-1-about-this-hack-network-reporting)
+| Bluetooth: BCM_20703A1 / native support | About This Hack 5.3.0 / credits |
+| --- | --- |
+| [![About This Hack 5.3.0 reports Bluetooth On with BCM_20703A1 and a masked MAC address](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-bluetooth.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-bluetooth.png) | [![About This Hack Support view and About dialog show version 5.3.0 and contributor credits](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-version-credits.png)](screenshots/images/december-2-about-this-hack-5.3.0/about-this-hack-version-credits.png) |
+
+[View all eight About This Hack screenshots](screenshots/README.md#december-1-about-this-hack-network-reporting)
 
 ### November 29, 2026 · Full system tour on the physical X299
 

@@ -4,22 +4,26 @@ Open a section to see the evidence and its test conditions. Each image links to 
 
 ## December 1 About This Hack Network reporting
 
-These six original, unmodified captures show About This Hack on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). They appear in application order, from Overview through both Network connections.
+Updated December 2: These eight original, unmodified captures were retaken with **About This Hack 5.3.0 (1680)** on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). They show the new Bluetooth pane alongside the earlier hardware views. Serial and MAC addresses are hidden in the app before capture.
 
 <details open>
-<summary>Overview, Displays, System disk, Audio, Ethernet and Wi-Fi</summary>
+<summary>Overview, Displays, System disk, Audio, Ethernet, Wi-Fi, Bluetooth and version</summary>
 
 | Overview: Radeon VII with Metal 3 | Displays: LG UltraWide via DisplayPort |
 | --- | --- |
-| [![About This Hack Overview shows Golden Gate 27.2.1, Intel Core i9-7980XE, Radeon VII with Metal 3 and LG UltraWide](images/december-1-about-this-hack/about-this-hack-overview.png)](images/december-1-about-this-hack/about-this-hack-overview.png) | [![About This Hack Displays shows the LG UltraWide at 3440 by 1440, 60 Hz, connected via DisplayPort](images/december-1-about-this-hack/about-this-hack-displays.png)](images/december-1-about-this-hack/about-this-hack-displays.png) |
+| [![About This Hack Overview shows Golden Gate 27.2.1, Intel Core i9-7980XE, Radeon VII with Metal 3 and LG UltraWide](images/december-2-about-this-hack-5.3.0/about-this-hack-overview.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-overview.png) | [![About This Hack Displays shows the LG UltraWide at 3440 by 1440, 60 Hz, connected via DisplayPort](images/december-2-about-this-hack-5.3.0/about-this-hack-displays.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-displays.png) |
 
 | System disk: 970 PRO system volume | Audio: Realtek ALC S1220A via SimpleHDA |
 | --- | --- |
-| [![About This Hack System disk shows the macOS volume on an internal PCI Express disk](images/december-1-about-this-hack/about-this-hack-system-disk.png)](images/december-1-about-this-hack/about-this-hack-system-disk.png) | [![About This Hack Audio shows SimpleHDA driving the Realtek ALC S1220A codec](images/december-1-about-this-hack/about-this-hack-audio.png)](images/december-1-about-this-hack/about-this-hack-audio.png) |
+| [![About This Hack System disk shows the macOS volume on an internal PCI Express disk](images/december-2-about-this-hack-5.3.0/about-this-hack-system-disk.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-system-disk.png) | [![About This Hack Audio shows SimpleHDA driving the Realtek ALC S1220A codec](images/december-2-about-this-hack-5.3.0/about-this-hack-audio.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-audio.png) |
 
 | Network: Ethernet via IntelLucy | Network: BCM943602CDP Wi-Fi via SimpleBCM |
 | --- | --- |
-| [![About This Hack Network reports the Intel X550-AT2 10 Gigabit Ethernet controller with IntelLucy on en0](images/december-1-about-this-hack/about-this-hack-network-ethernet.png)](images/december-1-about-this-hack/about-this-hack-network-ethernet.png) | [![About This Hack Network reports the connected Wi-Fi interface en5 and its wireless details](images/december-1-about-this-hack/about-this-hack-network-wifi.png)](images/december-1-about-this-hack/about-this-hack-network-wifi.png) |
+| [![About This Hack Network reports the Intel X550-AT2 10 Gigabit Ethernet controller with IntelLucy on en0](images/december-2-about-this-hack-5.3.0/about-this-hack-network-ethernet.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-network-ethernet.png) | [![About This Hack Network reports the connected Wi-Fi interface en5 and its wireless details](images/december-2-about-this-hack-5.3.0/about-this-hack-network-wifi.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-network-wifi.png) |
+
+| Bluetooth: BCM_20703A1 / native support | Support and About: version 5.3.0 / credits |
+| --- | --- |
+| [![About This Hack 5.3.0 reports Bluetooth On, BCM_20703A1, Apple vendor ID and USB transport with masked MAC address](images/december-2-about-this-hack-5.3.0/about-this-hack-bluetooth.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-bluetooth.png) | [![About This Hack Support pane and About dialog show version 5.3.0 build 1680 and contributor credits](images/december-2-about-this-hack-5.3.0/about-this-hack-version-credits.png)](images/december-2-about-this-hack-5.3.0/about-this-hack-version-credits.png) |
 
 </details>
 
