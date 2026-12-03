@@ -1,0 +1,58 @@
+# Application compatibility on the physical X299
+
+**Last updated:** December 3, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working reference is APFS snapshot XID 344135. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below.
+
+[Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
+
+## Used successfully
+
+| Area | Applications and observations |
+| --- | --- |
+| Desktop and system tools | Activity Monitor, AirPort Utility, App Store, Audio MIDI Setup, Automator, Calculator, Clock, Console, Dictionary, Digital Color Meter, Disk Utility, Finder, Font Book, Grapher, Hackintool, Image Capture, Mission Control, Preview, Print Center, Screenshot, Script Editor, Shortcuts, Stickies, System Settings, Terminal, TextEdit, Tips and VoiceOver Utility. The owner describes System Settings as fully functional. |
+| Personal and productivity | Calendar, Contacts, Find My, Home, Journal, Keynote, Mail with Microsoft, Google and iCloud accounts, Maps, Notes, Numbers, Pages, Passwords, Photos, Podcasts, Reminders, Stocks and Voice Memos. |
+| Media, web and games | Music, Chess, Games, Photo Booth, QuickTime Player, Safari and Cinebench. |
+| Communication and hardware reporting | Phone, Messages/iMessage and FaceTime run; the MX Brio camera is not working in FaceTime. The Intel ChatGPT app with Codex runs. About This Hack 5.3.0 reports the X299 hardware, including Network and native Bluetooth. |
+
+## Works with a local fix or dedicated launcher
+
+| Application | Observed result and limit |
+| --- | --- |
+| Brave | Opens and loads pages through the dedicated Dock launcher. |
+| YouTube Dock app | Opens and loads YouTube through its corrected launch path. |
+| WhatsApp | Opens through a separate Golden Gate launcher; the owner confirmed that chats loaded. The original app and framework files were not modified. A later reboot or WhatsApp update has not yet been checked. |
+| Final Cut Pro | A prior targeted run opened the timeline, played a clip and exported H.264 with AAC; all 5,121 exported frames decoded. This result was on XID 211445. Hardware encoding was not verified. The regular launch still fails without the dedicated launcher. |
+| Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on XID 344135. |
+
+An earlier Geekbench AI 1.8.0 **Core ML CPU** run completed on XID 219510. A GPU run did not return a result during the observation period. This is not a new qualification on XID 344135.
+
+## Starts, but further use is unverified
+
+| Application | Test limit |
+| --- | --- |
+| iMovie | Started; editing and export were not tested. |
+| Bluetooth File Exchange | Started; file transfer was not tested. |
+| Migration Assistant | Started; migration was not run. |
+| Screen Sharing | Started without a visible error; no remote connection was tested. |
+| Siri | The owner reported it as available, but has not activated or tested voice functions. |
+
+## Limited or affected by artifacts
+
+| Application or feature | Current observation |
+| --- | --- |
+| Apple TV | Video previews appear, but movie playback does not work. |
+| Spotlight | Search works, but the small search field can flicker after repeated openings. |
+| AppleMonitorCenter | Its menu bar panel is usable, but can flicker persistently. Other menu bar panels can flicker briefly when opened. |
+| FaceTime and Logi Tune with MX Brio | FaceTime runs, and Logi Tune detects the camera, but its preview remains black and the camera LED stays off. |
+| Magnifier | Does not find a camera. |
+
+## Currently failing
+
+| Application or feature | Observation |
+| --- | --- |
+| GarageBand | Crashes on launch; a local crash report identifies a missing `MAGUI.framework` during loading. |
+| Freeform | Crashes. |
+| Weather | Crashes. No confirmed local fix has been found yet. |
+| System Information | Does not run. |
+| Native About This Mac | Does not open. About This Hack is a separate working app. |
+
+We will update this page as a fix or a repeatable test changes a result. The remaining Liquid Glass behavior is being investigated; this application list alone does not establish its cause.

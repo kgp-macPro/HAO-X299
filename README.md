@@ -10,6 +10,10 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 3, 2026 · Application status on the physical X299
+
+We have begun a [maintained application compatibility list](docs/APP-COMPATIBILITY.md) for macOS 27.2.1 Golden Gate (`26B131`) on our Core i9-7980XE and Radeon VII X299. The owner reports successful everyday use of Finder, System Settings, Mail with Microsoft, Google and iCloud accounts, the iWork apps, Music, Photos, Maps, Messages, FaceTime and many other apps. Brave, the YouTube Dock app, WhatsApp, Final Cut Pro and Geekbench run with the documented local fixes or launchers. Spotlight and the AppleMonitorCenter menu panel still flicker; GarageBand, Freeform, Weather, System Information and the native About This Mac remain open issues. The list separates observed use, limited launch tests and prior benchmark or export results so that these reports are not mistaken for full certification.
+
 ### December 1, 2026 · About This Hack adds Network reporting on Golden Gate
 
 Thanks to the tremendous progress [@miliuco](https://www.insanelymac.com/forum/profile/23030-miliuco/) has made with **About This Hack**, the app now correctly reports what’s working on our X299 under **macOS 27.2.1 Golden Gate (26B131)**. The screenshots below show our **Radeon VII with Metal 3 support**, the **LG UltraWide connected via DisplayPort**, the **system disk**, **Realtek ALC S1220A audio** via [@laobamac_yyds](https://www.insanelymac.com/forum/profile/2650717-laobamac_yyds/)’s **SimpleHDA**, **Ethernet** via [@Mieze](https://www.insanelymac.com/forum/profile/983225-mieze/)’s **IntelLucy**, and **BCM943602CDP Wi-Fi** via laobamac’s **SimpleBCM**.
