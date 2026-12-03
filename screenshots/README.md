@@ -4,7 +4,9 @@ Open a section to see the evidence and its test conditions. Each image links to 
 
 ## December 3 System Information and Titan Ridge
 
-These 14 original-size PNG copies were captured from a working **isolated copy** of Apple System Information on the physical X299, macOS 27.2.1 Golden Gate (`26B131`), snapshot XID 344135. The native system app is awaiting its first test after booting the prepared snapshot. The owner concealed serial numbers, MAC addresses and machine or device UIDs in the desktop captures before publication.
+The 14 System Information screenshots below were captured on the physical X299 before the same correction was installed as the native app. After booting XID 380024, the owner confirmed that native System Information and Apple-menu About This Mac both open. The new About This Mac screenshot was captured after that reboot. The owner concealed serial numbers, MAC addresses and machine or device UIDs before publication.
+
+[![Native About This Mac on the physical X299 after the XID 380024 reboot](images/december-3-system-information/about-this-mac.png)](images/december-3-system-information/about-this-mac.png)
 
 The PCI pane lists the Intel JHL7540 Titan Ridge Thunderbolt 3 controller with its driver installed. The Thunderbolt pane shows a connected LaCie Rugged through a TB2-to-TB3 adapter at 10 Gb/s, and Storage lists the mounted LaCie APFS volume. This establishes controller detection and a live connection. Transfer, reconnect and cold-boot checks remain open. The Camera pane establishes USB detection of the MX Brio, not successful video capture.
 
@@ -208,7 +210,7 @@ Bluetooth settings reports both peripherals connected. This public crop omits th
 
 [![Golden Gate About pane in System Settings](images/physical-x299/system-settings-about.png)](images/physical-x299/system-settings-about.png)
 
-The **About** pane within System Settings shows the Golden Gate version, Radeon VII and LG display. The separate Apple-menu **About This Mac** command failed in the live test.
+The **About** pane within System Settings shows the Golden Gate version, Radeon VII and LG display. At the time of this older capture, the separate Apple-menu **About This Mac** command failed; it now opens after the December 3 fix.
 
 [![Hackintool System view reports decoder failure](images/physical-x299/hackintool-video-decoder.png)](images/physical-x299/hackintool-video-decoder.png)
 
