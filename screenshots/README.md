@@ -8,7 +8,7 @@ The 14 System Information screenshots below were captured on the physical X299 b
 
 [![Native About This Mac on the physical X299 after the XID 380024 reboot](images/december-3-system-information/about-this-mac.png)](images/december-3-system-information/about-this-mac.png)
 
-The PCI pane lists the Intel JHL7540 Titan Ridge Thunderbolt 3 controller with its driver installed. The Thunderbolt pane shows a connected LaCie Rugged through a TB2-to-TB3 adapter at 10 Gb/s, and Storage lists the mounted LaCie APFS volume. This establishes controller detection and a live connection. Transfer, reconnect and cold-boot checks remain open. The Camera pane establishes USB detection of the MX Brio, not successful video capture.
+The PCI pane lists the Intel JHL7540 Titan Ridge Thunderbolt 3 controller with its driver installed. The Thunderbolt pane shows a connected LaCie Rugged through a TB2-to-TB3 adapter at 10 Gb/s, and Storage lists the mounted LaCie APFS volume. This establishes controller detection and a live connection. The owner subsequently confirmed that the LaCie works after cold boot, warm restart and hotplugging. Sustained transfer and repeated reconnect cycles remain unmeasured. The Camera pane establishes USB detection of the MX Brio, not successful video capture.
 
 <details>
 <summary>Open all 14 System Information previews</summary>
