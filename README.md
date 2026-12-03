@@ -10,9 +10,54 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 3, 2026 · Breakthrough: System Information and Titan Ridge Thunderbolt
+
+**Apple's System Information now opens and works in a separate test copy** on our physical Golden Gate X299. The installed app previously stopped before showing a window with a code-signing page error. The test copy has a corrected signature and HAO Intel/ARM binding. It displays the Radeon VII with Metal 3, memory, audio, Bluetooth, Ethernet, Wi-Fi and storage. Its PCI view reports the **Intel JHL7540 Titan Ridge Thunderbolt 3 controller** with a driver installed. The Thunderbolt view reports the GIGABYTE bus and a connected **LaCie Rugged Thunderbolt drive**, attached through a TB2-to-TB3 adapter at a negotiated **10 Gb/s**; the LaCie APFS volume is mounted. This confirms controller detection and a live Thunderbolt connection on this build. Transfer, reconnect and cold-boot tests remain to be done. Native installation is ready for its first check after the next boot.
+
+**Three more apps now launch directly:** Removing the EFI boot argument `amfi_force_policy=8` lets the original **WhatsApp, Final Cut Pro and GarageBand** apps open without their dedicated launchers. The owner confirmed WhatsApp chats and completed GarageBand's content download and use; Final Cut opens directly, while its earlier timeline and export test was on a different snapshot. This is a working compatibility change, with a narrower security-policy replacement still under test.
+
+<details>
+<summary>Open the 14 System Information screenshots</summary>
+
+Each preview opens its original-size PNG. The owner concealed serial numbers, MAC addresses and machine or device UIDs in the desktop captures before publication.
+
+| Hardware overview | Radeon VII and display |
+| --- | --- |
+| <a href="screenshots/images/december-3-system-information/hardware-overview.png"><img src="screenshots/images/december-3-system-information/hardware-overview.png" alt="System Information hardware overview of the physical X299" width="360"></a> | <a href="screenshots/images/december-3-system-information/graphics.png"><img src="screenshots/images/december-3-system-information/graphics.png" alt="Radeon VII with Metal 3 and LG UltraWide display" width="360"></a> |
+
+| Memory | PCI devices and Titan Ridge controller |
+| --- | --- |
+| <a href="screenshots/images/december-3-system-information/memory.png"><img src="screenshots/images/december-3-system-information/memory.png" alt="System Information memory slots" width="360"></a> | <a href="screenshots/images/december-3-system-information/pci.png"><img src="screenshots/images/december-3-system-information/pci.png" alt="PCI list showing the Intel JHL7540 Titan Ridge controller" width="360"></a> |
+
+| Thunderbolt connection | Mounted volumes |
+| --- | --- |
+| <a href="screenshots/images/december-3-system-information/thunderbolt.png"><img src="screenshots/images/december-3-system-information/thunderbolt.png" alt="Thunderbolt bus with connected LaCie Rugged drive" width="360"></a> | <a href="screenshots/images/december-3-system-information/storage.png"><img src="screenshots/images/december-3-system-information/storage.png" alt="Storage view with mounted LaCie APFS volume" width="360"></a> |
+
+| NVMe drives | SATA drives |
+| --- | --- |
+| <a href="screenshots/images/december-3-system-information/nvme.png"><img src="screenshots/images/december-3-system-information/nvme.png" alt="NVMe controllers and drives" width="360"></a> | <a href="screenshots/images/december-3-system-information/sata.png"><img src="screenshots/images/december-3-system-information/sata.png" alt="SATA controller and drives" width="360"></a> |
+
+| Ethernet | Wi-Fi |
+| --- | --- |
+| <a href="screenshots/images/december-3-system-information/ethernet.png"><img src="screenshots/images/december-3-system-information/ethernet.png" alt="Intel X550-AT2 Ethernet with IntelLucy" width="360"></a> | <a href="screenshots/images/december-3-system-information/wifi.png"><img src="screenshots/images/december-3-system-information/wifi.png" alt="Connected Wi-Fi interface" width="360"></a> |
+
+| Bluetooth | Audio |
+| --- | --- |
+| <a href="screenshots/images/december-3-system-information/bluetooth.png"><img src="screenshots/images/december-3-system-information/bluetooth.png" alt="Bluetooth controller and connected devices" width="360"></a> | <a href="screenshots/images/december-3-system-information/audio.png"><img src="screenshots/images/december-3-system-information/audio.png" alt="System Information audio devices" width="360"></a> |
+
+| MX Brio detection | Power settings |
+| --- | --- |
+| <a href="screenshots/images/december-3-system-information/camera.png"><img src="screenshots/images/december-3-system-information/camera.png" alt="MX Brio detected as a USB camera" width="360"></a> | <a href="screenshots/images/december-3-system-information/power.png"><img src="screenshots/images/december-3-system-information/power.png" alt="System Information power settings" width="360"></a> |
+
+The camera view confirms USB detection only; video capture remains unresolved.
+
+</details>
+
+[System Information evidence gallery](screenshots/README.md#december-3-system-information-and-titan-ridge)
+
 ### December 3, 2026 · Application status on the physical X299
 
-We have begun a [maintained application compatibility list](docs/APP-COMPATIBILITY.md) for macOS 27.2.1 Golden Gate (`26B131`) on our Core i9-7980XE and Radeon VII X299. The owner reports successful everyday use of Finder, System Settings, Mail with Microsoft, Google and iCloud accounts, the iWork apps, Music, Photos, Maps, Messages, FaceTime and many other apps. Brave, the YouTube Dock app, WhatsApp, Final Cut Pro and Geekbench run with the documented local fixes or launchers. Spotlight and the AppleMonitorCenter menu panel still flicker; GarageBand, Freeform, Weather, System Information and the native About This Mac remain open issues. The list separates observed use, limited launch tests and prior benchmark or export results so that these reports are not mistaken for full certification.
+We have begun a [maintained application compatibility list](docs/APP-COMPATIBILITY.md) for macOS 27.2.1 Golden Gate (`26B131`) on our Core i9-7980XE and Radeon VII X299. The owner reports successful everyday use of Finder, System Settings, Mail with Microsoft, Google and iCloud accounts, the iWork apps, Music, Photos, Maps, Messages, FaceTime and many other apps. Brave, the YouTube Dock app and Geekbench run with documented local fixes; WhatsApp, Final Cut Pro and GarageBand now launch directly under the current EFI test configuration. Spotlight and the AppleMonitorCenter menu panel still flicker; Freeform, Weather and the native About This Mac remain open issues. System Information works in the isolated test above, with its native system launch awaiting the next boot. The list separates observed use, limited launch tests and prior benchmark or export results so that these reports are not mistaken for full certification.
 
 | Apps view | Other utilities |
 | --- | --- |
@@ -52,7 +97,7 @@ Thanks, man, for the extra effort and excellent work! The new Network pane looks
 
 [Watch the 16:21 demonstration video](https://youtu.be/IHKebvZ7570) of macOS 27.2.1 Golden Gate running on the ASUS WS X299 Sage/10G with an 18-core Core i9-7980XE and Radeon VII. It shows the desktop and Dock; a broad System Settings tour with connected Wi-Fi, Bluetooth devices and Ethernet, General → About, Appearance and displays; web video and Music playback; Geekbench 7 result pages; the Final Cut Pro timeline; the App Store, Hackintool and About This Hack.
 
-This is a system walkthrough. The benchmark figures below come from the separately archived XID 219510 runs, and the verified Final Cut H.264 export was tested on XID 211445. Intermittent Liquid Glass flicker remains under investigation. The native About This Mac window and the separate System Information app remain open issues; General → About inside System Settings is shown working in the video.
+This is a system walkthrough. The benchmark figures below come from the separately archived XID 219510 runs, and the verified Final Cut H.264 export was tested on XID 211445. Intermittent Liquid Glass flicker remains under investigation. At the time of this video, the native About This Mac window and System Information were open issues; the December 3 isolated System Information result is reported above. General → About inside System Settings is shown working in the video.
 
 ### November 26, 2026 · Radeon VII benchmarks and Final Cut Pro
 
@@ -68,7 +113,7 @@ The benchmark system ran macOS 27.2.1 (`26B131`) from APFS snapshot XID 219510 o
 - **Metal.** Geekbench used to abort in Background Blur because MPSGraph requested a Shared Placement Heap on the discrete Radeon VII. A helper loaded by the Radeon Metal userspace driver uses Private storage for that heap and its associated buffers at the two affected allocation sites. The original Geekbench app now completes the suite. A separate Metal check matched 256 RGBA pixels and 64 compute values against the CPU reference.
 - **OpenGL and OpenCL.** A Mach-O subtype adjustment to the Radeon OpenGL plug-in restored accelerated RGB8 and RGB10 contexts and exposed the Radeon VII to OpenCL. We retained Golden Gate's OpenCL frontend and restored the AMD compiler chain and CVMS services from Tahoe `25G342`. The regular system services compiled and ran a test kernel on the Radeon VII, with all 256 output values matching the reference.
 - **RadeonBoost.** Enabling it was the only EFI change between the two Geekbench 7.1.0 Metal runs on XID 219510. Metal went from **54,600 to 66,929 (+22.6%)**, and Background Blur went from **54.9 to 74.9 images/s**. An OpenCL A/B run on the same snapshot is pending.
-- **Final Cut Pro Creator Studio 13.0 (460023).** On XID 211445, a separate Dock launcher with local administrator authorisation opened the Apple-signed Intel app. We imported a clip, played it in the timeline, exported H.264 with AAC and decoded all **5,121** frames of the export. The regular launch still hits a `dyld` path-resolution error. Hardware encoding was unverified.
+- **Final Cut Pro Creator Studio 13.0 (460023).** On XID 211445, a separate Dock launcher with local administrator authorisation opened the Apple-signed Intel app. We imported a clip, played it in the timeline, exported H.264 with AAC and decoded all **5,121** frames of the export. At that time the regular launch hit a `dyld` path-resolution error; the December 3 EFI test above restored direct launch. Hardware encoding was unverified.
 
 [November 26 screenshots](screenshots/README.md#november-26-radeon-vii-benchmarks-and-final-cut-pro) · [Hardware results and release checks](evidence/november-26-radeon-results.json)
 
@@ -149,7 +194,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 ### Known issues
 
 - **Control Center and menu bar.** The Sound popover opens in later hardware sessions, but the Wi-Fi and Bluetooth menu-bar symbols can remain missing, and opening Control Center can make additional symbols disappear. Earlier sessions recorded a Swift key-path crash; its current reproducibility remains open.
-- **System Information** returned exit 126 with a HAO signing-page hash error. The installed executable matched the build artifact, and both ARM slices passed the static CodeDirectory check at the reported offset `0x28000`. The runtime cause remains open. The native Apple-menu **About This Mac** action also fails. **About This Hack** runs.
+- **System Information and About This Mac.** An isolated, rebound System Information copy now runs and displays hardware details, including Thunderbolt. Its native system launch awaits a boot into the prepared snapshot. The Apple-menu **About This Mac** action still needs a separate retest. **About This Hack** already runs.
 - **Liquid Glass artifacts** can recur in the Dock, active app windows and menu-bar popovers. A later experimental snapshot delayed the recurrence but did not eliminate it. The live WindowServer cause remains under investigation.
 - **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
 - **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
@@ -160,7 +205,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 1. Fix the Liquid Glass artifacts by isolating the first incorrect WindowServer render pass. The standalone AppKit probe reproduced the flicker in `glassBackground`. A private render target stabilized that probe, and the live Metal System Trace captured pass and surface metadata. A comparable live pixel readback remains open.
 2. Qualify repeatable display startup.
 3. Reproduce the long-standing Control Center crash and trace the first failing SwiftUI state update against the early boot logs.
-4. Trace the native System Information and About This Mac launch paths for the actual architecture and runtime signing-page read.
+4. Boot the prepared System Information snapshot and test the native app and About This Mac separately, preserving the previous snapshots as fallbacks.
 5. Validate the dynamic Calendar tile in the real Dock host. Revisit media playback and video decoding with local playback as the first check.
 
 SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardware and configuration.

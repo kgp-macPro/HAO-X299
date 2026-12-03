@@ -25,11 +25,15 @@
 | --- | --- |
 | Brave | Opens and loads pages through the dedicated Dock launcher. |
 | YouTube Dock app | Opens and loads YouTube through its corrected launch path. |
-| WhatsApp | Opens through a separate Golden Gate launcher; the owner confirmed that chats loaded. The original app and framework files were not modified. A later reboot or WhatsApp update has not yet been checked. |
-| Final Cut Pro | A prior targeted run opened the timeline, played a clip and exported H.264 with AAC; all 5,121 exported frames decoded. This result was on XID 211445. Hardware encoding was not verified. The regular launch still fails without the dedicated launcher. |
+| WhatsApp | The original app now opens directly after removal of EFI boot argument `amfi_force_policy=8`; the owner confirmed that chats loaded. The earlier launcher remains a fallback. An app update has not been checked. |
+| Final Cut Pro | The original app now opens directly under the same EFI test configuration. A prior targeted run opened the timeline, played a clip and exported H.264 with AAC; all 5,121 exported frames decoded on XID 211445. Hardware encoding was not verified. |
+| GarageBand | The original app now opens directly under the same EFI test configuration. The owner downloaded its additional content and reports complete use. |
+| System Information, isolated test copy | A corrected, rebound copy opens and displays hardware information, including a connected Thunderbolt device. The native system app has not yet been retested after booting the prepared snapshot. |
 | Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on XID 344135. |
 
 An earlier Geekbench AI 1.8.0 **Core ML CPU** run completed on XID 219510. A GPU run did not return a result during the observation period. This is not a new qualification on XID 344135.
+
+Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolated non-hardened test process. A narrower replacement is being prepared; the current EFI remains an experimental compatibility configuration.
 
 ## Starts, but further use is unverified
 
@@ -55,10 +59,9 @@ An earlier Geekbench AI 1.8.0 **Core ML CPU** run completed on XID 219510. A GPU
 
 | Application or feature | Observation |
 | --- | --- |
-| GarageBand | Crashes on launch; a local crash report identifies a missing `MAGUI.framework` during loading. |
 | Freeform | Crashes. |
 | Weather | Crashes. No confirmed local fix has been found yet. |
-| System Information | Does not run. |
-| Native About This Mac | Does not open. About This Hack is a separate working app. |
+| Native System Information | The isolated copy above works; the system app still awaits a reboot test. |
+| Native About This Mac | Has not opened so far; it will be retested after the prepared snapshot boots. About This Hack is a separate working app. |
 
 We will update this page as a fix or a repeatable test changes a result. The remaining Liquid Glass behavior is being investigated; this application list alone does not establish its cause.

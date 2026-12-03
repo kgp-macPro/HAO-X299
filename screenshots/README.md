@@ -2,6 +2,47 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 3 System Information and Titan Ridge
+
+These 14 original-size PNG copies were captured from a working **isolated copy** of Apple System Information on the physical X299, macOS 27.2.1 Golden Gate (`26B131`), snapshot XID 344135. The native system app is awaiting its first test after booting the prepared snapshot. The owner concealed serial numbers, MAC addresses and machine or device UIDs in the desktop captures before publication.
+
+The PCI pane lists the Intel JHL7540 Titan Ridge Thunderbolt 3 controller with its driver installed. The Thunderbolt pane shows a connected LaCie Rugged through a TB2-to-TB3 adapter at 10 Gb/s, and Storage lists the mounted LaCie APFS volume. This establishes controller detection and a live connection. Transfer, reconnect and cold-boot checks remain open. The Camera pane establishes USB detection of the MX Brio, not successful video capture.
+
+<details>
+<summary>Open all 14 System Information previews</summary>
+
+| Hardware overview | Radeon VII and display |
+| --- | --- |
+| <a href="images/december-3-system-information/hardware-overview.png"><img src="images/december-3-system-information/hardware-overview.png" alt="Hardware overview" width="420"></a> | <a href="images/december-3-system-information/graphics.png"><img src="images/december-3-system-information/graphics.png" alt="Radeon VII and LG UltraWide" width="420"></a> |
+
+| Memory | PCI devices and Titan Ridge |
+| --- | --- |
+| <a href="images/december-3-system-information/memory.png"><img src="images/december-3-system-information/memory.png" alt="Memory slots" width="420"></a> | <a href="images/december-3-system-information/pci.png"><img src="images/december-3-system-information/pci.png" alt="PCI controllers including Intel JHL7540 Titan Ridge" width="420"></a> |
+
+| Thunderbolt connection | Mounted volumes |
+| --- | --- |
+| <a href="images/december-3-system-information/thunderbolt.png"><img src="images/december-3-system-information/thunderbolt.png" alt="Connected LaCie Thunderbolt drive" width="420"></a> | <a href="images/december-3-system-information/storage.png"><img src="images/december-3-system-information/storage.png" alt="Mounted LaCie APFS volume" width="420"></a> |
+
+| NVMe drives | SATA drives |
+| --- | --- |
+| <a href="images/december-3-system-information/nvme.png"><img src="images/december-3-system-information/nvme.png" alt="NVMe drives" width="420"></a> | <a href="images/december-3-system-information/sata.png"><img src="images/december-3-system-information/sata.png" alt="SATA drives" width="420"></a> |
+
+| Ethernet | Wi-Fi |
+| --- | --- |
+| <a href="images/december-3-system-information/ethernet.png"><img src="images/december-3-system-information/ethernet.png" alt="Intel X550-AT2 Ethernet with IntelLucy" width="420"></a> | <a href="images/december-3-system-information/wifi.png"><img src="images/december-3-system-information/wifi.png" alt="Connected Wi-Fi interface" width="420"></a> |
+
+| Bluetooth | Audio |
+| --- | --- |
+| <a href="images/december-3-system-information/bluetooth.png"><img src="images/december-3-system-information/bluetooth.png" alt="Bluetooth controller and devices" width="420"></a> | <a href="images/december-3-system-information/audio.png"><img src="images/december-3-system-information/audio.png" alt="Audio devices" width="420"></a> |
+
+| MX Brio detection | Power settings |
+| --- | --- |
+| <a href="images/december-3-system-information/camera.png"><img src="images/december-3-system-information/camera.png" alt="MX Brio detected as a USB camera" width="420"></a> | <a href="images/december-3-system-information/power.png"><img src="images/december-3-system-information/power.png" alt="Power settings" width="420"></a> |
+
+</details>
+
+[Back to the December 3 Breaking News entry](../README.md#december-3-2026--breakthrough-system-information-and-titan-ridge-thunderbolt)
+
 ## December 3 application status
 
 These two original, unmodified Apps-view captures were taken on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). Together they show the main app grid and the Other utilities section. The presence of an icon does not confirm that its app runs or that every feature works.
