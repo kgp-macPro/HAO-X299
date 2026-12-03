@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 3, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working reference is APFS snapshot XID 344135. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below.
+**Last updated:** December 3, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 380024; XID 344135 remains a fallback reference. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below.
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -28,10 +28,11 @@
 | WhatsApp | The original app now opens directly after removal of EFI boot argument `amfi_force_policy=8`; the owner confirmed that chats loaded. The earlier launcher remains a fallback. An app update has not been checked. |
 | Final Cut Pro | The original app now opens directly under the same EFI test configuration. A prior targeted run opened the timeline, played a clip and exported H.264 with AAC; all 5,121 exported frames decoded on XID 211445. Hardware encoding was not verified. |
 | GarageBand | The original app now opens directly under the same EFI test configuration. The owner downloaded its additional content and reports complete use. |
-| System Information, isolated test copy | A corrected, rebound copy opens and displays hardware information, including a connected Thunderbolt device. The native system app has not yet been retested after booting the prepared snapshot. |
-| Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on XID 344135. |
+| Native System Information | The corrected system app opens after booting XID 380024 and displays hardware information, including the connected Titan Ridge Thunderbolt device. |
+| Native About This Mac | The Apple-menu window opens after the same fix and displays Mac Pro (2019), 128 GB RAM and macOS Golden Gate 27.2.1. |
+| Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on XID 380024. |
 
-An earlier Geekbench AI 1.8.0 **Core ML CPU** run completed on XID 219510. A GPU run did not return a result during the observation period. This is not a new qualification on XID 344135.
+An earlier Geekbench AI 1.8.0 **Core ML CPU** run completed on XID 219510. A GPU run did not return a result during the observation period. This is not a new qualification on XID 380024.
 
 Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolated non-hardened test process. A narrower replacement is being prepared; the current EFI remains an experimental compatibility configuration.
 
@@ -61,7 +62,5 @@ Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolat
 | --- | --- |
 | Freeform | Crashes. |
 | Weather | Crashes. No confirmed local fix has been found yet. |
-| Native System Information | The isolated copy above works; the system app still awaits a reboot test. |
-| Native About This Mac | Has not opened so far; it will be retested after the prepared snapshot boots. About This Hack is a separate working app. |
 
 We will update this page as a fix or a repeatable test changes a result. The remaining Liquid Glass behavior is being investigated; this application list alone does not establish its cause.
