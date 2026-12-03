@@ -14,9 +14,11 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 We have begun a [maintained application compatibility list](docs/APP-COMPATIBILITY.md) for macOS 27.2.1 Golden Gate (`26B131`) on our Core i9-7980XE and Radeon VII X299. The owner reports successful everyday use of Finder, System Settings, Mail with Microsoft, Google and iCloud accounts, the iWork apps, Music, Photos, Maps, Messages, FaceTime and many other apps. Brave, the YouTube Dock app, WhatsApp, Final Cut Pro and Geekbench run with the documented local fixes or launchers. Spotlight and the AppleMonitorCenter menu panel still flicker; GarageBand, Freeform, Weather, System Information and the native About This Mac remain open issues. The list separates observed use, limited launch tests and prior benchmark or export results so that these reports are not mistaken for full certification.
 
-<a href="screenshots/images/december-3-app-compatibility/golden-gate-apps-view.png"><img src="screenshots/images/december-3-app-compatibility/golden-gate-apps-view.png" alt="Golden Gate Apps view with a selection of installed application icons on the physical X299" width="340"></a>
+| Apps view | Other utilities |
+| --- | --- |
+| <a href="screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png"><img src="screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png" alt="Golden Gate Apps view showing the main application grid on the physical X299" width="360"></a> | <a href="screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png"><img src="screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png" alt="Golden Gate Apps view showing the Other utilities section on the physical X299" width="360"></a> |
 
-*A selection of installed apps in Golden Gate's Apps view. An icon does not establish that an app works; see the [individual results](docs/APP-COMPATIBILITY.md) and the [gallery entry](screenshots/README.md#december-3-application-status).*
+*The two original captures show the main Apps view and its Other utilities section. An icon does not establish that an app works; see the [individual results](docs/APP-COMPATIBILITY.md) and the [gallery entry](screenshots/README.md#december-3-application-status).*
 
 ### December 1, 2026 · About This Hack adds Network reporting on Golden Gate
 

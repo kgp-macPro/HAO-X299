@@ -4,9 +4,11 @@ Open a section to see the evidence and its test conditions. Each image links to 
 
 ## December 3 application status
 
-This original, unmodified Apps-view capture was taken on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). It shows a selection of installed applications. The presence of an icon does not confirm that its app runs or that every feature works.
+These two original, unmodified Apps-view captures were taken on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). Together they show the main app grid and the Other utilities section. The presence of an icon does not confirm that its app runs or that every feature works.
 
-<a href="images/december-3-app-compatibility/golden-gate-apps-view.png"><img src="images/december-3-app-compatibility/golden-gate-apps-view.png" alt="Golden Gate Apps view with installed application icons on the physical X299" width="420"></a>
+| Apps view | Other utilities |
+| --- | --- |
+| <a href="images/december-3-app-compatibility/golden-gate-apps-main.png"><img src="images/december-3-app-compatibility/golden-gate-apps-main.png" alt="Golden Gate Apps view showing the main application grid on the physical X299" width="420"></a> | <a href="images/december-3-app-compatibility/golden-gate-apps-utilities.png"><img src="images/december-3-app-compatibility/golden-gate-apps-utilities.png" alt="Golden Gate Apps view showing the Other utilities section on the physical X299" width="420"></a> |
 
 [Application compatibility results](../docs/APP-COMPATIBILITY.md) · [Back to the December 3 Breaking News entry](../README.md#december-3-2026--application-status-on-the-physical-x299)
 
