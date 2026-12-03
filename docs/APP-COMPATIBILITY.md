@@ -4,6 +4,10 @@
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
+<a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-view.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-view.png" alt="Golden Gate Apps view on the physical X299 showing a selection of installed applications" width="380"></a>
+
+*The original Apps-view capture shows installed icons, including apps with known failures. The tables below describe what has actually been tested. [Screenshot gallery](../screenshots/README.md#december-3-application-status).*
+
 ## Used successfully
 
 | Area | Applications and observations |

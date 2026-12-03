@@ -2,6 +2,14 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 3 application status
+
+This original, unmodified Apps-view capture was taken on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). It shows a selection of installed applications. The presence of an icon does not confirm that its app runs or that every feature works.
+
+<a href="images/december-3-app-compatibility/golden-gate-apps-view.png"><img src="images/december-3-app-compatibility/golden-gate-apps-view.png" alt="Golden Gate Apps view with installed application icons on the physical X299" width="420"></a>
+
+[Application compatibility results](../docs/APP-COMPATIBILITY.md) · [Back to the December 3 Breaking News entry](../README.md#december-3-2026--application-status-on-the-physical-x299)
+
 ## December 1 About This Hack Network reporting
 
 Updated December 2: These eight original, unmodified captures were retaken with **About This Hack 5.3.0 (1680)** on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). They show the new Bluetooth pane alongside the earlier hardware views. Serial and MAC addresses are hidden in the app before capture.
