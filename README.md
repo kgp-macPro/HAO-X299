@@ -18,6 +18,8 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 System Information reports the Radeon VII with Metal 3, memory, audio, Bluetooth, Ethernet, Wi-Fi and storage. Its PCI view reports the **Intel JHL7540 Titan Ridge Thunderbolt 3 controller** with a driver installed. The Thunderbolt view reports the GIGABYTE bus and a connected **LaCie Rugged Thunderbolt drive**, attached through a TB2-to-TB3 adapter at a negotiated **10 Gb/s**; the LaCie APFS volume is mounted. This confirms controller detection and a live Thunderbolt connection on this build. Transfer, reconnect and cold-boot tests remain to be done.
 
+[![System Information showing the Titan Ridge Thunderbolt bus and connected LaCie Rugged drive at 10 Gb/s](screenshots/images/december-3-system-information/thunderbolt.png)](screenshots/images/december-3-system-information/thunderbolt.png)
+
 **Three more apps now launch directly:** Removing the EFI boot argument `amfi_force_policy=8` lets the original **WhatsApp, Final Cut Pro and GarageBand** apps open without their dedicated launchers. The owner confirmed WhatsApp chats and completed GarageBand's content download and use; Final Cut opens directly, while its earlier timeline and export test was on a different snapshot. This is a working compatibility change, with a narrower security-policy replacement still under test.
 
 <details>
