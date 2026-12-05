@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 3, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 380024; XID 344135 remains a fallback reference. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below.
+**Last updated:** December 5, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 421804; XID 416177 and older snapshots remain fallback references. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below.
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -16,7 +16,7 @@
 | --- | --- |
 | Desktop and system tools | Activity Monitor, AirPort Utility, App Store, Audio MIDI Setup, Automator, Calculator, Clock, Console, Dictionary, Digital Color Meter, Disk Utility, Finder, Font Book, Grapher, Hackintool, Image Capture, Mission Control, Preview, Print Center, Screenshot, Script Editor, Shortcuts, Stickies, System Settings, Terminal, TextEdit, Tips and VoiceOver Utility. The owner describes System Settings as fully functional. |
 | Personal and productivity | Calendar, Contacts, Find My, Home, Journal, Keynote, Mail with Microsoft, Google and iCloud accounts, Maps, Notes, Numbers, Pages, Passwords, Photos, Podcasts, Reminders, Stocks and Voice Memos. |
-| Media, web and games | Music, Chess, Games, Photo Booth, QuickTime Player, Safari and Cinebench. |
+| Media and web | Music, Chess, Photo Booth, QuickTime Player, Safari and Cinebench. |
 | Communication and hardware reporting | Phone, Messages/iMessage and FaceTime run; the MX Brio camera is not working in FaceTime. The Intel ChatGPT app with Codex runs. About This Hack 5.3.0 reports the X299 hardware, including Network and native Bluetooth. |
 
 ## Works with a local fix or dedicated launcher
@@ -30,7 +30,9 @@
 | GarageBand | The original app now opens directly under the same EFI test configuration. The owner downloaded its additional content and reports complete use. |
 | Native System Information | The corrected system app opens after booting XID 380024 and displays hardware information, including the connected Titan Ridge Thunderbolt device. |
 | Native About This Mac | The Apple-menu window opens after the same fix and displays Mac Pro (2019), 128 GB RAM and macOS Golden Gate 27.2.1. |
-| Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on XID 380024. |
+| Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on the current XID 421804. |
+| Weather | A Radeon VII ASTC texture adapter restored the native app. Forecasts, alerts, air quality and the interactive precipitation map were seen; the owner now reports full use. Weather desktop widgets remain a separate issue. |
+| Freeform | A narrow HAO Swift-value correction stopped the crash shortly after opening a board. It passed a one-minute physical regression check on XID 421804, and the owner now reports full use. |
 
 An earlier Geekbench AI 1.8.0 **Core ML CPU** run completed on XID 219510. A GPU run did not return a result during the observation period. This is not a new qualification on XID 380024.
 
@@ -51,16 +53,15 @@ Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolat
 | Application or feature | Current observation |
 | --- | --- |
 | Apple TV | Video previews appear, but movie playback does not work. |
+| X299-to-MacBook Pro Screen Mirroring | Control Center establishes the connection, but the MacBook Pro shows a black image. The relevant FeatureUnlock-Tahoe route needs a Golden Gate port and separate validation. |
+| Games | The Games interface has intermittently shown a loading wheel, connection failures and slow content. Separate `gamed` crashes are under investigation; a reliable fix is not yet confirmed. |
 | Spotlight | Search works, but the small search field can flicker after repeated openings. |
 | AppleMonitorCenter | Its menu bar panel is usable, but can flicker persistently. Other menu bar panels can flicker briefly when opened. |
 | FaceTime and Logi Tune with MX Brio | FaceTime runs, and Logi Tune detects the camera, but its preview remains black and the camera LED stays off. |
 | Magnifier | Does not find a camera. |
 
-## Currently failing
+## Desktop controls and Maps
 
-| Application or feature | Observation |
-| --- | --- |
-| Freeform | Crashes. |
-| Weather | Crashes. No confirmed local fix has been found yet. |
+The December 5 test made the separate Wi-Fi and Bluetooth **menu bar symbols** visible for the first time on this installation. Their menus already worked through clickable blank positions. Control Center now opens and remains usable with connected Wi-Fi and Bluetooth shown. The owner also retested Maps extensively, including a 3D view of Berlin's Fernsehturm. [Breakthrough report and screenshots](DECEMBER-5-BREAKTHROUGH.md)
 
 We will update this page as a fix or a repeatable test changes a result. The remaining Liquid Glass behavior is being investigated; this application list alone does not establish its cause.

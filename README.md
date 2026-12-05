@@ -10,6 +10,30 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 5, 2026 · Breakthrough: Control Center, Weather, Freeform and menu bar symbols
+
+**Control Center now opens and stays usable on our physical Golden Gate X299.** Its Wi-Fi and Bluetooth controls show the connected network and devices. For the first time on this installation, the **separate Wi-Fi and Bluetooth menu bar symbols are visible**. Their menus already worked through clickable blank positions before this fix; this milestone corrects the missing status images. The Wi-Fi item currently uses a network/connection glyph rather than the familiar Wi-Fi arcs. Both menus were opened again after the fix and display the expected connections.
+
+<a href="screenshots/images/december-5-breakthrough/control-center-wifi-bluetooth.png"><img src="screenshots/images/december-5-breakthrough/control-center-wifi-bluetooth.png" alt="Golden Gate Control Center open on the X299 with visible Wi-Fi and Bluetooth menu bar items" width="569"></a>
+
+| Bluetooth menu: connected keyboard and mouse | Wi-Fi menu: connected test network |
+| --- | --- |
+| <a href="screenshots/images/december-5-breakthrough/bluetooth-menu.png"><img src="screenshots/images/december-5-breakthrough/bluetooth-menu.png" alt="Visible Bluetooth menu bar symbol and menu with Magic Keyboard and Magic Mouse" width="360"></a> | <a href="screenshots/images/december-5-breakthrough/wifi-menu.png"><img src="screenshots/images/december-5-breakthrough/wifi-menu.png" alt="Visible network menu bar symbol opening the Wi-Fi menu and connected network" width="360"></a> |
+
+**Weather now runs** with forecasts, alerts, air quality and an interactive precipitation map. **Freeform now opens boards without its earlier roughly ten-second crash.** Both remained open for at least one minute in the targeted regression check, and the owner subsequently reports both apps fully functional in regular use. The desktop widgets are a separate open issue.
+
+<a href="screenshots/images/december-5-breakthrough/weather-precipitation-map.png"><img src="screenshots/images/december-5-breakthrough/weather-precipitation-map.png" alt="Golden Gate Weather on the Radeon VII showing forecast tiles and an interactive precipitation map" width="760"></a>
+
+<a href="screenshots/images/december-5-breakthrough/freeform-board.png"><img src="screenshots/images/december-5-breakthrough/freeform-board.png" alt="Golden Gate Freeform board open on the X299 after the HAO Swift-value correction" width="680"></a>
+
+**How we got here.** Updating the HAO runtime alone was a negative A/B test: Control Center still crashed. The next snapshot added the matching 1,895 HAO interface and thunk files and the panel opened, while the two menu bar images stayed blank. A Radeon VII specific ASTC texture adapter in RenderBox brought Weather to a working screen. A narrowly guarded HAO Swift value-borrow correction stopped Freeform's later `CRLBoardEntity` crash. Finally, a Radeon VII RenderBox destination-read correction scoped to `ControlCenter` and `MenuBarAgent` made the two status symbols visible. That last snapshot changed only three RenderBox framework files, leaving the Radeon driver and EFI untouched. The test snapshots were checked individually and the earlier bootable snapshots remain as fallbacks. [Detailed A/B chronology, technical scope and limits](docs/DECEMBER-5-BREAKTHROUGH.md)
+
+With Control Center available, we also tested **Screen Mirroring from the X299 to a MacBook Pro**. It connects, but the MacBook Pro shows a black image. We saw the same symptom on Tahoe without our [FeatureUnlock-Tahoe](https://github.com/kgp-macPro/FeatureUnlock-Tahoe) correction. Its current Screen/Sidecar extension is limited to Darwin 25; adapting and testing that route for Golden Gate is next. **Video output in this direction is not yet fixed.**
+
+The owner also retested Maps extensively and captured this **3D view of Berlin's Fernsehturm**. Maps 3D was already working before the latest status-symbol change; the image illustrates the broader desktop progress rather than a new menu bar fix.
+
+<a href="screenshots/images/december-5-breakthrough/maps-3d-berlin.png"><img src="screenshots/images/december-5-breakthrough/maps-3d-berlin.png" alt="Apple Maps 3D view of Berlin's Fernsehturm on Golden Gate running on the physical Radeon VII X299" width="760"></a>
+
 ### December 3, 2026 · Breakthrough: System Information and Titan Ridge Thunderbolt
 
 **Breakthrough: Apple's native System Information and About This Mac now work** on our physical Golden Gate X299. We corrected the System Information app's code-signing page error and HAO Intel/ARM binding, installed the fix in APFS snapshot XID 380024, and confirmed the native app after reboot. **The same fix also restored the Apple-menu About This Mac window.** It identifies our machine as a Mac Pro (2019) with 128 GB RAM, running macOS Golden Gate 27.2.1.
@@ -63,7 +87,7 @@ The camera view confirms USB detection only; video capture remains unresolved.
 
 ### December 3, 2026 · Application status on the physical X299
 
-We have begun a [maintained application compatibility list](docs/APP-COMPATIBILITY.md) for macOS 27.2.1 Golden Gate (`26B131`) on our Core i9-7980XE and Radeon VII X299. The owner reports successful everyday use of Finder, System Settings, Mail with Microsoft, Google and iCloud accounts, the iWork apps, Music, Photos, Maps, Messages, FaceTime and many other apps. Brave, the YouTube Dock app and Geekbench run with documented local fixes; WhatsApp, Final Cut Pro and GarageBand now launch directly under the current EFI test configuration. Spotlight and the AppleMonitorCenter menu panel still flicker; Freeform and Weather remain open issues. Native System Information and Apple-menu About This Mac now work after the XID 380024 reboot. The list separates observed use, limited launch tests and prior benchmark or export results so that these reports are not mistaken for full certification.
+We have begun a [maintained application compatibility list](docs/APP-COMPATIBILITY.md) for macOS 27.2.1 Golden Gate (`26B131`) on our Core i9-7980XE and Radeon VII X299. The owner reports successful everyday use of Finder, System Settings, Mail with Microsoft, Google and iCloud accounts, the iWork apps, Music, Photos, Maps, Messages, FaceTime and many other apps. Brave, the YouTube Dock app and Geekbench run with documented local fixes; WhatsApp, Final Cut Pro and GarageBand now launch directly under the current EFI test configuration. Spotlight and the AppleMonitorCenter menu panel still flicker. Freeform and Weather were open issues when this entry was first written; both passed their initial physical app tests in the December 5 update above. Native System Information and Apple-menu About This Mac now work after the XID 380024 reboot. The list separates observed use, limited launch tests and prior benchmark or export results so that these reports are not mistaken for full certification.
 
 | Apps view | Other utilities |
 | --- | --- |
@@ -194,13 +218,13 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 | --- | --- |
 | Personal Hotspot | Connected to the iPhone 18 Pro and reported working. |
 | AirDrop | The MacBook Pro and X299 discovered each other in both directions. The attempted file transfers did not complete. |
-| Screen Mirroring | MacBook Pro to X299 worked. In the reverse direction, the Control Center icon disappeared from the X299 menu bar when clicked, blocking the test. |
+| Screen Mirroring | MacBook Pro to X299 worked. Since the December 5 Control Center fix, X299 to MacBook Pro establishes a connection, but the MacBook Pro shows a black image. Video output in that direction remains open. |
 | AirPlay video | MacBook Pro to X299 failed. Local movie playback in the Apple TV app on the X299 also failed, leaving X299 to MacBook Pro AirPlay video untested. |
 | Continuity Camera | The iPhone did not appear as a camera option. |
 
 ### Known issues
 
-- **Control Center and menu bar.** The Sound popover opens in later hardware sessions, but the Wi-Fi and Bluetooth menu-bar symbols can remain missing, and opening Control Center can make additional symbols disappear. Earlier sessions recorded a Swift key-path crash; its current reproducibility remains open.
+- **Screen Mirroring from X299 to MacBook Pro.** The connection succeeds, but the receiver stays black. FeatureUnlock-Tahoe's relevant correction needs a separate Golden Gate port and test. The December 5 update above records the now working Control Center panel and visible Wi-Fi/Bluetooth menu bar items; the older Swift key-path crash has not recurred in this initial physical test.
 - **Liquid Glass artifacts** can recur in the Dock, active app windows and menu-bar popovers. A later experimental snapshot delayed the recurrence but did not eliminate it. The live WindowServer cause remains under investigation.
 - **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
 - **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
@@ -210,7 +234,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 
 1. Fix the Liquid Glass artifacts by isolating the first incorrect WindowServer render pass. The standalone AppKit probe reproduced the flicker in `glassBackground`. A private render target stabilized that probe, and the live Metal System Trace captured pass and surface metadata. A comparable live pixel readback remains open.
 2. Qualify repeatable display startup.
-3. Reproduce the long-standing Control Center crash and trace the first failing SwiftUI state update against the early boot logs.
+3. Qualify the December 5 Control Center and menu bar correction over longer use and another boot; port the relevant FeatureUnlock-Tahoe route for the still black X299-to-MacBook Pro mirroring image.
 4. Check that native System Information and About This Mac remain reliable across later boots, preserving XID 344135 and XID 219510 as fallbacks.
 5. Validate the dynamic Calendar tile in the real Dock host. Revisit media playback and video decoding with local playback as the first check.
 
