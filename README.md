@@ -10,6 +10,22 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 5, 2026 · Breakthrough: AppleMonitorCenter and Radeon VII power telemetry
+
+**[AppleMonitorCenter (AMC)](https://github.com/LorysMay/AppleMonitorCenter) now shows the full set of tested hardware readings on our physical Intel X299 running macOS 27.2.1 Golden Gate (`26B131`).** The [SMCRadeonSensors-RadeonVII 2.5.2 release](https://github.com/kgp-macPro/SMCRadeonSensors-RadeonVII/releases/tag/2.5.2) completes the missing Radeon VII power path and, with it, our AMC telemetry integration for this machine. AMC displays live GPU load, temperature, core frequency and power draw. The water-cooled Radeon VII correctly reports **0 RPM** for its absent GPU fan. The sensor also exposes the GPU memory clock through SMC.
+
+AMC shows much more than the GPU: **CPU usage per core, CPU frequency, temperature and power; 128 GB of RAM and its current use; live network traffic; temperatures for the Samsung 860 EVO, 960 EVO and 970 PRO; and the system fans' RPM.** The screenshots below were captured on the physical X299. The GPU panel shows 24 W, while the overview captured a different live reading of 27 W. A direct SMC check returned `PG0R = 23 W`, and the sensor recorded 226 successful power updates in 226 attempts without a terminal error or transaction collision.
+
+| GPU: live power, temperature and frequency | AMC overview: CPU, GPU, memory and storage |
+| --- | --- |
+| <a href="screenshots/images/december-5-amc-radeon-vii/amc-gpu-power.png"><img src="screenshots/images/december-5-amc-radeon-vii/amc-gpu-power.png" alt="AppleMonitorCenter GPU page on Golden Gate showing Radeon VII at 24 W, 30 degrees Celsius and 0.70 GHz" width="420"></a> | <a href="screenshots/images/december-5-amc-radeon-vii/amc-overview.png"><img src="screenshots/images/december-5-amc-radeon-vii/amc-overview.png" alt="AppleMonitorCenter overview showing CPU and Radeon VII power, memory and drives on the physical X299" width="420"></a> |
+
+| Menu bar and compact monitor | CPU: all 36 logical processors and CPU power |
+| --- | --- |
+| <a href="screenshots/images/december-5-amc-radeon-vii/amc-menu-panel.png"><img src="screenshots/images/december-5-amc-radeon-vii/amc-menu-panel.png" alt="AppleMonitorCenter menu panel on Golden Gate with live CPU and GPU readings, SSD temperatures and system fan speeds" width="420"></a> | <a href="screenshots/images/december-5-amc-radeon-vii/amc-cpu-cores.png"><img src="screenshots/images/december-5-amc-radeon-vii/amc-cpu-cores.png" alt="AppleMonitorCenter CPU page showing per-core activity, CPU frequency and power history" width="420"></a> |
+
+**Thank you and congratulations, [LorysMay](https://github.com/LorysMay): AppleMonitorCenter has now made it onto our X299 under macOS 27 Golden Gate!** We also appreciate your work on the Radeon VII SMU investigation and your ongoing AMC adaptations. The 2.5.2 sensor source fixes a startup-order race that could suppress GPU power on Tahoe as well as Golden Gate. Its four opt-in telemetry boot arguments are the same on both systems. The corrected source was validated on this Golden Gate hardware in a source-equivalent pre-release build; a separate boot regression test of the packaged 2.5.2 binary is still pending. The previously observed AMC menu-panel flicker is a separate graphics issue.
+
 ### December 5, 2026 · Breakthrough: Control Center, Weather, Freeform and menu bar symbols
 
 **Control Center now opens and stays usable on our physical Golden Gate X299.** Its Wi-Fi and Bluetooth controls show the connected network and devices. For the first time on this installation, the **separate Wi-Fi and Bluetooth menu bar symbols are visible**. Their menus already worked through clickable blank positions before this fix; this milestone corrects the missing status images. The Wi-Fi item currently uses a network/connection glyph rather than the familiar Wi-Fi arcs. Both menus were opened again after the fix and display the expected connections.
@@ -264,6 +280,8 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 - **[Alexander Skula (0xCUB3)](https://github.com/0xCUB3), [perez987 (miliuco)](https://github.com/perez987) and the About This Hack contributors** for the app shown in the physical screenshot. [About This Hack](https://github.com/perez987/About-This-Hack) · [Original 2009-Nissan-Cube repository](https://github.com/2009-Nissan-Cube/About-This-Hack)
 - **[StefanAlMare](https://github.com/StefanAlMare)** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
 - **[laobamac (laobamac_yyds)](https://github.com/laobamac)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
+- **[LorysMay](https://github.com/LorysMay)** for [AppleMonitorCenter](https://github.com/LorysMay/AppleMonitorCenter), the monitoring app used on this Golden Gate X299, and for his contributions to the Radeon VII SMU investigation and AMC telemetry support. [December 5 AMC results](#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry)
+- **[ChefKissInc](https://github.com/ChefKissInc)** and the SMCRadeonSensors contributors for the upstream sensor code from which [SMCRadeonSensors-RadeonVII](https://github.com/kgp-macPro/SMCRadeonSensors-RadeonVII) is derived.
 
 [Source and component provenance](docs/PROVENANCE.md)
 
