@@ -20,6 +20,35 @@ establish that every feature of every installed app passed; prior camera,
 video-playback, widget and Calendar-Dock limitations remain listed until
 specifically retested.
 
+### Exact installed app names in the December 6 owner report
+
+The owner reports these installed apps run on the current system, with
+**Games/`gamed` still limited**. The inventory establishes their presence;
+the owner report establishes day-to-day operation. The detailed tables below
+preserve the narrower individually tested workflows and feature limits.
+
+- **`/Applications` (22):** About This Hack-glass, About This Hack,
+  AppleMonitorCenter, Brave Browser, ChatGPT, Cinebench, ESP Mounter, Final
+  Cut Pro Creator Studio, GT Uptime, GarageBand, Geekbench 6, Geekbench 7,
+  Geekbench AI, Hackintool, Keynote Creator Studio, Logi Tune, Numbers Creator
+  Studio, Pages Creator Studio, Safari, VideoProc Converter AI, WhatsApp and
+  iMovie. Safari is a symlink to Apple's App Cryptex app and is counted once.
+- **`/System/Applications` (47):** App Store, Apps, Automator, Books,
+  Calculator, Calendar, Chess, Clock, Contacts, Dictionary, FaceTime, FindMy,
+  Font Book, Freeform, **Games (limited)**, Home, Image Capture, Image
+  Playground, Journal, Mail, Maps, Messages, Mission Control, Music, News,
+  Notes, Passwords, Phone, Photo Booth, Photos, Podcasts, Preview, QuickTime
+  Player, Reminders, Shortcuts, Siri AI, Siri, Stickies, Stocks, System
+  Settings, TV, TextEdit, Time Machine, Tips, VoiceMemos, Weather and iPhone
+  Mirroring.
+- **`/System/Applications/Utilities` (18):** Activity Monitor, AirPort
+  Utility, Audio MIDI Setup, Bluetooth File Exchange, ColorSync Utility,
+  Console, Digital Color Meter, Disk Utility, Grapher, Magnifier, Migration
+  Assistant, Print Center, Screen Sharing, Screenshot, Script Editor, System
+  Information, Terminal and VoiceOver Utility.
+- **`~/Applications` (4):** Brave Golden Gate, InsanelyMac, tonymacx86.com
+  and YouTube (inside `Brave Browser Apps.localized`).
+
 ## Used successfully
 
 | Area | Applications and observations |
