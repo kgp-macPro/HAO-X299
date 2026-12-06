@@ -115,11 +115,20 @@ third-party kext binaries.
 17. **Liquid Glass:** the owner now observes remaining flicker in Spotlight
     and AMC. The broader desktop is substantially improved, but a final
     correction for those two surfaces remains open.
+18. **Liberator RenderBox shader A/B:** after the XID `465063` widget result,
+    we ported Liberator Beta 8's separate shader correction into a new physical
+    System test snapshot, XID `482918`. The postboot check verified the active
+    snapshot and all 1,939 registered System file hashes. Widgets and dynamic
+    app icons remain functional. Spotlight flicker returns after repeated
+    openings, and AMC still flickers, so the shader change is not a completed
+    Liquid Glass fix. [Exact scope and attribution](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md#later-liberator-shader-ab).
 
 ## Release boundary and remaining work
 
-The current working state spans System snapshot XID `465063`, the tested
-physical EFI and separate Data/per-user files (including the AMD video module,
+The verified widget baseline is System snapshot XID `465063`; the currently
+booted shader A/B is XID `482918`, with XID `465063` retained as its direct
+fallback. The physical installation also depends on the tested EFI and
+separate Data/per-user files (including the AMD video module,
 Dock setting and startup guards). The prepared combined experimental.4 EFI enables
 SimpleHDA, SimpleBCM, VirtualSMC, SMCProcessor, SMCSuperIO,
 SMCRadeonSensors-RadeonVII, RadeonBoost and FeatureUnlock 1.4.0;
