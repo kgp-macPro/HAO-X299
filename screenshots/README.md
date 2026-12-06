@@ -2,6 +2,14 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 6 Radeon VII hardware video encoding
+
+This capture is from the physical X299 running macOS 27.2.1 Golden Gate (`26B131`) after the AMD VA module was restored on the Data volume. VideoProc Converter AI reports H.264 and HEVC as available and shows hardware decoder, processing and encoder options enabled. A separate VideoToolbox test hardware-encoded one 1280 × 720 frame with each codec; the app's 4K capability display is not a measured 4K export. Direct decoding, a longer export and reboot persistence remain open. The public copy retains the original image data but has its EXIF and text metadata removed.
+
+[![VideoProc reports H.264 and HEVC available with hardware acceleration options enabled on the Golden Gate Radeon VII X299](images/december-6-video-codec/videoproc-h264-hevc-available.png)](images/december-6-video-codec/videoproc-h264-hevc-available.png)
+
+[Technical record](../docs/DECEMBER-6-VIDEO-CODEC.md) · [Back to the Breaking News entry](../README.md#december-6-2026--breakthrough-radeon-vii-h264-and-hevc-hardware-encoding)
+
 ## December 3 System Information and Titan Ridge
 
 The 14 System Information screenshots below were captured on the physical X299 before the same correction was installed as the native app. After booting XID 380024, the owner confirmed that native System Information and Apple-menu About This Mac both open. The new About This Mac screenshot was captured after that reboot. The owner concealed serial numbers, MAC addresses and machine or device UIDs before publication.

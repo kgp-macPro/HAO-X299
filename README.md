@@ -10,6 +10,16 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 6, 2026 · Breakthrough: Radeon VII H.264 and HEVC hardware encoding
+
+**H.264 and HEVC hardware encoding now work on our physical X299/Radeon VII under macOS 27.2.1 Golden Gate (`26B131`).** Before the correction, IORegistry and VideoToolbox advertised the GPU's hardware encoders, but every hardware-only session failed with `-12903`. The `VTEncoderXPCService` log identified the missing link: AppleGVA could not load `AMDRadeonVADriver2`. In our assembled Golden Gate image, its bundle had no executable and the active shared cache did not contain the module.
+
+We reconstructed the module from our pinned Intel Tahoe `25G342` donor cache using [HAO's cache extraction tooling](https://github.com/lythka/hao-patcher), signed the bundle, and installed it on the Data volume at `/Library/GPUBundles`. **No EFI, System snapshot, boot-selection change or reboot was required for this test.** In a normal physical Terminal session, VideoToolbox then created hardware-only H.264 and HEVC sessions, reported hardware selected for both, and encoded one generated 1280 × 720 frame with each codec. Both completed with nonzero output. The [technical record](docs/DECEMBER-6-VIDEO-CODEC.md) separates this measured result from the remaining tests.
+
+<a href="screenshots/images/december-6-video-codec/videoproc-h264-hevc-available.png"><img src="screenshots/images/december-6-video-codec/videoproc-h264-hevc-available.png" alt="VideoProc Converter AI on the physical Radeon VII X299 reports H.264 and HEVC available with hardware decoder, processing and encoder options enabled under Golden Gate 27.2.1" width="760"></a>
+
+*VideoProc now reports both codecs as Available and shows its hardware acceleration options enabled. The screenshot reports 4K capability; the direct encoding test used 1280 × 720. A longer export, direct hardware decoding test and persistence after reboot remain to be checked. The donor-derived Apple binary is not included in this public repository.*
+
 ### December 5, 2026 · Breakthrough: AppleMonitorCenter and Radeon VII power telemetry
 
 **[AppleMonitorCenter (AMC)](https://github.com/LorysMay/AppleMonitorCenter) now shows the full set of tested hardware readings on our physical Intel X299 running macOS 27.2.1 Golden Gate (`26B131`).** The [SMCRadeonSensors-RadeonVII 2.5.2 release](https://github.com/kgp-macPro/SMCRadeonSensors-RadeonVII/releases/tag/2.5.2) completes the missing Radeon VII power path and, with it, our AMC telemetry integration for this machine. AMC displays live GPU load, temperature, core frequency and power draw. The water-cooled Radeon VII correctly reports **0 RPM** for its absent GPU fan. The sensor also exposes the GPU memory clock through SMC.
@@ -216,6 +226,7 @@ HAO maintainers are welcome to review, adapt or incorporate these changes. The f
 | --- | --- |
 | Boot and desktop | Golden Gate `26B131`, Darwin `27.2.0 x86_64`, boots on the 970 PRO with OpenCore 1.0.5 and `MacPro7,1`. The November 26 benchmark snapshot is XID 219510. Finder, Dock and app icons are usable. Earlier starts intermittently reached a black screen. |
 | Radeon VII | Physical output to the LG HDR 5K display. We verified accelerated OpenGL contexts, OpenCL kernel execution, and Metal render and compute readbacks. Geekbench 7 Metal and OpenCL and Cinebench 2024.1 Redshift all completed. [Benchmarks](#november-26-2026--radeon-vii-benchmarks-and-final-cut-pro) |
+| Hardware video encoding | With the privately recovered AMD VA module on the Data volume, VideoToolbox hardware-encoded one 1280 × 720 frame each in H.264 and HEVC on the physical Radeon VII. VideoProc reports both codecs available. Longer exports, direct decoding and reboot persistence remain untested. [December 6 technical record](docs/DECEMBER-6-VIDEO-CODEC.md) |
 | Ethernet | [IntelLucy](https://github.com/Mieze/IntelLucy) by Mieze (Laura Müller) drives both onboard Intel X550-AT2 ports. The connected `en0` port reported 10GBASE-T and completed an HTTPS request with successful TLS verification. |
 | Thunderbolt | System Information reports the Intel JHL7540 Titan Ridge controller and a LaCie Rugged drive connected through a TB2-to-TB3 adapter at 10 Gb/s. Its APFS volume is mounted; the owner confirmed operation after cold boot, warm restart and hotplugging. Sustained transfer has not yet been measured. |
 | Bluetooth | Magic Keyboard and Magic Mouse showed as connected in Bluetooth settings. |
@@ -246,7 +257,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 - **Liquid Glass artifacts** can recur in the Dock, active app windows and menu-bar popovers. A later experimental snapshot delayed the recurrence but did not eliminate it. The live WindowServer cause remains under investigation.
 - **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
 - **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
-- **Hardware video decoding** remains unverified. Hackintool reported a VDA decoder failure.
+- **Hardware video decoding** remains unverified by a direct sample test. After the AMD VA correction, VideoProc reports H.264 and HEVC hardware decoders available; an earlier Hackintool VDA failure has not yet been retested.
 
 ### Next work for HAO-X299
 
@@ -254,7 +265,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 2. Qualify repeatable display startup.
 3. Qualify the December 5 Control Center and menu bar correction over longer use and another boot; port the relevant FeatureUnlock-Tahoe route for the still black X299-to-MacBook Pro mirroring image.
 4. Check that native System Information and About This Mac remain reliable across later boots, preserving XID 344135 and XID 219510 as fallbacks.
-5. Validate the dynamic Calendar tile in the real Dock host. Revisit media playback and video decoding with local playback as the first check.
+5. Validate the dynamic Calendar tile in the real Dock host. Test H.264/HEVC hardware decoding with local playback, a longer hardware export, and persistence of the AMD VA correction after a reboot.
 
 SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardware and configuration.
 
