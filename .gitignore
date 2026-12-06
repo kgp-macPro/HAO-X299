@@ -24,3 +24,5 @@ __pycache__/
 /upstream/
 /vm/
 /metal-readback
+/tools/intel-recovery/amfi-valid
+/tools/intel-recovery/amfi-tampered

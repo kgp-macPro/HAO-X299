@@ -14,6 +14,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 QEMU = ROOT/'vm/qemu-intel-11.1.3'
 SOURCES = ROOT/'vm/intel-recovery-shell'
+PROBES = ROOT/'tools/intel-recovery'
 ORIGINAL = ROOT/'vm/intel-maintenance/Tahoe-25G342-Recovery-VM.img'
 FIRMWARE = QEMU/'firmware'
 spec = importlib.util.spec_from_file_location('probe', ROOT/'sources/probe-image-layout.py')
@@ -65,7 +66,7 @@ def partitions(image, work, *, collect=False, security_control=False):
                         shutil.copy2(evidence, work/evidence.name)
                 else:
                     for name in ('probe-recovery.sh', 'amfi-valid', 'amfi-tampered'):
-                        shutil.copyfile(SOURCES/name, point/name)
+                        shutil.copyfile(PROBES/name, point/name)
             finally:
                 probe.command('diskutil', 'unmount', volume)
     finally:
