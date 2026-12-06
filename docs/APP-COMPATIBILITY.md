@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 465063; XID 462652 and XID 421804 remain fallback references. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
+**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 493596; XID 490063 is its direct fallback, while XID 465063 is the verified widget baseline. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -18,8 +18,9 @@ symlink), 47 Apple apps, 18 Apple utilities and four user apps. This owner
 report is broader than the individually documented tests below. It does not
 establish that every feature of every installed app passed; prior camera,
 video-playback limitations remain listed until specifically retested. On XID
-465063, the owner confirms that all widgets available under “Widgets” and all
-dynamic app icons now work. [Physical evidence](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md).
+465063, the owner confirmed that all widgets available under “Widgets” and all
+dynamic app icons work; the current XID 493596 retained that result.
+[Physical evidence](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md).
 
 ### Exact installed app names in the December 6 owner report
 
@@ -103,5 +104,11 @@ Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolat
 ## Desktop controls and Maps
 
 The December 5 test made the separate Wi-Fi and Bluetooth **menu bar symbols** visible for the first time on this installation. Their menus already worked through clickable blank positions. Control Center now opens and remains usable with connected Wi-Fi and Bluetooth shown. The owner also retested Maps extensively, including a 3D view of Berlin's Fernsehturm. [Breakthrough report and screenshots](DECEMBER-5-BREAKTHROUGH.md)
+
+A later December 6 Maps launch failure reproduced both with and without the
+Liberator shader variant. On the active XID `493596`, the guarded global
+RenderBox adapter skips Maps. The runtime log confirmed the exception, and
+the owner reports working searches, map movement and repeated openings with
+widgets still functional. [Maps A/B and exact scope](DECEMBER-6-MAPS-RENDERBOX.md).
 
 We will update this page as a fix or a repeatable test changes a result. The remaining Liquid Glass behavior is being investigated; this application list alone does not establish its cause.

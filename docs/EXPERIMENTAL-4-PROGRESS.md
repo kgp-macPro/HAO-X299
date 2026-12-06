@@ -68,7 +68,12 @@ third-party kext binaries.
    destination-read correction made both visible while Control Center and
    their menus remained usable. The Wi-Fi image is currently a connection
    glyph rather than familiar Wi-Fi arcs.
-10. **Maps and applications:** Maps 3D was retested. The owner reports that
+10. **Maps and applications:** Maps 3D was retested earlier. A later Maps
+    launch failure reproduced with and without the separate Liberator shader.
+    On XID `493596`, the global RenderBox adapter skips Maps; the runtime
+    log confirmed that exception, and the owner reports that searches, map
+    movement and repeated openings work while widgets remain functional.
+    [Maps A/B and exact scope](DECEMBER-6-MAPS-RENDERBOX.md). The owner reports that
     installed standard and third-party apps used on this X299 are running,
     while Games/`gamed` remains limited. A December 6 inventory found 91
     visible application entries across the system, `/Applications` and the
@@ -122,12 +127,19 @@ third-party kext binaries.
     app icons remain functional. Spotlight flicker returns after repeated
     openings, and AMC still flickers, so the shader change is not a completed
     Liquid Glass fix. [Exact scope and attribution](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md#later-liberator-shader-ab).
+19. **Maps-specific RenderBox activation:** the XID `493596` candidate
+    inherits the shader from rebuilt XID `490063`, but excludes the Maps
+    executable from the global RenderBox adapter. Exactly three RenderBox
+    framework files changed relative to XID `490063`; the shader binary,
+    EFI and Maps app data were unchanged. The postboot check passed all 1,939
+    registered System files, and the owner confirms working Maps and widgets.
+    Spotlight and AMC flicker remain. [Technical record](DECEMBER-6-MAPS-RENDERBOX.md).
 
 ## Release boundary and remaining work
 
 The verified widget baseline is System snapshot XID `465063`; the currently
-booted shader A/B is XID `482918`, with XID `465063` retained as its direct
-fallback. The physical installation also depends on the tested EFI and
+booted Maps candidate is XID `493596`, with shader candidate XID `490063`
+as its direct fallback. The physical installation also depends on the tested EFI and
 separate Data/per-user files (including the AMD video module,
 Dock setting and startup guards). The prepared combined experimental.4 EFI enables
 SimpleHDA, SimpleBCM, VirtualSMC, SMCProcessor, SMCSuperIO,
