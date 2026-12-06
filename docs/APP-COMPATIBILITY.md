@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 421804; XID 416177 and older snapshots remain fallback references. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
+**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 465063; XID 462652 and XID 421804 remain fallback references. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -17,8 +17,9 @@ read-only inventory of the current Golden Gate application directories found
 symlink), 47 Apple apps, 18 Apple utilities and four user apps. This owner
 report is broader than the individually documented tests below. It does not
 establish that every feature of every installed app passed; prior camera,
-video-playback, widget and Calendar-Dock limitations remain listed until
-specifically retested.
+video-playback limitations remain listed until specifically retested. On XID
+465063, the owner confirms that all widgets available under “Widgets” and all
+dynamic app icons now work. [Physical evidence](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md).
 
 ### Exact installed app names in the December 6 owner report
 
@@ -70,7 +71,7 @@ preserve the narrower individually tested workflows and feature limits.
 | Native System Information | The corrected system app opens after booting XID 380024 and displays hardware information, including the connected Titan Ridge Thunderbolt device. |
 | Native About This Mac | The Apple-menu window opens after the same fix and displays Mac Pro (2019), 128 GB RAM and macOS Golden Gate 27.2.1. |
 | Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on the current XID 421804. |
-| Weather | A Radeon VII ASTC texture adapter restored the native app. Forecasts, alerts, air quality and the interactive precipitation map were seen; the owner now reports full use. Weather desktop widgets remain a separate issue. |
+| Weather | A Radeon VII ASTC texture adapter restored the native app. Forecasts, alerts, air quality and the interactive precipitation map were seen; the owner now reports full use. The later global RenderBox correction restored the Weather widget along with the other widgets. |
 | Freeform | A narrow HAO Swift-value correction stopped the crash shortly after opening a board. It passed a one-minute physical regression check on XID 421804, and the owner now reports full use. |
 | Screen Mirroring from X299 to MacBook Pro M1 | After the earlier black receiver test, [FeatureUnlock-Tahoe 1.4.0 Screen-only](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) physically loaded with `-cdfxscreen` applied and post-write verified. New photographs show visible images in both directions. The combined experimental.4 EFI still requires a separate regression boot. |
 

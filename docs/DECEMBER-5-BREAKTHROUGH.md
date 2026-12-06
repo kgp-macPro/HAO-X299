@@ -6,6 +6,10 @@ Radeon VII and macOS 27.2.1 Golden Gate (`26B131`, Darwin 27.2.0) on a dedicated
 breakthrough. It is not a general HAO compatibility claim or an experimental.4
 release announcement.
 
+**Later result:** the [December 6 global RenderBox breakthrough](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md)
+restored all widgets available under “Widgets” and the dynamic app icons.
+The December 5 open items below remain the historical status of that test day.
+
 ## What changed and what was observed
 
 | APFS snapshot | Isolated change | Physical result |

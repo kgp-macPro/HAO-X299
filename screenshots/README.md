@@ -2,6 +2,28 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 6 Giant Breakthrough: widgets and dynamic app icons
+
+These four owner-supplied captures come from the physical Radeon VII X299 running Golden Gate 27.2.1 (`26B131`) on System snapshot XID `465063`. The owner confirms that all widgets available under “Widgets” and all dynamic app icons work. The global RenderBox adapter was active in Dock, `chronod`, the widget extensions and `loginwindow`. The 18:35 full desktop image shows the Calendar Dock tile displaying the current **Sun 6** date; the 18:30 close-up shows populated desktop widgets; the clearer 18:44 gallery image shows populated previews; and the 17:48 capture shows the login screen. The earlier per-user Calendar `dock-extra` setting was restored to `true` for the Dock result; the Calendar app bundle and EFI were unchanged. The separate Liberator shader variant was not installed. The public copies preserve the screenshot pixels and omit EXIF/XMP text metadata.
+
+**Widget gallery, 18:44:**
+
+[![Golden Gate widget picker displaying populated available widget previews on the physical Radeon VII X299](images/december-6-widgets-calendar/widget-gallery.png)](images/december-6-widgets-calendar/widget-gallery.png)
+
+**Desktop widgets, 18:30:**
+
+[![Close-up of populated Golden Gate desktop widgets on the physical Radeon VII X299](images/december-6-widgets-calendar/desktop-widgets-closeup.png)](images/december-6-widgets-calendar/desktop-widgets-closeup.png)
+
+**Full desktop and Calendar Dock date, 18:35:**
+
+[![Physical X299 desktop with populated widgets and the Calendar Dock tile showing Sun 6](images/december-6-widgets-calendar/desktop-widgets-calendar-dock.png)](images/december-6-widgets-calendar/desktop-widgets-calendar-dock.png)
+
+**Login screen, 17:48:**
+
+[![Golden Gate login screen rendered on the physical X299 Radeon VII](images/december-6-widgets-calendar/login-screen.png)](images/december-6-widgets-calendar/login-screen.png)
+
+[Technical record and credits](../docs/DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md) · [Back to the Breaking News entry](../README.md#december-6-2026--giant-breakthrough-all-widgets-and-dynamic-app-icons)
+
 ## December 6 Radeon VII hardware video encoding
 
 This capture is from the physical X299 running macOS 27.2.1 Golden Gate (`26B131`) after the AMD VA module was restored on the Data volume. VideoProc Converter AI reports H.264 and HEVC as available and shows hardware decoder, processing and encoder options enabled. A separate VideoToolbox test hardware-encoded one 1280 × 720 frame with each codec; the app's 4K capability display is not a measured 4K export. Direct decoding, a longer export and reboot persistence remain open. The public copy retains the original image data but has its EXIF and text metadata removed.
@@ -156,7 +178,7 @@ These are physical X299 captures from Golden Gate 27.2.1 (`26B131`). The desktop
 
 [![Distinct application icons in Finder and Dock after the X299 desktop fixes](images/breaking-news/finder-dock-restored.png)](images/breaking-news/finder-dock-restored.png)
 
-The app icons are visible in Finder and Dock in the main account after loading the Radeon VII RenderBox adapter and rebuilding the affected per-user caches. Calendar displays the static app icon. [Desktop video](https://youtu.be/PfnWvd7GKYI)
+At the time of this earlier capture, the app icons were visible in Finder and Dock after loading the Radeon VII RenderBox adapter and rebuilding the affected per-user caches; Calendar still displayed a static app icon. The later [December 6 Giant Breakthrough](#december-6-giant-breakthrough-widgets-and-dynamic-app-icons) restored the dynamic tile. [Desktop video](https://youtu.be/PfnWvd7GKYI)
 
 [![Hackintool showing AppleHDA and the Realtek codec, with Digital Out in the Sound menu](images/breaking-news/simplehda-digital-out.png)](images/breaking-news/simplehda-digital-out.png)
 

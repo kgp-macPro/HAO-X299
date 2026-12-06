@@ -10,11 +10,35 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 6, 2026 · Giant Breakthrough: all widgets and dynamic app icons
+
+**All widgets available under “Widgets” and all dynamic app icons now work on our physical Golden Gate X299, as confirmed by the owner.** On the booted System snapshot XID `465063`, Calendar, Weather, Photos, Screen Time and other desktop widgets display their content, and the widget picker renders every available widget. The same session shows the Calendar Dock tile with the current **Sunday, December 6** date and the Clock's live hands. These four physical screenshots show the result directly:
+
+**Widget gallery, 18:44 — available previews render:**
+
+[![Golden Gate widget picker displaying populated available widget previews on the physical Radeon VII X299](screenshots/images/december-6-widgets-calendar/widget-gallery.png)](screenshots/images/december-6-widgets-calendar/widget-gallery.png)
+
+**Desktop widgets, 18:30 — Calendar, Weather, Photos, Screen Time and more:**
+
+[![Close-up of populated Golden Gate desktop widgets on the physical Radeon VII X299](screenshots/images/december-6-widgets-calendar/desktop-widgets-closeup.png)](screenshots/images/december-6-widgets-calendar/desktop-widgets-closeup.png)
+
+**Full desktop and Dock, 18:35 — Calendar displays the current Sun 6 date:**
+
+[![Physical X299 desktop with populated widgets and the Calendar Dock tile showing Sun 6](screenshots/images/december-6-widgets-calendar/desktop-widgets-calendar-dock.png)](screenshots/images/december-6-widgets-calendar/desktop-widgets-calendar-dock.png)
+
+**Login screen, 17:48 — the same Golden Gate installation renders correctly before sign-in:**
+
+[![Golden Gate login screen rendered on the physical X299 Radeon VII](screenshots/images/december-6-widgets-calendar/login-screen.png)](screenshots/images/december-6-widgets-calendar/login-screen.png)
+
+The decisive change was the **global process activation of our RenderBox destination-read adapter**, developed after comparing our X299 work with [nullmoth's Liberator Beta 8](https://github.com/nullmoth/liberator). Our earlier correction reached only selected processes; the new guarded helper reached `Dock`, `chronod`, the widget extensions and `loginwindow` on the Radeon VII. The later per-user `dock-extra` setting change from `false` back to `true` exposed Calendar's live tile again. No Calendar app-bundle file, EFI or donor plug-in was changed for that step. The separate Liberator shader variant was **not** installed in this snapshot. [Measured sequence, credits and limits](docs/DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md).
+
+The remaining graphics flicker reported by the owner is in **Spotlight and AppleMonitorCenter**. The graphics snapshot has already booted successfully. **experimental.4 remains in preparation; no EFI release is implied by these screenshots.**
+
 ### December 6, 2026 · Toward experimental.4: the combined X299 desktop
 
-**Our current physical Golden Gate installation has moved well beyond the experimental.3 benchmark baseline.** It now combines native System Information and About This Mac, Control Center, Weather, Freeform, visible Wi-Fi/Bluetooth menu bar symbols, AppleMonitorCenter with CPU/GPU/fan sensors, visible two-way Screen Mirroring with the separate FeatureUnlock 1.4.0 Screen correction, and Radeon VII H.264/HEVC hardware encoding. SimpleHDA optical audio and SimpleBCM Wi-Fi were already physically documented by experimental.3; its public archive was a source kit with a sanitised EFI template, not a complete kext-filled EFI. The owner reports that the installed standard and third-party apps used on this X299 run, with Games/`gamed` still limited. Liquid Glass has improved considerably, though Spotlight, AMC and some menu popovers still show artifacts. [Full fix and function inventory, with release limits](docs/EXPERIMENTAL-4-PROGRESS.md).
+**Our current physical Golden Gate installation has moved well beyond the experimental.3 benchmark baseline.** It now combines native System Information and About This Mac, Control Center, Weather, Freeform, visible Wi-Fi/Bluetooth menu bar symbols, AppleMonitorCenter with CPU/GPU/fan sensors, visible two-way Screen Mirroring with the separate FeatureUnlock 1.4.0 Screen correction, Radeon VII H.264/HEVC hardware encoding, all available widgets and dynamic app icons. SimpleHDA optical audio and SimpleBCM Wi-Fi were already physically documented by experimental.3; its public archive was a source kit with a sanitised EFI template, not a complete kext-filled EFI. The owner reports that the installed standard and third-party apps used on this X299 run, with Games/`gamed` still limited. The remaining reported graphics flicker is in Spotlight and AMC. [Full fix and function inventory, with release limits](docs/EXPERIMENTAL-4-PROGRESS.md).
 
-**experimental.4 is in preparation, not yet published.** The current working state spans System snapshot XID `421804`, the physical EFI and separate Data-volume components. The combined experimental.4 EFI and the packaged sensor binary still need a physical regression boot before a release can claim this complete configuration.
+**experimental.4 is in preparation, not yet published.** The current working state spans System snapshot XID `465063`, the physical EFI, per-user Dock settings and separate Data-volume components. The combined experimental.4 EFI and the packaged sensor binary still need a physical regression boot before a release can claim this complete configuration.
 
 ### December 6, 2026 · Breakthrough: Radeon VII H.264 and HEVC hardware encoding
 
@@ -54,7 +78,7 @@ The tested EFI also loaded the upstream [SMCProcessor](https://github.com/acidan
 | --- | --- |
 | <a href="screenshots/images/december-5-breakthrough/bluetooth-menu.png"><img src="screenshots/images/december-5-breakthrough/bluetooth-menu.png" alt="Visible Bluetooth menu bar symbol and menu with Magic Keyboard and Magic Mouse" width="360"></a> | <a href="screenshots/images/december-5-breakthrough/wifi-menu.png"><img src="screenshots/images/december-5-breakthrough/wifi-menu.png" alt="Visible network menu bar symbol opening the Wi-Fi menu and connected network" width="360"></a> |
 
-**Weather now runs** with forecasts, alerts, air quality and an interactive precipitation map. **Freeform now opens boards without its earlier roughly ten-second crash.** Both remained open for at least one minute in the targeted regression check, and the owner subsequently reports both apps fully functional in regular use. The desktop widgets are a separate open issue.
+**Weather now runs** with forecasts, alerts, air quality and an interactive precipitation map. **Freeform now opens boards without its earlier roughly ten-second crash.** Both remained open for at least one minute in the targeted regression check, and the owner subsequently reports both apps fully functional in regular use. The later [global RenderBox result](#december-6-2026--giant-breakthrough-all-widgets-and-dynamic-app-icons) restored the previously incomplete desktop widgets.
 
 <a href="screenshots/images/december-5-breakthrough/weather-precipitation-map.png"><img src="screenshots/images/december-5-breakthrough/weather-precipitation-map.png" alt="Golden Gate Weather on the Radeon VII showing forecast tiles and an interactive precipitation map" width="760"></a>
 
@@ -260,10 +284,9 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 ### Known issues
 
 - **Combined experimental.4 EFI.** The individual FeatureUnlock 1.4.0 Screen test worked, but its combination with the packaged SMCRadeonSensors-RadeonVII 2.5.2 binary remains to be boot-tested on the physical X299.
-- **Liquid Glass artifacts** are now reported mainly in Spotlight and the AppleMonitorCenter menu panel, with a brief background change in some menu-bar popovers. The live WindowServer cause remains under investigation.
+- **Liquid Glass artifacts** remain in Spotlight and the AppleMonitorCenter menu panel. The live WindowServer cause remains under investigation.
 - **Games/`gamed`** still has intermittent loading or connection problems. A TCP PRR mitigation is installed, but no Games fix has been proved.
 - **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
-- **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
 - **Hardware video decoding** remains unverified by a direct sample test. After the AMD VA correction, VideoProc reports H.264 and HEVC hardware decoders available; an earlier Hackintool VDA failure has not yet been retested.
 
 ### Next work for HAO-X299
@@ -272,7 +295,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 2. Qualify repeatable display startup.
 3. Qualify the combined experimental.4 EFI with FeatureUnlock 1.4.0, SMCRadeonSensors-RadeonVII 2.5.2 and the inherited SimpleHDA/SimpleBCM/VirtualSMC plug-ins; retain the physically tested Screen Mirroring result.
 4. Check that native System Information and About This Mac remain reliable across later boots, preserving XID 344135 and XID 219510 as fallbacks.
-5. Validate the dynamic Calendar tile in the real Dock host. Test H.264/HEVC hardware decoding with local playback, a longer hardware export, and persistence of the AMD VA correction after a reboot.
+5. Test H.264/HEVC hardware decoding with local playback, a longer hardware export, and persistence of the AMD VA correction after a reboot.
 
 SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardware and configuration.
 
@@ -302,6 +325,7 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 - **[QEMU](https://github.com/qemu)**, **[TianoCore/OVMF](https://github.com/tianocore)**, and **[Apple](https://github.com/apple)** for the virtualization, firmware, system and toolchain components used locally.
 - **[Alexander Skula (0xCUB3)](https://github.com/0xCUB3), [perez987 (miliuco)](https://github.com/perez987) and the About This Hack contributors** for the app shown in the physical screenshot. [About This Hack](https://github.com/perez987/About-This-Hack) · [Original 2009-Nissan-Cube repository](https://github.com/2009-Nissan-Cube/About-This-Hack)
 - **[StefanAlMare](https://github.com/StefanAlMare)** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
+- **[nullmoth](https://github.com/nullmoth)** for [Liberator](https://github.com/nullmoth/liberator). Our comparison with its Beta 8 global RenderBox approach informed the guarded Radeon VII process activation behind the December 6 widget and dynamic-icon result. Its separate shader variant was not installed in the successful X299 snapshot.
 - **[laobamac (laobamac_yyds)](https://github.com/laobamac)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
 - **[LorysMay](https://github.com/LorysMay)** for [AppleMonitorCenter](https://github.com/LorysMay/AppleMonitorCenter), the monitoring app used on this Golden Gate X299, and for his contributions to the Radeon VII SMU investigation and AMC telemetry support. [December 5 AMC results](#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry)
 - **[ChefKissInc](https://github.com/ChefKissInc)** and the SMCRadeonSensors contributors for the upstream sensor code from which [SMCRadeonSensors-RadeonVII](https://github.com/kgp-macPro/SMCRadeonSensors-RadeonVII) is derived.

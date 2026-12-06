@@ -60,7 +60,7 @@ third-party kext binaries.
    only the runtime libraries had not solved the crash.
 7. **Weather:** a Radeon VII ASTC texture adapter restored the native app,
    including forecasts, alerts, air quality and the interactive precipitation
-   map. Desktop widgets are a separate issue.
+   map. The later global RenderBox correction restored the desktop widgets.
 8. **Freeform:** a guarded HAO Swift value-borrow correction stopped the board
    crash. The owner reports regular use; the latest System snapshot passed a
    targeted physical regression check.
@@ -103,24 +103,32 @@ third-party kext binaries.
     three-entry EFI patch candidate was booted in an earlier physical A/B
     test but has not proved its rare branch or a Games correction. Treat
     this as experimental mitigation, not a completed Games fix.
-16. **Liquid Glass:** the owner now observes remaining flicker mainly in
-    Spotlight and AMC, plus brief background changes in some menu popovers.
-    The broader desktop is substantially improved, but a general final
-    compositor fix is still open.
+16. **Widgets and Calendar Dock date:** the XID `465063` global Radeon VII
+    RenderBox adapter, developed after comparison with nullmoth's Liberator
+    Beta 8, reached Dock, `chronod` and widget extensions. The owner confirms
+    that every widget available under “Widgets” and all dynamic app icons now
+    work in this physical session. Restoring the
+    earlier per-user Calendar `dock-extra` setting to `true` exposed the
+    current-day **Sun 6** Dock tile. No Calendar app-bundle file, donor plug-in,
+    EFI or Liberator shader variant was changed for this result. [Physical
+    screenshots, technical record and credits](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md).
+17. **Liquid Glass:** the owner now observes remaining flicker in Spotlight
+    and AMC. The broader desktop is substantially improved, but a final
+    correction for those two surfaces remains open.
 
 ## Release boundary and remaining work
 
-The current working state spans System snapshot XID `421804`, the tested
-physical EFI and separate Data/per-user files (including the AMD video module
-and startup guards). The prepared combined experimental.4 EFI enables
+The current working state spans System snapshot XID `465063`, the tested
+physical EFI and separate Data/per-user files (including the AMD video module,
+Dock setting and startup guards). The prepared combined experimental.4 EFI enables
 SimpleHDA, SimpleBCM, VirtualSMC, SMCProcessor, SMCSuperIO,
 SMCRadeonSensors-RadeonVII, RadeonBoost and FeatureUnlock 1.4.0;
 WhateverGreen remains disabled. Its complete physical regression boot,
 including the packaged 2.5.2 sensor, is still pending. A public
 experimental.4 archive and reproducible assembly receipt are not yet ready.
 
-Games/`gamed`, desktop widgets, Calendar's dynamic Dock date and the residual
-Glass artifacts remain open. AirDrop file transfers, Continuity Camera and
+Games/`gamed` and the residual Spotlight/AMC flicker remain open. AirDrop file
+transfers, Continuity Camera and
 MX Brio capture have not passed the earlier physical tests. Long hardware
 video export, direct decode and AMD VA persistence after reboot also remain
 to be checked. These feature-level boundaries do not contradict the owner's

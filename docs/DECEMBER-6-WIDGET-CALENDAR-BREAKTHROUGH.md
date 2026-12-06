@@ -1,0 +1,22 @@
+# Giant Breakthrough: Radeon VII widgets and dynamic app icons — December 6, 2026
+
+## Physical result
+
+On the ASUS WS X299 Sage/10G with Core i9-7980XE and Radeon VII, macOS 27.2.1 Golden Gate (`26B131`) booted System snapshot XID `465063` (`C34A75C7-2865-4EFF-8844-D55ACB3E708E`). The owner confirms that **every widget available under “Widgets” and all dynamic app icons work** in this physical session. Calendar, Weather, Photos, Screen Time and other desktop widgets show content, and the widget gallery renders its entries. At 18:35 the Dock showed Calendar's **Sun 6** tile for the current date and the Clock icon's live hands. These are physical screenshots, not VM renders.
+
+[18:44 widget gallery](../screenshots/images/december-6-widgets-calendar/widget-gallery.png) · [18:30 desktop widget close-up](../screenshots/images/december-6-widgets-calendar/desktop-widgets-closeup.png) · [18:35 desktop and Dock](../screenshots/images/december-6-widgets-calendar/desktop-widgets-calendar-dock.png) · [17:48 login screen](../screenshots/images/december-6-widgets-calendar/login-screen.png)
+
+## What changed
+
+1. The previous Radeon VII RenderBox adapter corrected destination reads in selected hosts. Our comparison with [nullmoth's Liberator Beta 8](https://github.com/nullmoth/liberator) identified the value of reaching the other processes that use RenderBox. The X299 candidate extends our guarded adapter to those processes while retaining its Radeon VII device check. This is an X299 adaptation of the global activation approach; it is not a claim that Liberator's separate shader patch was installed.
+2. The new APFS snapshot changed exactly three files in `RenderBox.framework`: its executable's code signature, `rbfix.dylib`, and `CodeResources`. The installed `default.metallib`, WindowServer filter, AMD driver and EFI were unchanged by this snapshot. The deployment and postboot checks verified the selected XID and all 1,939 registered System file hashes. XID `462652` remains the direct fallback, with XID `421804` also retained.
+3. During this boot, unified logs showed the adapter's `activation=1` in `Dock`, `chronod`, CalendarWidgetExtension, PhotosReliveWidget, ScreenTimeWidgetExtension, WeatherWidget, `loginwindow` and other processes. The pictures confirm rendered content in the user's session; the logs establish that the global adapter reached those processes. They do not by themselves prove the internal rendering path of every widget.
+4. The Calendar Dock tile was still being suppressed by an earlier per-user setting. On November 24 we had changed Calendar's `dock-extra` from `true` to `false` to show its static AppIcon while the earlier graphics path was broken. On December 6 we restored that one setting to `true` and restarted Dock, preserving all 45 pinned items. The 18:35 screenshot then showed **Sun 6**. No Calendar app-bundle file or Intel donor plug-in was installed for this result. A bytewise comparison found all 166 current Calendar.app files identical to the first X299 Golden Gate image.
+
+The Dock also logged an unsupported-architecture warning for the bundled Calendar plug-in after restart. The visible current-date tile is the observed result; its exact internal fallback path is not yet isolated. We therefore do not attribute the date rendering to a loaded Intel plug-in.
+
+## Scope and next checks
+
+The owner's functional report and screenshots establish the widget and dynamic-icon breakthrough in this physical session. The remaining graphics flicker is in **Spotlight and AppleMonitorCenter**. XID `465063` has already booted successfully. Restoring `dock-extra=true` simply removed our earlier static-icon workaround; it requires no separate Calendar fix. The combined experimental.4 EFI still has its own physical regression boot before an EFI release. This result does not publish an EFI release.
+
+The global RenderBox work builds on [HAO Patcher by lythka and contributors](https://github.com/lythka/hao-patcher) and the earlier Intel desktop adaptations from [StefanAlMare](https://github.com/StefanAlMare/GoldenGate-MBP91). The global-process direction came from the comparison with [nullmoth's Liberator](https://github.com/nullmoth/liberator). KGP supplied the physical X299 tests and screenshots; the HAO-X299 implementation and verification were carried out with Codex. The separately staged Liberator shader variant was **not** installed in XID `465063`.
