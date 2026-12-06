@@ -1,0 +1,127 @@
+# Progress toward HAO-X299 experimental.4
+
+**Status, December 6, 2026:** this is a physical-test inventory for the ASUS
+WS X299 Sage/10G, Core i9-7980XE and Radeon VII running macOS 27.2.1 Golden
+Gate (`26B131`). **experimental.4 has not been released.** Its combined EFI
+and complete installation package still require final regression checks.
+Results on this machine are not a general compatibility claim.
+
+## Already established by experimental.3
+
+The [experimental.3 release](../RELEASE-NOTES.md) documented these X299
+results. Its archive supplies sources, tools, evidence and a sanitised EFI
+**template**; it does not contain a complete machine-specific EFI or the
+third-party kext binaries.
+
+1. HAO-based Golden Gate assembly, OpenCore/BootKC binding and physical 970 PRO
+   boot, with the X299 recipe, Tahoe donors and Intel Recovery workflow.
+2. Radeon VII Metal render and compute, accelerated OpenGL contexts and OpenCL
+   compilation/execution. The MPSGraph heap correction let Geekbench 7 Metal
+   complete; the OpenCL overlay restored the AMD compiler chain. Geekbench 7
+   Metal/OpenCL and Cinebench Redshift results were measured on the earlier
+   benchmark snapshot.
+3. Optional RadeonBoost comparison: the same-snapshot Geekbench Metal score
+   rose from 54,600 to 66,929 when it was enabled. The .3 template leaves it
+   disabled and does not include its binary.
+4. Finder, Dock, icons and normal desktop use through StefanAlMare-derived
+   desktop work, a Radeon VII RenderBox correction and icon-cache recovery.
+   Apple Account sign-in and the Intel ChatGPT/Codex app also worked.
+5. SimpleHDA/AppleALC optical S/PDIF on the Realtek ALC S1220A; laobamac's
+   SimpleBCM test build connected the Broadcom card to WPA3 Wi-Fi and an iPhone
+   Personal Hotspot. IntelLucy Ethernet, Bluetooth keyboard/mouse and a
+   physical sleep/wake test were also documented. SimpleHDA is enabled in the
+   .3 template; SimpleBCM is disabled there and needed a matched local build.
+6. Early Brave and YouTube launch paths, plus a dedicated Final Cut Pro
+   launcher with timeline playback and an H.264/AAC export.
+7. A compressed-APFS-hardlink correction in the local HAO live-patch tool,
+   verified on a disposable APFS test volume.
+
+## Physical progress after experimental.3
+
+1. **About This Hack 5.3.0:** the app reports the Radeon VII/Metal 3, display,
+   storage, SimpleHDA audio, IntelLucy Ethernet, SimpleBCM Wi-Fi and native
+   Bluetooth on the X299. This is an upstream app integrated and documented
+   here, not a new HAO kernel patch.
+2. **Brave startup:** a per-user guard corrects occasional hidden browser
+   starts that omit the compatibility flag. The controlled reproduction and
+   later real replacements were logged; its files live outside the System
+   snapshot and EFI.
+3. **Native System Information and About This Mac:** corrected app signing and
+   HAO Intel/ARM binding let both Apple windows open on the physical X299.
+4. **Titan Ridge Thunderbolt:** System Information shows the controller and a
+   connected LaCie drive at 10 Gb/s. The owner confirmed cold boot, warm
+   restart and hotplug operation.
+5. **Direct app launch:** removing `amfi_force_policy=8` from the tested EFI
+   let the original WhatsApp, Final Cut Pro and GarageBand apps start without
+   their earlier dedicated launchers. A narrower security-policy replacement
+   remains open.
+6. **Control Center:** the matching HAO runtime together with 1,895 interface
+   and thunk files restored its panel and Wi-Fi/Bluetooth controls. Updating
+   only the runtime libraries had not solved the crash.
+7. **Weather:** a Radeon VII ASTC texture adapter restored the native app,
+   including forecasts, alerts, air quality and the interactive precipitation
+   map. Desktop widgets are a separate issue.
+8. **Freeform:** a guarded HAO Swift value-borrow correction stopped the board
+   crash. The owner reports regular use; the latest System snapshot passed a
+   targeted physical regression check.
+9. **Wi-Fi and Bluetooth menu bar symbols:** a scoped Radeon VII RenderBox
+   destination-read correction made both visible while Control Center and
+   their menus remained usable. The Wi-Fi image is currently a connection
+   glyph rather than familiar Wi-Fi arcs.
+10. **Maps and applications:** Maps 3D was retested. The owner reports that
+    installed standard and third-party apps used on this X299 are running,
+    while Games/`gamed` remains limited. A December 6 inventory found 91
+    visible application entries across the system, `/Applications` and the
+    user's Applications directory. This is an owner-use report, not 91
+    feature-by-feature app certifications. See the [app status page](APP-COMPATIBILITY.md).
+11. **VirtualSMC sensor plug-ins:** upstream `SMCProcessor` and `SMCSuperIO`
+    1.3.8 were loaded in the physical sensor EFI and provide CPU temperature
+    and system-fan SMC readings. Both are disabled in the .3 template and
+    enabled in the private experimental.4 EFI candidate.
+12. **SMCRadeonSensors-RadeonVII and AppleMonitorCenter:** the Radeon VII
+    sensor work provides observed GPU load, temperature, clocks, zero fan RPM
+    on this water-cooled card, and power. Together with the VirtualSMC
+    plug-ins, [AMC](https://github.com/LorysMay/AppleMonitorCenter) shows CPU,
+    GPU, RAM, network, SSD and fan telemetry. The 2.5.2 startup-order source
+    correction had a physical source-equivalent pre-release test; the exact
+    packaged binary in the combined .4 EFI still needs a regression boot.
+    [AMC report and screenshots](../README.md#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry).
+13. **Screen Mirroring:** the separate [FeatureUnlock-Tahoe 1.4.0 Screen-only
+    release](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0)
+    physically loaded on Golden Gate with `-cdfxscreen` applied and verified.
+    New photographs show visible X299 → MacBook Pro M1 mirroring and the
+    reverse direction. This is not a Sidecar result; the combined .4 EFI
+    still needs its own boot check.
+14. **Radeon VII hardware video encoding:** restoring the missing
+    `AMDRadeonVADriver2` module from the owner's pinned Tahoe donor cache to
+    `/Library/GPUBundles` let VideoToolbox hardware-encode a real test frame
+    in each of H.264 and HEVC. VideoProc now reports both codecs available.
+    The Apple-derived binary is private and will not be published. [Technical
+    record](DECEMBER-6-VIDEO-CODEC.md).
+15. **TCP PRR panic mitigation:** a build-limited launchd guard disables the
+    PRR path associated with repeated divide faults. An additional
+    three-entry EFI patch candidate was booted in an earlier physical A/B
+    test but has not proved its rare branch or a Games correction. Treat
+    this as experimental mitigation, not a completed Games fix.
+16. **Liquid Glass:** the owner now observes remaining flicker mainly in
+    Spotlight and AMC, plus brief background changes in some menu popovers.
+    The broader desktop is substantially improved, but a general final
+    compositor fix is still open.
+
+## Release boundary and remaining work
+
+The current working state spans System snapshot XID `421804`, the tested
+physical EFI and separate Data/per-user files (including the AMD video module
+and startup guards). The prepared combined experimental.4 EFI enables
+SimpleHDA, SimpleBCM, VirtualSMC, SMCProcessor, SMCSuperIO,
+SMCRadeonSensors-RadeonVII, RadeonBoost and FeatureUnlock 1.4.0;
+WhateverGreen remains disabled. Its complete physical regression boot,
+including the packaged 2.5.2 sensor, is still pending. A public
+experimental.4 archive and reproducible assembly receipt are not yet ready.
+
+Games/`gamed`, desktop widgets, Calendar's dynamic Dock date and the residual
+Glass artifacts remain open. AirDrop file transfers, Continuity Camera and
+MX Brio capture have not passed the earlier physical tests. Long hardware
+video export, direct decode and AMD VA persistence after reboot also remain
+to be checked. These feature-level boundaries do not contradict the owner's
+report that the installed apps used day to day now run.

@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 5, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 421804; XID 416177 and older snapshots remain fallback references. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below.
+**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 421804; XID 416177 and older snapshots remain fallback references. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -9,6 +9,16 @@
 | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png" alt="Golden Gate Apps view showing the main application grid on the physical X299" width="380"></a> | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png" alt="Golden Gate Apps view showing the Other utilities section on the physical X299" width="380"></a> |
 
 *The original Apps-view captures show installed icons, including apps with known failures. The tables below describe what has actually been tested. [Screenshot gallery](../screenshots/README.md#december-3-application-status).*
+
+**Current owner report, December 6:** the installed standard and third-party
+apps used on this X299 are running, while Games/`gamed` remains limited. A
+read-only inventory of the current Golden Gate application directories found
+**91 visible app entries**: 22 in `/Applications` (including Safari's Cryptex
+symlink), 47 Apple apps, 18 Apple utilities and four user apps. This owner
+report is broader than the individually documented tests below. It does not
+establish that every feature of every installed app passed; prior camera,
+video-playback, widget and Calendar-Dock limitations remain listed until
+specifically retested.
 
 ## Used successfully
 
@@ -33,6 +43,7 @@
 | Geekbench 7 | Prior targeted CPU, Metal and OpenCL runs completed with local graphics fixes. The published benchmark results were measured on XID 219510; they have not been repeated on the current XID 421804. |
 | Weather | A Radeon VII ASTC texture adapter restored the native app. Forecasts, alerts, air quality and the interactive precipitation map were seen; the owner now reports full use. Weather desktop widgets remain a separate issue. |
 | Freeform | A narrow HAO Swift-value correction stopped the crash shortly after opening a board. It passed a one-minute physical regression check on XID 421804, and the owner now reports full use. |
+| Screen Mirroring from X299 to MacBook Pro M1 | After the earlier black receiver test, [FeatureUnlock-Tahoe 1.4.0 Screen-only](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) physically loaded with `-cdfxscreen` applied and post-write verified. New photographs show visible images in both directions. The combined experimental.4 EFI still requires a separate regression boot. |
 
 An earlier Geekbench AI 1.8.0 **Core ML CPU** run completed on XID 219510. A GPU run did not return a result during the observation period. This is not a new qualification on XID 380024.
 
@@ -52,9 +63,8 @@ Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolat
 
 | Application or feature | Current observation |
 | --- | --- |
-| Apple TV | Video previews appear, but movie playback does not work. |
-| X299-to-MacBook Pro Screen Mirroring | Control Center establishes the connection, but the MacBook Pro shows a black image. The relevant FeatureUnlock-Tahoe route needs a Golden Gate port and separate validation. |
-| Games | The Games interface has intermittently shown a loading wheel, connection failures and slow content. Separate `gamed` crashes are under investigation; a reliable fix is not yet confirmed. |
+| Apple TV | An earlier test showed video previews but no movie playback. The December 6 owner report confirms broad app operation, but a specific new movie-playback result has not yet been recorded. |
+| Games | The owner still reports limited Games/`gamed` operation. Earlier tests showed intermittent loading, connection failures and slow content; a reliable fix is not yet confirmed. |
 | Spotlight | Search works, but the small search field can flicker after repeated openings. |
 | AppleMonitorCenter | CPU, Radeon VII GPU, memory, network, SSD temperatures and system-fan monitoring now work on the physical X299. The test EFI loaded VirtualSMC's upstream SMCProcessor and SMCSuperIO plug-ins; the Radeon VII power reading comes from SMCRadeonSensors-RadeonVII 2.5.2 source validated in a pre-release physical build. Its menu bar panel is usable, but can flicker persistently. Other menu bar panels can flicker briefly when opened. [Results and screenshots](../README.md#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry). |
 | FaceTime and Logi Tune with MX Brio | FaceTime runs, and Logi Tune detects the camera, but its preview remains black and the camera LED stays off. |

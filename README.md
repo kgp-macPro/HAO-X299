@@ -2,13 +2,19 @@
 
 **This project is built on HAO by lythka and the HAO contributors.** HAO provides the Golden Gate image assembly pipeline, the Intel boot and recovery workflow, the kernel-collection tools, the OpenCore patch binder and the runtime. This repository documents our X299 adaptation and the results of running it on physical hardware. [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
 
-Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. Finder and Dock are now fully usable on the physical X299, and application icons render correctly in both. This remains an experimental build for this specific hardware configuration.
+Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. Finder, Dock, Control Center and the installed apps used day to day are now usable on the physical X299; Games/`gamed` remains limited. This remains an experimental build for this specific hardware configuration. [Complete physical progress since experimental.3 and the experimental.4 release boundary](docs/EXPERIMENTAL-4-PROGRESS.md).
 
 [![About This Hack on the physical X299 displays Golden Gate 27.2.1 and Radeon VII Metal 3](screenshots/images/physical-x299/about-this-hack-metal-3.png)](screenshots/images/physical-x299/about-this-hack-metal-3.png)
 
 *Physical X299 desktop with About This Hack (Glass), Radeon VII and Metal 3.*
 
 ## Breaking News
+
+### December 6, 2026 · Toward experimental.4: the combined X299 desktop
+
+**Our current physical Golden Gate installation has moved well beyond the experimental.3 benchmark baseline.** It now combines native System Information and About This Mac, Control Center, Weather, Freeform, visible Wi-Fi/Bluetooth menu bar symbols, AppleMonitorCenter with CPU/GPU/fan sensors, visible two-way Screen Mirroring with the separate FeatureUnlock 1.4.0 Screen correction, and Radeon VII H.264/HEVC hardware encoding. SimpleHDA optical audio and SimpleBCM Wi-Fi were already physically documented by experimental.3; its public archive was a source kit with a sanitised EFI template, not a complete kext-filled EFI. The owner reports that the installed standard and third-party apps used on this X299 run, with Games/`gamed` still limited. Liquid Glass has improved considerably, though Spotlight, AMC and some menu popovers still show artifacts. [Full fix and function inventory, with release limits](docs/EXPERIMENTAL-4-PROGRESS.md).
+
+**experimental.4 is in preparation, not yet published.** The current working state spans System snapshot XID `421804`, the physical EFI and separate Data-volume components. The combined experimental.4 EFI and the packaged sensor binary still need a physical regression boot before a release can claim this complete configuration.
 
 ### December 6, 2026 · Breakthrough: Radeon VII H.264 and HEVC hardware encoding
 
@@ -56,7 +62,7 @@ The tested EFI also loaded the upstream [SMCProcessor](https://github.com/acidan
 
 **How we got here.** Updating the HAO runtime alone was a negative A/B test: Control Center still crashed. The next snapshot added the matching 1,895 HAO interface and thunk files and the panel opened, while the two menu bar images stayed blank. A Radeon VII specific ASTC texture adapter in RenderBox brought Weather to a working screen. A narrowly guarded HAO Swift value-borrow correction stopped Freeform's later `CRLBoardEntity` crash. Finally, a Radeon VII RenderBox destination-read correction scoped to `ControlCenter` and `MenuBarAgent` made the two status symbols visible. That last snapshot changed only three RenderBox framework files, leaving the Radeon driver and EFI untouched. The test snapshots were checked individually and the earlier bootable snapshots remain as fallbacks. [Detailed A/B chronology, technical scope and limits](docs/DECEMBER-5-BREAKTHROUGH.md)
 
-With Control Center available, we also tested **Screen Mirroring from the X299 to a MacBook Pro**. It connects, but the MacBook Pro shows a black image. We saw the same symptom on Tahoe without our [FeatureUnlock-Tahoe](https://github.com/kgp-macPro/FeatureUnlock-Tahoe) correction. Its current Screen/Sidecar extension is limited to Darwin 25; adapting and testing that route for Golden Gate is next. **Video output in this direction is not yet fixed.**
+At this December 5 test stage, **Screen Mirroring from the X299 to a MacBook Pro** connected but left the receiver black. The later [FeatureUnlock-Tahoe 1.4.0 Screen-only correction](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) produced visible video in that direction on the same physical Golden Gate X299; [the current result and its release limits](docs/EXPERIMENTAL-4-PROGRESS.md#physical-progress-after-experimental3) supersede this historical negative observation.
 
 The owner also retested Maps extensively and captured this **3D view of Berlin's Fernsehturm**. Maps 3D was already working before the latest status-symbol change; the image illustrates the broader desktop progress rather than a new menu bar fix.
 
@@ -247,14 +253,15 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 | --- | --- |
 | Personal Hotspot | Connected to the iPhone 18 Pro and reported working. |
 | AirDrop | The MacBook Pro and X299 discovered each other in both directions. The attempted file transfers did not complete. |
-| Screen Mirroring | MacBook Pro to X299 worked. Since the December 5 Control Center fix, X299 to MacBook Pro establishes a connection, but the MacBook Pro shows a black image. Video output in that direction remains open. |
+| Screen Mirroring | Visible video was photographed in both directions between the physical X299 and MacBook Pro M1 after a separate boot with [FeatureUnlock-Tahoe 1.4.0 Screen-only](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) and `-cdfxscreen` for the affected X299 sender path. The combined experimental.4 EFI still needs its own boot check. |
 | AirPlay video | MacBook Pro to X299 failed. Local movie playback in the Apple TV app on the X299 also failed, leaving X299 to MacBook Pro AirPlay video untested. |
 | Continuity Camera | The iPhone did not appear as a camera option. |
 
 ### Known issues
 
-- **Screen Mirroring from X299 to MacBook Pro.** The connection succeeds, but the receiver stays black. FeatureUnlock-Tahoe's relevant correction needs a separate Golden Gate port and test. The December 5 update above records the now working Control Center panel and visible Wi-Fi/Bluetooth menu bar items; the older Swift key-path crash has not recurred in this initial physical test.
-- **Liquid Glass artifacts** can recur in the Dock, active app windows and menu-bar popovers. A later experimental snapshot delayed the recurrence but did not eliminate it. The live WindowServer cause remains under investigation.
+- **Combined experimental.4 EFI.** The individual FeatureUnlock 1.4.0 Screen test worked, but its combination with the packaged SMCRadeonSensors-RadeonVII 2.5.2 binary remains to be boot-tested on the physical X299.
+- **Liquid Glass artifacts** are now reported mainly in Spotlight and the AppleMonitorCenter menu panel, with a brief background change in some menu-bar popovers. The live WindowServer cause remains under investigation.
+- **Games/`gamed`** still has intermittent loading or connection problems. A TCP PRR mitigation is installed, but no Games fix has been proved.
 - **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
 - **Calendar** displays its static Dock icon. An isolated Intel test rendered two dates and updated the day on notification. The dynamic date in the live Dock remains open.
 - **Hardware video decoding** remains unverified by a direct sample test. After the AMD VA correction, VideoProc reports H.264 and HEVC hardware decoders available; an earlier Hackintool VDA failure has not yet been retested.
@@ -263,7 +270,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 
 1. Fix the Liquid Glass artifacts by isolating the first incorrect WindowServer render pass. The standalone AppKit probe reproduced the flicker in `glassBackground`. A private render target stabilized that probe, and the live Metal System Trace captured pass and surface metadata. A comparable live pixel readback remains open.
 2. Qualify repeatable display startup.
-3. Qualify the December 5 Control Center and menu bar correction over longer use and another boot; port the relevant FeatureUnlock-Tahoe route for the still black X299-to-MacBook Pro mirroring image.
+3. Qualify the combined experimental.4 EFI with FeatureUnlock 1.4.0, SMCRadeonSensors-RadeonVII 2.5.2 and the inherited SimpleHDA/SimpleBCM/VirtualSMC plug-ins; retain the physically tested Screen Mirroring result.
 4. Check that native System Information and About This Mac remain reliable across later boots, preserving XID 344135 and XID 219510 as fallbacks.
 5. Validate the dynamic Calendar tile in the real Dock host. Test H.264/HEVC hardware decoding with local playback, a longer hardware export, and persistence of the AMD VA correction after a reboot.
 
@@ -288,7 +295,7 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 
 - **[lythka](https://github.com/lythka) and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
 - **[Acidanthera](https://github.com/acidanthera)** for [OpenCore](https://github.com/acidanthera/OpenCorePkg), [Lilu](https://github.com/acidanthera/Lilu), [AppleALC](https://github.com/acidanthera/AppleALC), [VirtualSMC](https://github.com/acidanthera/VirtualSMC), [CpuTscSync](https://github.com/acidanthera/CpuTscSync), [RTCMemoryFixup](https://github.com/acidanthera/RTCMemoryFixup), [RestrictEvents](https://github.com/acidanthera/RestrictEvents), [CryptexFixup](https://github.com/acidanthera/CryptexFixup), [FeatureUnlock](https://github.com/acidanthera/FeatureUnlock) and [WhateverGreen](https://github.com/acidanthera/WhateverGreen). VirtualSMC's SMCProcessor and SMCSuperIO plug-ins were loaded in our physical Golden Gate test. Its own credits name **[vit9696](https://github.com/vit9696)** for the software, **[07151129](https://github.com/07151129)** for co-development and **[joedmru](https://github.com/joedmru)** for Super I/O support. WhateverGreen is present but disabled in the currently documented EFI; KGP has also booted with it enabled.
-- **[lvs1974](https://github.com/lvs1974)** for CpuTscSync and RTCMemoryFixup; **[khronokernel](https://github.com/khronokernel)** for the FeatureUnlock patch sets and CryptexFixup work. Our loaded FeatureUnlock-Tahoe fork still needs a Golden Gate Screen Mirroring correction.
+- **[lvs1974](https://github.com/lvs1974)** for CpuTscSync and RTCMemoryFixup; **[khronokernel](https://github.com/khronokernel)** for the FeatureUnlock patch sets and CryptexFixup work. Our separate [FeatureUnlock-Tahoe 1.4.0 Screen-only release](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) later restored visible Golden Gate Screen Mirroring on the physical X299.
 - **[apfelnico](https://www.hackintosh-forum.de/user/34281-apfelnico/)** for the AGPMEnabler, X299SageSATA and ASMedia injectors in the reference EFI; **[AnV Software (Andy Vandijck)](https://github.com/andyvand/FixEDID)** for the LGUltraWide display injector; **[corpnewt](https://github.com/corpnewt)** for the [USBMap](https://github.com/corpnewt/USBMap) tool used to generate the board-specific USB mapping. Their authorship is recorded in the supplied kext metadata; KGP supplied the X299-specific map and reference EFI.
 - **[Dortania](https://github.com/dortania)** for OpenCore Legacy Patcher and PatcherSupportPkg. [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
 - **[Mieze (Laura Müller)](https://github.com/Mieze)** for [IntelLucy](https://github.com/Mieze/IntelLucy), the driver providing Ethernet on this X299's onboard Intel X550-AT2 ports.
