@@ -76,6 +76,8 @@ The [X299 source patch](../patches/0001-hao-patcher-x299-local.patch) deliberate
 
 Prepare two file-backed APFS disks with the [media tool](../sources/prepare-intel-assembly-media.py). It targets newly created virtual files. The kit stays mounted until staging. Supply your validated Intel `HAOBOOT` Tahoe Recovery image, the x86_64 QEMU/HVF build with OVMF and the local VM security probes required by the [Recovery launcher](../sources/intel-recovery-console.py). The launcher's paths describe the tested local layout. You can also use your own QEMU frontend with the prepared kit and work images.
 
+Plan host storage for both images and the other build inputs. The media tool creates sparse `kit.img` and `work.img` files with logical capacities of 160 GiB and 210 GiB respectively. On our completed X299 assembly, `du -sh vm/intel-assembly-media/kit.img vm/intel-assembly-media/work.img` reported approximately 30G and 43G of host disk use. These are observed allocations, not a bound on future growth. The two images can occupy up to 370 GiB together; a 373 GiB volume would then leave only 3 GiB before accounting for Recovery, staged inputs, outputs, temporary files and filesystem overhead. Allow substantially more headroom when sizing the build volume.
+
 ```sh
 python3.14 -B sources/prepare-intel-assembly-media.py
 sources/stage-and-boot.sh --stage-only
