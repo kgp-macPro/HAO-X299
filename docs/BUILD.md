@@ -7,7 +7,7 @@
 | Golden Gate target | macOS `27.2.1`, `26B131`, Darwin `27.2.0` |
 | Intel Tahoe host, recovery and donors | macOS `26.7.3`, `25G342` |
 | Donor KDK | Matching Apple `25G342` KDK |
-| QEMU | `11.1.3`, x86_64 with Apple's Hypervisor.framework and OVMF |
+| QEMU | Locally built from [11.1.3 source](QEMU-INTEL-HVF-BUILD.md) for x86_64 with Apple's Hypervisor.framework and bundled OVMF |
 | OpenCore | `1.0.5` |
 
 ## Set up the source

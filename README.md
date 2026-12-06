@@ -308,7 +308,7 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 3. Bind the X299 EFI to that build's BootKC. The tested boot path used the Tahoe APFS driver and HAO's AVX2 Cryptex setting. Boot the completed image in a separate Standard VGA guest, complete offline setup and verify FileVault status after restart.
 4. Deploy the verified image to a dedicated Samsung 970 PRO, check the complete readback and GPT/APFS layout, then test the physical Radeon VII and devices. The published package supplies sources, a configuration template and evidence. Build and bind the EFI to your own output before testing. The physical deployment procedure writes a whole test disk.
 
-[Intel build instructions](docs/BUILD.md) · [Intel Recovery VM inputs](docs/INTEL-RECOVERY-VM.md) · [First hardware boot](docs/FIRST-BOOT.md) · [VM evidence and screenshots](screenshots/README.md#intel-build-and-installation-in-qemu)
+[Intel build instructions](docs/BUILD.md) · [Intel Recovery VM inputs](docs/INTEL-RECOVERY-VM.md) · [QEMU x86_64/HVF source build](docs/QEMU-INTEL-HVF-BUILD.md) · [First hardware boot](docs/FIRST-BOOT.md) · [VM evidence and screenshots](screenshots/README.md#intel-build-and-installation-in-qemu)
 
 ## Contributors
 

@@ -40,6 +40,13 @@ not prove that it works on another Intel host.
 
 ## 2. QEMU and OVMF
 
+We compiled QEMU ourselves from the official upstream **source archive**;
+there was no suitable prebuilt macOS x86_64 binary in the Homebrew formula
+metadata captured for our test. The complete [Intel QEMU/HVF build guide](QEMU-INTEL-HVF-BUILD.md)
+records our build profile, the pixman dependency, verification commands and
+the bundled OVMF files. The source archive was available; “source release”
+does not mean a prebuilt Intel application.
+
 The measured build used the official QEMU **11.1.3** source tarball at
 `https://download.qemu.org/qemu-11.1.3.tar.xz`, SHA-256
 `5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22`.
@@ -56,7 +63,7 @@ shasum -a 256 vm/qemu-intel-11.1.3/qemu-11.1.3.tar.xz
 tar -xJf vm/qemu-intel-11.1.3/qemu-11.1.3.tar.xz \
   -C vm/qemu-intel-11.1.3
 cd vm/qemu-intel-11.1.3/qemu-11.1.3
-./configure --target-list=x86_64-softmmu --enable-hvf \
+./configure --target-list=x86_64-softmmu --without-default-features --enable-hvf \
   --enable-pixman --disable-cocoa --disable-docs
 make -j4
 cp build/qemu-system-x86_64 ../bin/qemu-system-x86_64-display
