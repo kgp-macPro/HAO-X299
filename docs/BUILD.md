@@ -1,5 +1,9 @@
 # Intel-only build for 26B131
 
+Already using experimental.3 with files or accounts to preserve? Start with
+[Moving from experimental.3 toward experimental.4](UPGRADING-EXPERIMENTAL-3-TO-4.md).
+The present .4 pre-release is not an in-place upgrade installer.
+
 | Input | Tested pin |
 | --- | --- |
 | HAO Patcher | `b3367205d7244fb4289a186cb487fea3f3a40235` |

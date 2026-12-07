@@ -2,6 +2,10 @@
 
 This archive is part of the [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4).
 
+For an existing experimental.3 installation, read the
+[upgrade and data-preservation guide](../../docs/UPGRADING-EXPERIMENTAL-3-TO-4.md)
+before changing any disk or EFI. This archive is not an in-place upgrade.
+
 [Download the credential-free EFI candidate](HAO-X299-0.1.0-experimental.4-EFI-candidate.tar.gz) · [SHA-256 and audit receipt](HAO-X299-0.1.0-experimental.4-EFI-candidate.json)
 
 This is the combined EFI **candidate** for the ASUS WS X299 Sage/10G,

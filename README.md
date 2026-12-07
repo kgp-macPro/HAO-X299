@@ -6,6 +6,8 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 **New physical demonstration:** [Watch the 18:39 experimental.4 candidate preview, from boot to desktop](https://youtu.be/HFIE5bFnNLw). The video shows the physical machine. The [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4) publishes its credential-free EFI candidate and documentation; a complete System/Data installation package is still in progress.
 
+**Already on experimental.3?** Read [Moving from experimental.3 toward experimental.4](docs/UPGRADING-EXPERIMENTAL-3-TO-4.md) before changing an existing disk. There is no supported in-place merge command yet; the .4 EFI candidate is for the documented X299 hardware, not a drop-in EFI for other machines.
+
 [![About This Hack on the physical X299 displays Golden Gate 27.2.1 and Radeon VII Metal 3](screenshots/images/physical-x299/about-this-hack-metal-3.png)](screenshots/images/physical-x299/about-this-hack-metal-3.png)
 
 *Physical X299 desktop with About This Hack (Glass), Radeon VII and Metal 3.*

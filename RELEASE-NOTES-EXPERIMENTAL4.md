@@ -5,6 +5,10 @@ desktop image for the [18:39 boot-to-desktop demonstration](https://youtu.be/HFI
 
 **This experimental.4 pre-release publishes the credential-free EFI candidate, its verification receipt and the current X299 documentation. The full System/Data assembly recipe is still in progress; the exact combined EFI archive has not had a physical boot regression.**
 
+Already on experimental.3 with files to keep? Read the
+[upgrade and data-preservation guide](docs/UPGRADING-EXPERIMENTAL-3-TO-4.md)
+before changing the existing disk or EFI.
+
 experimental.3 established the physical Intel X299 boot and Radeon VII Metal,
 OpenCL and Redshift baseline. experimental.4 brings together the much broader
 desktop progress made since then. On our physical macOS 27.2.1 Golden Gate
