@@ -27,7 +27,7 @@ entire disk or its Data volume.
 | Your own changes to the experimental.3 source kit | Compare the `.3` and `.4` Git tags and review each local change. Port only changes that still apply to your target; keep generated output separate. |
 | System snapshot, Preboot, kernel collections and build-specific runtime | Treat them as one build-bound set. Reassemble and validate against the chosen Golden Gate build; do not combine files from different builds or copy the X299 snapshot to another machine. |
 | OpenCore EFI | Preserve your working EFI. Build a target-specific candidate using your own ACPI, USB map, device properties, kexts and SMBIOS identity; regenerate patches bound to the resulting BootKC and validate it. |
-| Radeon VII RenderBox, shader and video-acceleration components | The physical X299 results do not establish compatibility with another GPU. Apple-derived binaries are not shipped in the public release; reproduce only applicable corrections from your own matching inputs. |
+| Radeon VII RenderBox, shader and video-acceleration components | The physical X299 results do not establish compatibility with another GPU. Apple-derived binaries are not shipped in the public release; reproduce only applicable corrections from your own matching inputs. On our Radeon VII, omit Liberator Beta 8's separate RenderBox shader variant for now: it did not fix flicker and was associated with system-wide lag, including Internet use and System Settings, plus an overnight WindowServer crash. Restoring the original library brought responsiveness back in our initial A/B test; longer stability observation is underway. |
 
 For source changes, the public tags can be compared without changing either
 installation:

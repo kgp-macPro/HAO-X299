@@ -39,3 +39,9 @@ This is a process-specific compatibility result. Spotlight and
 AppleMonitorCenter still flicker, including with the separate Liberator
 shader variant. The physical result does not establish a general fix for
 other GPUs or a completed experimental.4 release.
+
+On December 7, a separate shaderless stability candidate, XID `507545`,
+retained this exact Maps helper while restoring the original RenderBox shader
+library. Its postboot file verification passed. A fresh Maps interaction test
+on XID `507545` remains pending; the Maps results above were observed on XID
+`493596`.

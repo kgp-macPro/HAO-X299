@@ -5,9 +5,7 @@ desktop image for the [18:39 boot-to-desktop demonstration](https://youtu.be/HFI
 
 **This experimental.4 pre-release publishes the credential-free EFI candidate, its verification receipt and the current X299 documentation. The full System/Data assembly recipe is still in progress; the exact combined EFI archive has not had a physical boot regression.**
 
-Already on experimental.3 with files to keep? Read the
-[upgrade and data-preservation guide](docs/UPGRADING-EXPERIMENTAL-3-TO-4.md)
-before changing the existing disk or EFI.
+Already on experimental.3 and want to keep your files? Read the [upgrade and data-preservation guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/UPGRADING-EXPERIMENTAL-3-TO-4.md) before changing any disk or EFI. There is no supported in-place merge yet.
 
 experimental.3 established the physical Intel X299 boot and Radeon VII Metal,
 OpenCL and Redshift baseline. experimental.4 brings together the much broader
@@ -20,6 +18,26 @@ imperfections are mainly flicker in Spotlight and AppleMonitorCenter and a
 brief background change in some menu bar popovers. These are results for this
 Radeon VII configuration, not a general compatibility claim.
 
+## December 7 shader stability update
+
+**For this X299/Radeon VII build, we recommend leaving out Liberator Beta 8's
+separate RenderBox `default.metallib` shader patch for now.** It did not
+eliminate Spotlight or AppleMonitorCenter flicker. With that shader installed,
+the owner experienced **system-wide lag**, including Internet use, System
+Settings and other UI, and reported an overnight WindowServer crash. We then
+booted System snapshot XID `507545`, restoring only the original shader
+library and its signatures while keeping the Maps-specific RenderBox helper.
+The postboot check verified all 1,939 registered System files and fallback
+XID `493596`; the owner reports that the system immediately became responsive
+and stable again. This controlled comparison strongly implicates the separate
+shader variant on our Radeon VII configuration. Longer observation is underway,
+and the exact cause of the WindowServer crash has not been independently
+established.
+
+The widget and dynamic-icon breakthrough was already present on XID `465063`
+without this shader patch. The published experimental.4 EFI archive does not
+contain the Apple-derived shader library or install this System change.
+
 ## The experimental.3 baseline we carried forward
 
 The [experimental.3 release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.3)
@@ -30,7 +48,7 @@ Cinebench Redshift runs; the optional RadeonBoost comparison; usable Finder,
 Dock and icons; IntelLucy Ethernet, native Bluetooth keyboard/mouse and a
 physical sleep/wake test; and a Final Cut timeline and H.264/AAC export
 through the earlier dedicated launcher. Those benchmark and export results
-were measured on earlier snapshots, not freshly on XID `493596`.
+were measured on earlier snapshots, not freshly on XID `507545`.
 
 SimpleHDA optical S/PDIF on the Realtek ALC S1220A and SimpleBCM WPA3
 Wi-Fi/iPhone hotspot were **also physically tested by experimental.3**. Its
@@ -50,7 +68,9 @@ physical boot qualification.
   Liberator, produced the widget breakthrough. Restoring Calendar's earlier
   per-user `dock-extra=true` setting exposed its live date tile. The separate
   Liberator Beta 8 shader variant was tested later and preserved these
-  results, but did **not** solve Spotlight or AppleMonitorCenter flicker.
+  results, but did **not** solve Spotlight or AppleMonitorCenter flicker. The
+  stability update above explains why we now advise omitting that separate
+  shader variant on this Radeon VII build.
 - **Maps compatibility:** The current global adapter skips the Maps executable
   while remaining active for the other processes. On System snapshot XID
   `493596`, the postboot check verified all 1,939 registered System files;

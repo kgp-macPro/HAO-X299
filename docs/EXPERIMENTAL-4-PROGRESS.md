@@ -129,7 +129,9 @@ third-party kext binaries.
     snapshot and all 1,939 registered System file hashes. Widgets and dynamic
     app icons remain functional. Spotlight flicker returns after repeated
     openings, and AMC still flickers, so the shader change is not a completed
-    Liquid Glass fix. [Exact scope and attribution](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md#later-liberator-shader-ab).
+    Liquid Glass fix. The later stability A/B below is why we currently advise
+    omitting this separate shader variant on the Radeon VII.
+    [Exact scope and attribution](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md#later-liberator-shader-ab).
 19. **Maps-specific RenderBox activation:** the XID `493596` candidate
     inherits the shader from rebuilt XID `490063`, but excludes the Maps
     executable from the global RenderBox adapter. Exactly three RenderBox
@@ -138,12 +140,35 @@ third-party kext binaries.
     registered System files, and the owner confirms working Maps and widgets.
     Spotlight and AMC flicker remain. [Technical record](DECEMBER-6-MAPS-RENDERBOX.md).
 
+## Shader stability A/B on December 7
+
+After the owner reported an overnight WindowServer crash and system-wide lag
+affecting Internet use, System Settings and other UI on shader-bearing XID
+`493596`, we compared a new System snapshot, XID `507545`
+(`60DF88BB-0020-4AC8-AD79-EB5E3078077E`). It retains
+the exact Maps-specific `rbfix.dylib` from XID `493596` and restores the
+original RenderBox `default.metallib`; only that library, the RenderBox
+executable's code signature and `CodeResources` differ from XID `493596`.
+The postboot check verified XID `507545` active, all 1,939 registered System
+file hashes and fallback XID `493596`. The owner reports immediate restoration
+of responsiveness and stability without the shader. This controlled A/B
+strongly implicates the separate shader variant on this Radeon VII build.
+Observation over several hours is still pending, and the exact cause of the
+WindowServer crash has not been independently established. The shader was
+ported byte-for-byte from Liberator Beta 8's table and loaded successfully
+in a prior test, but it
+did not fix the visible flicker. **For this Radeon VII build, omit the separate
+Liberator shader variant for now.** The widget and dynamic-icon breakthrough
+predated it. The published EFI archive contains no Apple-derived shader binary.
+
 ## Release boundary and remaining work
 
 The verified widget baseline is System snapshot XID `465063`; the currently
-booted Maps candidate is XID `493596`, with shader candidate XID `490063`
-as its direct fallback. The physical installation also depends on the tested EFI and
-separate Data/per-user files (including the AMD video module,
+booted shaderless comparison is XID `507545`, with the Maps candidate XID
+`493596` as its direct fallback. Maps operation was verified on XID `493596`;
+its helper is byte-identical on XID `507545`, but a fresh Maps interaction test
+on the latter snapshot is still pending. The physical installation also
+depends on the tested EFI and separate Data/per-user files (including the AMD video module,
 Dock setting and startup guards). The prepared combined experimental.4 EFI enables
 SimpleHDA, SimpleBCM, VirtualSMC, SMCProcessor, SMCSuperIO,
 SMCRadeonSensors-RadeonVII, RadeonBoost and FeatureUnlock 1.4.0;
