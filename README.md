@@ -4,7 +4,7 @@
 
 Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. Finder, Dock, Control Center and the installed apps used day to day are now usable on the physical X299; Games/`gamed` remains limited. This remains an experimental build for this specific hardware configuration. [Complete physical progress since experimental.3 and the experimental.4 release boundary](docs/EXPERIMENTAL-4-PROGRESS.md).
 
-**New physical demonstration:** [Watch the 18:39 experimental.4 candidate preview, from boot to desktop](https://youtu.be/HFIE5bFnNLw). The video is evidence of the current machine, not a released experimental.4 EFI or installation package.
+**New physical demonstration:** [Watch the 18:39 experimental.4 candidate preview, from boot to desktop](https://youtu.be/HFIE5bFnNLw). The video shows the physical machine. The [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4) publishes its credential-free EFI candidate and documentation; a complete System/Data installation package is still in progress.
 
 [![About This Hack on the physical X299 displays Golden Gate 27.2.1 and Radeon VII Metal 3](screenshots/images/physical-x299/about-this-hack-metal-3.png)](screenshots/images/physical-x299/about-this-hack-metal-3.png)
 
@@ -20,7 +20,7 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 This is the combined **physical progress toward experimental.4**: all widgets available in the picker and all dynamic app icons work on the owner's Radeon VII X299; the current Calendar date and live Clock hands appear in the Dock. Native About This Mac and System Information, Control Center, Weather, Freeform, Maps, visible Wi-Fi/Bluetooth menu bar symbols and AppleMonitorCenter telemetry are now usable. The owner reports daily use of the installed standard and third-party apps, with Games/`gamed` limited. The current Maps-compatible snapshot retains the global RenderBox widget correction and the later Liberator shader variant. The global process activation caused the widget breakthrough; the separate shader test did **not** solve the remaining Spotlight and AppleMonitorCenter flicker. [Exact fixes, app inventory and test boundaries](docs/EXPERIMENTAL-4-PROGRESS.md) · [Maps compatibility test](docs/DECEMBER-6-MAPS-RENDERBOX.md).
 
-**Release status:** The video shows a physical candidate. A [credential-free experimental.4 EFI candidate](efi/experimental4/README.md) is now published with static validation and its exact packaged kext versions; this combined archive has not had a physical regression boot. The complete System/EFI/Data installation package remains in preparation. This video is not a claim that the full experimental.4 release is ready.
+**Release status:** The [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4) contains a [credential-free combined EFI candidate](efi/experimental4/README.md) and its static verification receipt. That exact archive has not had a physical regression boot. The complete System/EFI/Data installation package remains in preparation.
 
 ### December 6, 2026 · Giant Breakthrough: all widgets and dynamic app icons
 
@@ -48,13 +48,13 @@ The decisive change was the **global process activation of our RenderBox destina
 
 **Later Maps recovery, 22:16:** The rebuilt shader candidate XID `490063` exposed a Maps launch failure also seen without the shader. A narrower global RenderBox adapter now skips the Maps executable while retaining the other process corrections and the shader. The new System snapshot XID `493596` passed its postboot check for all 1,939 registered files; the runtime log confirmed the Maps exception. The owner confirms that Maps searches, map movement and repeated openings work, with widgets still functional. Spotlight and AppleMonitorCenter flicker remain. [Maps A/B and exact scope](docs/DECEMBER-6-MAPS-RENDERBOX.md).
 
-**experimental.4 remains in preparation; no EFI release is implied by these screenshots or the shader test.**
+**These December 6 screenshots and the shader test preceded the [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4); the current release status is above.**
 
 ### December 6, 2026 · Toward experimental.4: the combined X299 desktop
 
 **Our current physical Golden Gate installation has moved well beyond the experimental.3 benchmark baseline.** It now combines native System Information and About This Mac, Control Center, Weather, Freeform, visible Wi-Fi/Bluetooth menu bar symbols, AppleMonitorCenter with CPU/GPU/fan sensors, visible two-way Screen Mirroring with the separate FeatureUnlock 1.4.0 Screen correction, Radeon VII H.264/HEVC hardware encoding, all available widgets and dynamic app icons. SimpleHDA optical audio and SimpleBCM Wi-Fi were already physically documented by experimental.3; its public archive was a source kit with a sanitised EFI template, not a complete kext-filled EFI. The owner reports that the installed standard and third-party apps used on this X299 run, with Games/`gamed` still limited. The remaining reported graphics flicker is in Spotlight and AMC. [Full fix and function inventory, with release limits](docs/EXPERIMENTAL-4-PROGRESS.md).
 
-**experimental.4 is in preparation, not yet published.** The verified widget baseline is System snapshot XID `465063`; XID `493596` is currently booted, with XID `490063` as its direct fallback. The physical installation also depends on the EFI, per-user Dock settings and separate Data-volume components. The combined experimental.4 EFI and the packaged sensor binary still need a physical regression boot before a release can claim this complete configuration.
+**The experimental.4 EFI/documentation pre-release is published; the full installation package is still in preparation.** The verified widget baseline is System snapshot XID `465063`; XID `493596` is currently booted, with XID `490063` as its direct fallback. The physical installation also depends on the EFI, per-user Dock settings and separate Data-volume components. The exact combined experimental.4 EFI and packaged sensor binary have not had a physical regression boot together.
 
 ### December 6, 2026 · Breakthrough: Radeon VII H.264 and HEVC hardware encoding
 

@@ -2,11 +2,11 @@
 
 **Status, December 7, 2026:** this is a physical-test inventory for the ASUS
 WS X299 Sage/10G, Core i9-7980XE and Radeon VII running macOS 27.2.1 Golden
-Gate (`26B131`). **experimental.4 has not been released as a complete
-installation package.** A [credential-free combined EFI candidate](../efi/experimental4/README.md)
-is now available with static validation; its exact package has not had a
-physical boot regression. The System/EFI/Data assembly still needs a
-reproducible release receipt.
+Gate (`26B131`). The [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4)
+publishes a [credential-free combined EFI candidate](../efi/experimental4/README.md)
+and the current documentation. Its exact package has not had a physical
+boot regression. A complete System/EFI/Data installation package still needs
+a reproducible assembly receipt.
 Results on this machine are not a general compatibility claim.
 
 ## Already established by experimental.3
