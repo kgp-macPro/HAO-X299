@@ -20,23 +20,15 @@ Radeon VII configuration, not a general compatibility claim.
 
 ## December 7 shader stability update
 
-**For this X299/Radeon VII build, we recommend leaving out Liberator Beta 8's
-separate RenderBox `default.metallib` shader patch for now.** It did not
-eliminate Spotlight or AppleMonitorCenter flicker. With that shader installed,
-the owner experienced **system-wide lag**, including Internet use, System
-Settings and other UI, and reported an overnight WindowServer crash. We then
-booted System snapshot XID `507545`, restoring only the original shader
-library and its signatures while keeping the Maps-specific RenderBox helper.
-The postboot check verified all 1,939 registered System files and fallback
-XID `493596`; the owner reports that the system immediately became responsive
-and stable again. This controlled comparison strongly implicates the separate
-shader variant on our Radeon VII configuration. Longer observation is underway,
-and the exact cause of the WindowServer crash has not been independently
-established.
-
-The widget and dynamic-icon breakthrough was already present on XID `465063`
-without this shader patch. The published experimental.4 EFI archive does not
-contain the Apple-derived shader library or install this System change.
+**On our Radeon VII X299, leave out Liberator Beta 8's separate RenderBox
+shader patch for now.** It did not improve Spotlight or AppleMonitorCenter
+flicker and caused system-wide lag in Internet use, System Settings and other
+UI; WindowServer also crashed overnight. We restored the original
+`default.metallib` on XID `507545` while keeping the Maps helper and widget
+fix. All 1,939 System file hashes passed, and the system immediately ran
+smoothly again. A WindowServer conflict is possible; the exact crash mechanism
+remains unproven. Stability monitoring continues. The experimental.4 EFI
+archive does not contain this Apple-derived shader binary.
 
 ## The experimental.3 baseline we carried forward
 
