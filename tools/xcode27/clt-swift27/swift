@@ -1,0 +1,58 @@
+#!/bin/zsh
+set -euo pipefail
+export DEVELOPER_DIR="${HAO_SWIFT_DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
+
+if (( $# >= 1 )); then
+  case "$1" in
+    build|run|test)
+      subcommand="$1"
+      shift
+      engine_args=(--build-system native)
+      jobs_args=(-j 2)
+      for arg in "$@"; do
+        case "$arg" in
+          --build-system|--build-system=*) engine_args=() ;;
+          -j|--jobs|--jobs=*) jobs_args=() ;;
+        esac
+      done
+      exec "/Library/Developer/CommandLineTools/usr/bin/swift-$subcommand" "${engine_args[@]}" "${jobs_args[@]}" "$@"
+      ;;
+    package)
+      shift
+      exec /Library/Developer/CommandLineTools/usr/bin/swift-package "$@"
+      ;;
+    repl)
+      print -u2 'Die echte Swift-REPL benötigt ARM-JIT-Code und LLDB; HAO kann diesen Modus derzeit nicht ausführen.'
+      exit 69
+      ;;
+  esac
+fi
+
+if (( $# >= 1 )) && [[ "$1" == --version ]]; then
+  driver_dir="${HAO_SWIFT_DRIVER_DIR:-/Library/Developer/CommandLineTools/usr/libexec/hao-swift}"
+  exec "$driver_dir/swift" "$@"
+fi
+
+if (( $# >= 2 )) && [[ "$1" == -e ]]; then
+  source_text="$2"
+  shift 2
+  inline=1
+elif (( $# >= 1 )) && [[ -f "$1" && "$1" == *.swift ]]; then
+  source_file="$1"
+  shift
+  inline=0
+else
+  print -u2 'Dieser Intel-Starthelfer unterstützt swift Datei.swift und swift -e CODE; Swift REPL und SwiftPM sind nicht validiert.'
+  exit 64
+fi
+
+tmpdir=$(/usr/bin/mktemp -d "${TMPDIR:-/private/tmp}/hao-clt27-swift-run.XXXXXX")
+trap '/bin/rm -rf -- "$tmpdir"' EXIT
+if (( inline )); then
+  source_file="$tmpdir/inline.swift"
+  print -r -- "$source_text" > "$source_file"
+fi
+
+swiftc_cmd="${HAO_SWIFT_SWIFTC:-/Library/Developer/CommandLineTools/usr/bin/swiftc}"
+"$swiftc_cmd" "$source_file" -o "$tmpdir/run"
+"$tmpdir/run" "$@"

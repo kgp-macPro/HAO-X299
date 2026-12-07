@@ -16,6 +16,16 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 7, 2026 · Xcode 27.2 and Intel Command Line Tools on Golden Gate
+
+**Xcode 27.2 (`27B52`) now opens from Applications and the Dock on our physical Golden Gate 27.2.1 (`26B131`) X299.** A small C project built and ran as x86_64. The installed Apple Command Line Tools 27.2 compiled and ran C, C++, Swift 6.4.2 and a SwiftPM package on Intel; their Python path also ran. The full terminal proof produced `54` in every sample. These are bounded tests on this machine, **not a new HAO-X299 release**. A genuine Swift REPL, LLDB debugging, Simulator, LTO and a warning-free clean GUI build remain open.
+
+| Installed Intel CLT 27.2 proof | Xcode 27.2 from the Dock | CProbe incremental build |
+| --- | --- | --- |
+| [![Physical X299 Terminal proof: installed CLT 27.2 compiled and ran C, C++, Swift, Python and SwiftPM on Intel](screenshots/images/december-7-xcode27-intel/installed-clt27-c-cpp-swift-python-swiftpm.png)](screenshots/images/december-7-xcode27-intel/installed-clt27-c-cpp-swift-python-swiftpm.png) | [![Xcode 27.2 project chooser and Dock icon on the physical X299](screenshots/images/december-7-xcode27-intel/xcode-27.2-welcome-from-dock.png)](screenshots/images/december-7-xcode27-intel/xcode-27.2-welcome-from-dock.png) | [![Xcode 27.2 CProbe project showing Build Succeeded and No Issues after an incremental build](screenshots/images/december-7-xcode27-intel/xcode-27.2-cprobe-build-succeeded-no-issues.png)](screenshots/images/december-7-xcode27-intel/xcode-27.2-cprobe-build-succeeded-no-issues.png) |
+
+We independently built the native Swift Build service and X299 launcher. [StefanAlMare's Golden Gate R3](https://github.com/StefanAlMare/GoldenGate-HAO) provided a development-tool reference for `xcrun`, ARM64 LTO and CLT Python on his MacBookPro9,1; his published R3 checkpoint still lists Xcode project builds and SwiftPM as open. [Xxz's patched `hao-embed`](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26) was used on our locally obtained Xcode and CLT copies; his Tahoe-pinned installer and prebuilt payload were not used. [Exact inputs, source, installation, rollback, attribution and test limits](docs/DECEMBER-7-XCODE27-INTEL.md) · [full-size screenshot gallery](screenshots/README.md#december-7-xcode-272-and-installed-intel-command-line-tools).
+
 ### December 7, 2026 · experimental.4 preview: macOS 27 on Intel X299
 
 [![Golden Gate 27.2.1 on the physical Intel X299 with Radeon VII, populated desktop widgets and the dynamic Calendar Dock icon](screenshots/images/december-6-widgets-calendar/desktop-widgets-calendar-dock.png)](https://youtu.be/HFIE5bFnNLw)
@@ -330,8 +340,8 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 
 ## Contributors
 
-- **KGP ([kgp-macPro](https://github.com/kgp-macPro))** led the X299 project, defined the build and test scope, supplied the system and reference EFI, and performed the physical hardware tests.
-- **Codex** implemented the X299 build and verification work with KGP, including the recipe and EFI support, Intel build diagnostics, Vega 20 donor verification, the desktop adaptations, the Radeon VII RenderBox adapter, VM and hardware test tooling, and release preparation.
+- **KGP ([kgp-macPro](https://github.com/kgp-macPro))** led the X299 project, defined the build and test scope, supplied the system and reference EFI, and performed the physical hardware and Xcode 27.2/CLT 27.2 tests.
+- **Codex** implemented the X299 build and verification work with KGP, including the recipe and EFI support, Intel build diagnostics, Vega 20 donor verification, the desktop adaptations, the Radeon VII RenderBox adapter, VM and hardware test tooling, the local Xcode 27.2/CLT 27.2 adaptation, and release preparation.
 - **ChatGPT** helped interpret results and prepare the technical documentation.
 
 ## Upstream Credits
@@ -344,7 +354,8 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 - **[Mieze (Laura Müller)](https://github.com/Mieze)** for [IntelLucy](https://github.com/Mieze/IntelLucy), the driver providing Ethernet on this X299's onboard Intel X550-AT2 ports.
 - **[QEMU](https://github.com/qemu)**, **[TianoCore/OVMF](https://github.com/tianocore)**, and **[Apple](https://github.com/apple)** for the virtualization, firmware, system and toolchain components used locally.
 - **[Alexander Skula (0xCUB3)](https://github.com/0xCUB3), [perez987 (miliuco)](https://github.com/perez987) and the About This Hack contributors** for the app shown in the physical screenshot. [About This Hack](https://github.com/perez987/About-This-Hack) · [Original 2009-Nissan-Cube repository](https://github.com/2009-Nissan-Cube/About-This-Hack)
-- **[StefanAlMare](https://github.com/StefanAlMare)** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
+- **[StefanAlMare](https://github.com/StefanAlMare)** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. His [GoldenGate-HAO R3](https://github.com/StefanAlMare/GoldenGate-HAO) also showed `xcrun`, ARM64 LTO and CLT Python on his MacBookPro9,1, and provided a useful development-tool reference. His published R3 checkpoint still lists Xcode project builds and SwiftPM as open; our native Swift Build service, launcher and X299 project/CLT tests were built and verified separately. We did not copy his adapted binaries. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
+- **[Xxz](https://github.com/tarekwasfy01)** for [Intel-Hao-Xcode27](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26). We used its patched `hao-embed` source to adapt locally obtained Xcode 27.2 and CLT 27.2 executables, and used its launcher experiment as a reference. Its Tahoe-specific installer and prebuilt HAO payload were not run on this Golden Gate X299. [Exact source revision and division of work](docs/DECEMBER-7-XCODE27-INTEL.md#origin-and-division-of-work).
 - **[nullmoth](https://github.com/nullmoth)** for [Liberator](https://github.com/nullmoth/liberator). Our comparison with its Beta 8 global RenderBox approach informed the guarded Radeon VII process activation behind the December 6 widget and dynamic-icon result. We later ported its separate shader correction into the physical XID `482918` test snapshot; it preserved the widget result but did not eliminate Spotlight or AppleMonitorCenter flicker.
 - **[laobamac (laobamac_yyds)](https://github.com/laobamac)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
 - **[LorysMay](https://github.com/LorysMay)** for [AppleMonitorCenter](https://github.com/LorysMay/AppleMonitorCenter), the monitoring app used on this Golden Gate X299, and for his contributions to the Radeon VII SMU investigation and AMC telemetry support. [December 5 AMC results](#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry)
@@ -354,6 +365,6 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 
 ## Follow-up build tools
 
-[Radeon VII OpenGL and OpenCL](tools/radeon-opencl/README.md) · [Radeon VII MPSGraph heap compatibility](tools/mpsgraph-heap/README.md) · [Optional RadeonBoost comparison](efi/README.md#optional-radeonboost-comparison)
+[Xcode 27.2 and Intel CLT 27.2](docs/DECEMBER-7-XCODE27-INTEL.md) · [Radeon VII OpenGL and OpenCL](tools/radeon-opencl/README.md) · [Radeon VII MPSGraph heap compatibility](tools/mpsgraph-heap/README.md) · [Optional RadeonBoost comparison](efi/README.md#optional-radeonboost-comparison)
 
 [Desktop profile](tools/desktop-profile/README.md) · [Radeon VII RenderBox adapter](tools/renderbox/README.md) · [Per-user icon-cache recovery](tools/icon-cache/README.md) · [APFS live-patch regression](tools/apfs-livepatch/README.md) · [EFI configuration](efi/README.md)

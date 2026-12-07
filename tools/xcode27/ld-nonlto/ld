@@ -1,0 +1,28 @@
+#!/bin/zsh
+# Narrow Xcode 27 / HAO test helper for ordinary, non-LTO Intel objects.
+set -euo pipefail
+
+if [[ ${HAO_XCODE27_NO_LTO:-} != 1 || -z ${DEVELOPER_DIR:-} ]]; then
+    print -u2 -- 'Set HAO_XCODE27_NO_LTO=1 and DEVELOPER_DIR to the Xcode 27 Developer directory.'
+    exit 64
+fi
+
+linker="${DEVELOPER_DIR%/}/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld"
+hao_bin="${HAO_BIN:-/usr/local/bin/hao}"
+if [[ ! -x $linker || ! -x $hao_bin ]]; then
+    print -u2 -- 'Xcode 27 linker or HAO executable is missing.'
+    exit 69
+fi
+
+args=()
+while (( $# )); do
+    if [[ $1 == '-lto_library' ]]; then
+        (( $# >= 2 )) || exit 64
+        shift 2
+    else
+        args+=("$1")
+        shift
+    fi
+done
+
+exec "$hao_bin" run "$linker" "${args[@]}"

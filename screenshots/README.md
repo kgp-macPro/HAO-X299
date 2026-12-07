@@ -2,6 +2,24 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 7 Xcode 27.2 and installed Intel Command Line Tools
+
+These are the **three original PNG files** supplied by the owner, copied byte for byte. They show the physical X299 running Golden Gate 27.2.1 (`26B131`). The Terminal capture is the complete installed CLT 27.2 proof: C, C++, Swift, CLT Python and SwiftPM ran; the compiled outputs were x86_64. Its SwiftPM test used the native engine with the build sandbox disabled. The Xcode chooser confirms version 27.2 opening from the Dock. The `Build Succeeded / No Issues` image was captured after an **incremental** CProbe build; an earlier clean compile showed a serialized-diagnostics warning, so this is not evidence that clean builds are warning-free. A genuine Swift REPL and LLDB debugging remain open.
+
+**Installed CLT 27.2 proof, 23:18:**
+
+[![Installed Intel CLT 27.2 proof in Terminal with successful C, C++, Swift, Python and SwiftPM samples](images/december-7-xcode27-intel/installed-clt27-c-cpp-swift-python-swiftpm.png)](images/december-7-xcode27-intel/installed-clt27-c-cpp-swift-python-swiftpm.png)
+
+**Xcode 27.2 app from the Dock, 23:12:**
+
+[![Xcode 27.2 welcome window with CProbe project and Xcode Dock icon](images/december-7-xcode27-intel/xcode-27.2-welcome-from-dock.png)](images/december-7-xcode27-intel/xcode-27.2-welcome-from-dock.png)
+
+**CProbe incremental `Build Succeeded / No Issues`, 21:12:**
+
+[![Xcode 27.2 CProbe project with Build Succeeded and No Issues after an incremental build](images/december-7-xcode27-intel/xcode-27.2-cprobe-build-succeeded-no-issues.png)](images/december-7-xcode27-intel/xcode-27.2-cprobe-build-succeeded-no-issues.png)
+
+[Exact build and installation record](../docs/DECEMBER-7-XCODE27-INTEL.md) · [Back to the Breaking News entry](../README.md#december-7-2026--xcode-272-and-intel-command-line-tools-on-golden-gate)
+
 ## December 6 Giant Breakthrough: widgets and dynamic app icons
 
 These four owner-supplied captures come from the physical Radeon VII X299 running Golden Gate 27.2.1 (`26B131`) on System snapshot XID `465063`. The owner confirms that all widgets available under “Widgets” and all dynamic app icons work. The global RenderBox adapter was active in Dock, `chronod`, the widget extensions and `loginwindow`. The 18:35 full desktop image shows the Calendar Dock tile displaying the current **Sun 6** date; the 18:30 close-up shows populated desktop widgets; the clearer 18:44 gallery image shows populated previews; and the 17:48 capture shows the login screen. The earlier per-user Calendar `dock-extra` setting was restored to `true` for the Dock result; the Calendar app bundle and EFI were unchanged. The separate Liberator shader variant had not yet been installed when these screenshots were taken; it was boot-tested later on XID `482918`. The public copies preserve the screenshot pixels and omit EXIF/XMP text metadata.

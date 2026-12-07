@@ -1,0 +1,15 @@
+#!/bin/zsh
+set -euo pipefail
+export DEVELOPER_DIR=/Library/Developer/CommandLineTools
+cache_base="${TMPDIR:-/private/tmp}/hao-clt27-swift"
+/bin/mkdir -p -m 700 "$cache_base/swift" "$cache_base/clang"
+driver_dir="${HAO_SWIFT_DRIVER_DIR:-/Library/Developer/CommandLineTools/usr/libexec/hao-swift}"
+exec "$driver_dir/swiftc" \
+  -target x86_64-apple-macos27.0 \
+  -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX27.2.sdk \
+  -resource-dir /Applications/Xcode-27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift \
+  -Xfrontend -prebuilt-module-cache-path \
+  -Xfrontend /Applications/Xcode-27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/27.2 \
+  -module-cache-path "$cache_base/swift" \
+  -Xcc "-fmodules-cache-path=$cache_base/clang" \
+  "$@"

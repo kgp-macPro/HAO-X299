@@ -1,0 +1,21 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+    000000000000000000000001 = { isa = PBXProject; mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000003; buildConfigurationList = 000000000000000000000007; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en); targets = (000000000000000000000006); projectDirPath = ""; projectRoot = ""; };
+    000000000000000000000002 = { isa = PBXGroup; children = (000000000000000000000004,000000000000000000000003); sourceTree = "<group>"; };
+    000000000000000000000003 = { isa = PBXGroup; children = (000000000000000000000005); name = Products; sourceTree = "<group>"; };
+    000000000000000000000004 = { isa = PBXFileReference; path = probe.c; sourceTree = "<group>"; lastKnownFileType = sourcecode.c.c; };
+    000000000000000000000005 = { isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; path = CProbe; sourceTree = BUILT_PRODUCTS_DIR; };
+    000000000000000000000006 = { isa = PBXNativeTarget; name = CProbe; productName = CProbe; productReference = 000000000000000000000005; productType = "com.apple.product-type.tool"; buildConfigurationList = 000000000000000000000008; buildPhases = (000000000000000000000009); buildRules = (); dependencies = (); };
+    000000000000000000000007 = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000010); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+    000000000000000000000008 = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+    000000000000000000000009 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000012); runOnlyForDeploymentPostprocessing = 0; };
+    000000000000000000000010 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 27.0; CODE_SIGNING_ALLOWED = NO; }; };
+    000000000000000000000011 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 27.0; CODE_SIGNING_ALLOWED = NO; PRODUCT_NAME = "$(TARGET_NAME)"; ARCHS = x86_64; ONLY_ACTIVE_ARCH = NO; }; };
+    000000000000000000000012 = { isa = PBXBuildFile; fileRef = 000000000000000000000004; };
+  };
+  rootObject = 000000000000000000000001;
+}
