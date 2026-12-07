@@ -4,11 +4,23 @@
 
 Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. Finder, Dock, Control Center and the installed apps used day to day are now usable on the physical X299; Games/`gamed` remains limited. This remains an experimental build for this specific hardware configuration. [Complete physical progress since experimental.3 and the experimental.4 release boundary](docs/EXPERIMENTAL-4-PROGRESS.md).
 
+**New physical demonstration:** [Watch the 18:39 experimental.4 candidate preview, from boot to desktop](https://youtu.be/HFIE5bFnNLw). The video is evidence of the current machine, not a released experimental.4 EFI or installation package.
+
 [![About This Hack on the physical X299 displays Golden Gate 27.2.1 and Radeon VII Metal 3](screenshots/images/physical-x299/about-this-hack-metal-3.png)](screenshots/images/physical-x299/about-this-hack-metal-3.png)
 
 *Physical X299 desktop with About This Hack (Glass), Radeon VII and Metal 3.*
 
 ## Breaking News
+
+### December 7, 2026 · experimental.4 preview: macOS 27 on Intel X299
+
+[![Golden Gate 27.2.1 on the physical Intel X299 with Radeon VII, populated desktop widgets and the dynamic Calendar Dock icon](screenshots/images/december-6-widgets-calendar/desktop-widgets-calendar-dock.png)](https://youtu.be/HFIE5bFnNLw)
+
+*Click the physical desktop image to watch the [18:39 demonstration](https://youtu.be/HFIE5bFnNLw), from boot to the working Golden Gate desktop.*
+
+This is the combined **physical progress toward experimental.4**: all widgets available in the picker and all dynamic app icons work on the owner's Radeon VII X299; the current Calendar date and live Clock hands appear in the Dock. Native About This Mac and System Information, Control Center, Weather, Freeform, Maps, visible Wi-Fi/Bluetooth menu bar symbols and AppleMonitorCenter telemetry are now usable. The owner reports daily use of the installed standard and third-party apps, with Games/`gamed` limited. The current Maps-compatible snapshot retains the global RenderBox widget correction and the later Liberator shader variant. The global process activation caused the widget breakthrough; the separate shader test did **not** solve the remaining Spotlight and AppleMonitorCenter flicker. [Exact fixes, app inventory and test boundaries](docs/EXPERIMENTAL-4-PROGRESS.md) · [Maps compatibility test](docs/DECEMBER-6-MAPS-RENDERBOX.md).
+
+**Release status:** The video shows a physical candidate. The combined experimental.4 EFI, its packaged Radeon sensor and the complete System/EFI/Data assembly still need final regression and publication checks. No experimental.4 archive or EFI is announced by this video.
 
 ### December 6, 2026 · Giant Breakthrough: all widgets and dynamic app icons
 
