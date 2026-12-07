@@ -1,9 +1,12 @@
 # Progress toward HAO-X299 experimental.4
 
-**Status, December 6, 2026:** this is a physical-test inventory for the ASUS
+**Status, December 7, 2026:** this is a physical-test inventory for the ASUS
 WS X299 Sage/10G, Core i9-7980XE and Radeon VII running macOS 27.2.1 Golden
-Gate (`26B131`). **experimental.4 has not been released.** Its combined EFI
-and complete installation package still require final regression checks.
+Gate (`26B131`). **experimental.4 has not been released as a complete
+installation package.** A [credential-free combined EFI candidate](../efi/experimental4/README.md)
+is now available with static validation; its exact package has not had a
+physical boot regression. The System/EFI/Data assembly still needs a
+reproducible release receipt.
 Results on this machine are not a general compatibility claim.
 
 ## Already established by experimental.3
@@ -144,9 +147,12 @@ separate Data/per-user files (including the AMD video module,
 Dock setting and startup guards). The prepared combined experimental.4 EFI enables
 SimpleHDA, SimpleBCM, VirtualSMC, SMCProcessor, SMCSuperIO,
 SMCRadeonSensors-RadeonVII, RadeonBoost and FeatureUnlock 1.4.0;
-WhateverGreen remains disabled. Its complete physical regression boot,
-including the packaged 2.5.2 sensor, is still pending. A public
-experimental.4 archive and reproducible assembly receipt are not yet ready.
+WhateverGreen remains disabled. The [sanitised candidate archive](../efi/experimental4/README.md)
+contains the exact packaged 2.5.2 sensor and FeatureUnlock-Tahoe 1.4.0,
+with placeholder SMBIOS fields, verified hashes and an OpenCore validation
+pass. The exact combined EFI has not been booted on the physical machine.
+A complete experimental.4 System/EFI/Data archive and reproducible assembly
+receipt are not yet ready.
 
 Games/`gamed` and the residual Spotlight/AMC flicker remain open. AirDrop file
 transfers, Continuity Camera and

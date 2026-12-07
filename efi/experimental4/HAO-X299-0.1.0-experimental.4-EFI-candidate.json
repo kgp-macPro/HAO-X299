@@ -1,0 +1,23 @@
+{
+  "status": "static validation passed; no physical boot of exact combined EFI",
+  "archive": "HAO-X299-0.1.0-experimental.4-EFI-candidate.tar.gz",
+  "archive_sha256": "ea46b75f67eb90cac1650d4e38842d3fa913692cbe7c234014e8731a9cb6b573",
+  "files_in_efi": 701,
+  "files_in_archive": 702,
+  "config_sha256": "bd878be1daf3d01e6a30a1a72dce1a5dc8391221b7dee0dda2a2cd6eb31cce77",
+  "featureunlock_version": "1.4.0",
+  "featureunlock_binary_sha256": "9ab75f4372528a867717edca550fed0cb65257ef1d7ee9fa7739fe89484fb2fa",
+  "sensor_version": "2.5.2",
+  "sensor_binary_sha256": "4c746f6b2a85604a0cf4db83ce09ebf617a670c67e9dac2be15ca3c4eb1ac60d",
+  "smbios_placeholders": [
+    "SystemSerialNumber",
+    "MLB",
+    "SystemUUID",
+    "ROM"
+  ],
+  "amfi_arguments": [
+    "amfi_get_out_of_my_way=1"
+  ],
+  "ocvalidate_passed": true,
+  "credential_audit_passed": true
+}

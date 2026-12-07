@@ -1,5 +1,12 @@
 # X299 OpenCore configuration template
 
+**experimental.4 update:** A separate [credential-free combined EFI
+candidate](experimental4/README.md) is available with FeatureUnlock-Tahoe
+1.4.0 and SMCRadeonSensors-RadeonVII 2.5.2. The template below remains the
+experimental.3 source-kit configuration and does not describe the exact
+combined .4 candidate. The .4 archive has passed static validation but not
+a physical boot regression of that exact package.
+
 The template retains `MacPro7,1` and the tested physical boot settings. Replace these OpenCore placeholders in a private working copy before use.
 
 | Field in `PlatformInfo → Generic` | Published placeholder | Local replacement |
