@@ -112,3 +112,16 @@ host while keeping guest and donors pinned to 25G342. That combination has
 build, successful probe output, the AMFI negative control and the assembly
 result before drawing conclusions. A successful X299 VM assembly alone still
 does not validate an HP ZBook's physical EFI or graphics stack.
+
+Community observation from a Z790/i5-14600K tester: the same 25G342 Recovery
+guest stalled immediately after `HANDOFF TO XNU` with QEMU/HVF `-cpu host`
+(one vCPU at 100%). With `-cpu Skylake-Client`, it reached the Recovery menu.
+This is a host-specific diagnostic, not a completed X299 assembly or a
+validated Z790 installation.
+The launcher defaults to `host`; for a fresh VM run, it accepts
+`--cpu-model Skylake-Client`. Keep the guest image and donor build unchanged
+when comparing CPU models, and record the selected model with the probe result.
+
+```sh
+python3.14 -B sources/intel-recovery-console.py normal --cpu-model Skylake-Client
+```

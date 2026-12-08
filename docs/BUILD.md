@@ -52,6 +52,23 @@ The [pinned HAO build guide](https://github.com/lythka/hao-patcher/blob/b3367205
 
 The X299 patch records the hashes and lock layout of the measured build. Point each local row at your actual output and hash it with HAO's lock rules before staging. The supplied [input registrar](../sources/register-intel-x299-inputs.py) regenerates the donor, shim and runtime rows for the layout below. Rebuild the Tahoe KernelCollectionBuilder and firmlink tool using the pinned HAO producers and update their lock rows to match your files. Required source trees, including the patched Patcher and local EFI directories, are laid out relative to this kit.
 
+**Native donor hash clarification.** Our measured `tahoe_native_donors` row is
+`17d2cd6e385d9b4bd887f58a2d5ba6e2adf3e7773034bd8c308d1fce477576a7`.
+The upstream canonical row is
+`b29646a7bd3ece9ae72213911848a7012f5eae72fa7e05b1c3454c74619b547b`.
+The [variant ledger](../evidence/input-variants.json) records these as different;
+the local lock deliberately names the local value. Do not replace one with the
+other unless your actual tree verifies against that row. Both inventories can
+contain CoreWiFi and still hash differently. HAO's folder-row hash covers
+relative paths, file bytes, permission bits and symlink targets; the native
+row excludes `build.json` but includes its other recorded files, such as
+`manifest.json`. Ownership, timestamps and extended attributes are not hashed
+directly, though metadata recorded *inside* a JSON file changes that file's
+bytes. A matching filename list alone cannot identify the cause of a mismatch.
+Compare file checksums, modes, symlinks and generated manifests before
+attributing it to metadata. A stray Finder `.DS_Store` should be excluded by
+the donor recipe; it is not evidence that a different native row is equivalent.
+
 | Local path | Contents |
 | --- | --- |
 | `build/intel-x299-donor-roles/` | `native`, `extensions`, `boot`, `driverkit`, `recovery` from Tahoe `25G342` |

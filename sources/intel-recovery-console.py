@@ -77,6 +77,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=('normal', 'amfi-control', 'build'))
     parser.add_argument('--collect', action='store_true')
+    parser.add_argument('--cpu-model', choices=('host', 'Skylake-Client'), default='host',
+                        help='QEMU/HVF guest CPU model; host is the tested X299 default')
     args = parser.parse_args()
     work = SOURCES/args.case
     image = work/'recovery.img'
@@ -93,7 +95,7 @@ def main():
     shutil.copyfile(FIRMWARE/'edk2-i386-vars.fd', vars_image)
     command = [
         QEMU/'bin/qemu-system-x86_64-display', '-L', QEMU/'qemu-11.1.3/pc-bios',
-        '-machine', 'q35,accel=hvf', '-cpu', 'host', '-smp', '4,sockets=1,cores=2,threads=2',
+        '-machine', 'q35,accel=hvf', '-cpu', args.cpu_model, '-smp', '4,sockets=1,cores=2,threads=2',
         '-m', '16G', '-vga', 'std', '-display', 'none', '-nic', 'none', '-monitor', 'none',
         '-serial', f'file:{work/"guest-serial.log"}', '-qmp', f'unix:{socket},server=on,wait=off',
         '-no-reboot', '-no-shutdown', '-drive',
