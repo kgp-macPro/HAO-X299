@@ -93,6 +93,8 @@ The `HAOBOOT` image is an input to this X299 VM experiment. The [Recovery launch
 
 The [X299 source patch](../patches/0001-hao-patcher-x299-local.patch) deliberately requires `MacPro7,1` and a checked X299 reference EFI whose `SystemProductName` matches the target. That guard belongs to this board-specific recipe, not to HAO in general. For another board or GPU, prepare and validate its own target, hardware inputs, EFI and per-entry reasons; the [sanitised X299 EFI template](../efi/README.md) is not a drop-in Z790 configuration. `UNTRACED` in the X299 reason ledger marks an inherited entry still awaiting verification, not proof that the entry is safe or necessary on another machine.
 
+For other discrete AMD GPUs, the separate [HAO Graphics Stacks support library](GRAPHICS-STACKS.md) lists source and Apple-donor starting points. Its candidate entries do not replace this X299 recipe or establish that a different GPU boots Golden Gate. The Radeon VII package supplies HAO helper source and binaries, not the complete Apple-derived driver overlay.
+
 ## Assemble and verify
 
 Prepare two file-backed APFS disks with the [media tool](../sources/prepare-intel-assembly-media.py). It targets newly created virtual files. The kit stays mounted until staging. Supply your validated Intel `HAOBOOT` Tahoe Recovery image, the x86_64 QEMU/HVF build with OVMF and the local VM security probes required by the [Recovery launcher](../sources/intel-recovery-console.py). The [VM input guide](INTEL-RECOVERY-VM.md) gives the build path and checks. You can also use your own QEMU frontend with the prepared kit and work images.
