@@ -168,7 +168,10 @@ shaderless comparison was XID `507545`, with the Maps candidate XID `493596`
 as its direct fallback. A later RenderBox compatibility snapshot, XID
 `553329`, booted for the [December 9 filesystem test](DECEMBER-9-FILESYSTEMS.md),
 with XID `507545` as its direct fallback. The owner confirmed Maps, Brave and
-the YouTube helper on XID `553329`; the extFS main app window still does not open.
+the YouTube helper on XID `553329`; at that checkpoint, the extFS main app
+window still did not open. A later guarded XID `573426` snapshot fixed the
+[extFS main window and confirmed ESP Mounter](DECEMBER-9-PARAGON-ESP-UPDATE.md),
+with XID `553329` as its direct fallback.
 The physical installation also
 depends on the tested EFI and separate Data/per-user files (including the AMD video module,
 Dock setting and startup guards). The prepared combined experimental.4 EFI enables

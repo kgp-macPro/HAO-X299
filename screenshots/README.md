@@ -2,6 +2,20 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 9 Paragon apps and ESP Mounter update
+
+These are byte-for-byte copies of the owner's two later screenshots, with [SHA-256 checksums](images/december-9-paragon-esp-update/SHA256SUMS). The first shows the licensed Paragon NTFS for Mac and extFS for Mac windows open with Windows and Ubuntu mounted. The second shows [ESP Mounter](https://www.insanelymac.com/forum/files/file/1077-esp-mounter-ultimate-espefi-mounter/) by [Cyberdevs](https://www.insanelymac.com/forum/topic/361492-esp-mounter/) and the mounted EFI icons. The owner confirmed that Scratch ExFAT auto-mounted after reboot. The Samsung 840 EVO's Windows EFI remains unmounted after read-only sector I/O errors; its separate NTFS data volume works. FAT16TEST is MBR and has no EFI partition.
+
+**Paragon NTFS and extFS applications, 16:01:**
+
+[![Paragon NTFS for Mac and extFS for Mac open side by side, showing mounted Windows NTFS and Ubuntu extFS 4 volumes](images/december-9-paragon-esp-update/paragon-ntfs-extfs-apps.png)](images/december-9-paragon-esp-update/paragon-ntfs-extfs-apps.png)
+
+**ESP Mounter and EFI desktop icons, 16:48:**
+
+[![ESP Mounter displays mounted EFI partitions beside Golden Gate desktop icons, with the Windows EFI mount exception visible](images/december-9-paragon-esp-update/esp-mounter-mounted-efi.png)](images/december-9-paragon-esp-update/esp-mounter-mounted-efi.png)
+
+[Exact extFS UI fix, ESP test boundaries and credits](../docs/DECEMBER-9-PARAGON-ESP-UPDATE.md) · [Back to the README update](../README.md#december-9-2026--update-paragon-apps-and-esp-mounter-on-golden-gate)
+
 ## December 9 filesystems on physical Golden Gate X299
 
 These twelve PNGs are byte-for-byte copies of the owner's specifically named Desktop files, with [SHA-256 checksums](images/december-9-filesystems/SHA256SUMS). They show one physical Golden Gate 27.2.1 (`26B131`) session. A mounted volume is visible in the screenshots; the owner separately confirmed a small file copy **to and from** Ubuntu, Windows, Scratch, FAT16TEST, FAT32TEST and HFS+TEST. Paragon extFS for Mac and NTFS for Mac supply the proprietary extFS 4 and NTFS drivers. The two Disk Utility menus show available choices, not successful tests of every listed format or partition scheme. No About This Hack image or Paragon account screenshot is part of this set.
