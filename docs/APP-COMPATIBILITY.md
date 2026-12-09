@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). The owner's current working snapshot is XID 493596; XID 490063 is its direct fallback, while XID 465063 is the verified widget baseline. This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
+**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). At this report's December 6 checkpoint, the working snapshot was XID 493596; XID 490063 was its direct fallback, while XID 465063 was the verified widget baseline. A later XID 553329 snapshot is documented in the [December 9 filesystem report](DECEMBER-9-FILESYSTEMS.md). This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -19,7 +19,7 @@ report is broader than the individually documented tests below. It does not
 establish that every feature of every installed app passed; prior camera,
 video-playback limitations remain listed until specifically retested. On XID
 465063, the owner confirmed that all widgets available under “Widgets” and all
-dynamic app icons work; the current XID 493596 retained that result.
+dynamic app icons work; XID 493596 retained that result at the December 6 checkpoint.
 [Physical evidence](DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md).
 
 ### Exact installed app names in the December 6 owner report

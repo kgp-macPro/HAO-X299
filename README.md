@@ -18,6 +18,39 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 9, 2026 · Filesystem breakthrough on physical Golden Gate X299
+
+**APFS, Paragon extFS 4 and NTFS, ExFAT, FAT16, FAT32 and journaled HFS+ are mounted on our physical Golden Gate 27.2.1 (`26B131`) X299.** The owner copied a small file to and from Ubuntu (extFS 4), Windows (NTFS), Scratch (ExFAT), FAT16TEST, FAT32TEST and HFS+TEST in the same booted session. FAT16 and FAT32 mounted automatically after a combined, guarded change to two FSKit feature flags and DiskArbitration's mount method. Scratch was then remounted read/write after its local `ro,noauto` fstab rule was removed. The two proprietary Paragon drivers supplied extFS and NTFS support; they are not HAO-X299 code or bundled here. HFS+ used Apple's existing support.
+
+**All nine mounted desktop volumes:**
+
+![Physical Golden Gate desktop showing nine mounted APFS, extFS, NTFS, ExFAT, FAT16, FAT32 and HFS+ volumes in a three by three grid](screenshots/images/december-9-filesystems/Breakthrough.png)
+
+The remaining eleven original screenshots are in the gallery below. The last two show Disk Utility menu choices; the verified mounts and file copies are the separate results described above.
+
+<details>
+<summary>Open eleven filesystem screenshots</summary>
+
+| APFS: Golden Gate Data | APFS: Tahoe Data | APFS: Tahoe-beta Data |
+| --- | --- | --- |
+| <a href="screenshots/images/december-9-filesystems/APFS-1.png"><img src="screenshots/images/december-9-filesystems/APFS-1.png" alt="Golden Gate APFS Data volume" width="260"></a> | <a href="screenshots/images/december-9-filesystems/APFS-2.png"><img src="screenshots/images/december-9-filesystems/APFS-2.png" alt="Tahoe APFS Data volume" width="260"></a> | <a href="screenshots/images/december-9-filesystems/APFS-3.png"><img src="screenshots/images/december-9-filesystems/APFS-3.png" alt="Tahoe-beta APFS Data volume" width="260"></a> |
+
+| Ubuntu: Paragon extFS 4 | Windows: Paragon NTFS | Scratch: ExFAT |
+| --- | --- | --- |
+| <a href="screenshots/images/december-9-filesystems/extFS.png"><img src="screenshots/images/december-9-filesystems/extFS.png" alt="Ubuntu extFS 4 mounted using Paragon" width="260"></a> | <a href="screenshots/images/december-9-filesystems/NTFS.png"><img src="screenshots/images/december-9-filesystems/NTFS.png" alt="Windows NTFS mounted using Paragon" width="260"></a> | <a href="screenshots/images/december-9-filesystems/exFAT.png"><img src="screenshots/images/december-9-filesystems/exFAT.png" alt="Scratch ExFAT mounted" width="260"></a> |
+
+| USB: FAT16 | USB: FAT32 | USB: HFS+ Journaled |
+| --- | --- | --- |
+| <a href="screenshots/images/december-9-filesystems/FAT16.png"><img src="screenshots/images/december-9-filesystems/FAT16.png" alt="FAT16TEST USB volume mounted" width="260"></a> | <a href="screenshots/images/december-9-filesystems/FAT32.png"><img src="screenshots/images/december-9-filesystems/FAT32.png" alt="FAT32TEST USB volume mounted" width="260"></a> | <a href="screenshots/images/december-9-filesystems/HFS+.png"><img src="screenshots/images/december-9-filesystems/HFS+.png" alt="HFS+TEST journaled USB volume mounted" width="260"></a> |
+
+| Disk Utility format choices | Disk Utility partition map choices |
+| --- | --- |
+| <a href="screenshots/images/december-9-filesystems/System-File-Format.png"><img src="screenshots/images/december-9-filesystems/System-File-Format.png" alt="Disk Utility format menu" width="390"></a> | <a href="screenshots/images/december-9-filesystems/GUID.png"><img src="screenshots/images/december-9-filesystems/GUID.png" alt="Disk Utility GUID, MBR and Apple Partition Map menu" width="390"></a> |
+
+</details>
+
+This is a **tested result on one X299**, not a universal filesystem patch or a new release. The extFS menu process runs, but the main extFS for Mac app window still does not open. Scratch automatic mounting after a further reboot has not been tested. The [detailed change sequence, source and rollback boundaries](docs/DECEMBER-9-FILESYSTEMS.md) and [twelve original screenshots](screenshots/README.md#december-9-filesystems-on-physical-golden-gate-x299) separate mount evidence from Disk Utility's format-menu choices.
+
 ### December 8, 2026 · HAO Graphics Stacks support library is public
 
 We opened [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks) as a separate support repository for HAO-specific graphics work beyond our X299 build. Its first package contains the physically tested Radeon VII **helper** binaries, their source, hashes and offline build instructions; the matching Apple Vega 20 driver and full local HAO build remain necessary. The other listed AMD families are source and donor **porting candidates**, with no HAO Golden Gate hardware test yet. Contributors can propose one card/build at a time through a PR with source, a reproducible build and a redacted physical report. [How the two repositories fit together](docs/GRAPHICS-STACKS.md). This publication does not change the experimental.4 EFI or constitute a new system release.
@@ -38,7 +71,7 @@ We independently built the native Swift Build service and X299 launcher. [Stefan
 
 *Click the physical desktop image to watch the [18:39 demonstration](https://youtu.be/HFIE5bFnNLw), from boot to the working Golden Gate desktop.*
 
-This is the combined **physical progress toward experimental.4**: all widgets available in the picker and all dynamic app icons work on the owner's Radeon VII X299; the current Calendar date and live Clock hands appear in the Dock. Native About This Mac and System Information, Control Center, Weather, Freeform, Maps, visible Wi-Fi/Bluetooth menu bar symbols and AppleMonitorCenter telemetry are now usable. The owner reports daily use of the installed standard and third-party apps, with Games/`gamed` limited. The current XID `507545` snapshot retains the global RenderBox widget correction and Maps-specific helper while restoring the original shader library. The global process activation caused the widget breakthrough; the separate shader test did **not** solve the remaining Spotlight and AppleMonitorCenter flicker and is currently not recommended for this Radeon VII build. [Exact fixes, app inventory and test boundaries](docs/EXPERIMENTAL-4-PROGRESS.md) · [Maps compatibility test](docs/DECEMBER-6-MAPS-RENDERBOX.md).
+This is the combined **physical progress toward experimental.4**: all widgets available in the picker and all dynamic app icons worked on the owner's Radeon VII X299; the Calendar date and live Clock hands appeared in the Dock. Native About This Mac and System Information, Control Center, Weather, Freeform, Maps, visible Wi-Fi/Bluetooth menu bar symbols and AppleMonitorCenter telemetry became usable. The owner reported daily use of the installed standard and third-party apps, with Games/`gamed` limited. The December 7 XID `507545` snapshot retained the global RenderBox widget correction and Maps-specific helper while restoring the original shader library. The global process activation caused the widget breakthrough; the separate shader test did **not** solve the remaining Spotlight and AppleMonitorCenter flicker and is currently not recommended for this Radeon VII build. A later XID `553329` snapshot is documented in the [December 9 filesystem report](docs/DECEMBER-9-FILESYSTEMS.md). [Exact fixes, app inventory and test boundaries](docs/EXPERIMENTAL-4-PROGRESS.md) · [Maps compatibility test](docs/DECEMBER-6-MAPS-RENDERBOX.md).
 
 **Release status:** The [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4) contains a [credential-free combined EFI candidate](efi/experimental4/README.md) and its static verification receipt. That exact archive has not had a physical regression boot. The complete System/EFI/Data installation package remains in preparation.
 
@@ -74,7 +107,7 @@ The decisive change was the **global process activation of our RenderBox destina
 
 **Our current physical Golden Gate installation has moved well beyond the experimental.3 benchmark baseline.** It now combines native System Information and About This Mac, Control Center, Weather, Freeform, visible Wi-Fi/Bluetooth menu bar symbols, AppleMonitorCenter with CPU/GPU/fan sensors, visible two-way Screen Mirroring with the separate FeatureUnlock 1.4.0 Screen correction, Radeon VII H.264/HEVC hardware encoding, all available widgets and dynamic app icons. SimpleHDA optical audio and SimpleBCM Wi-Fi were already physically documented by experimental.3; its public archive was a source kit with a sanitised EFI template, not a complete kext-filled EFI. The owner reports that the installed standard and third-party apps used on this X299 run, with Games/`gamed` still limited. The remaining reported graphics flicker is in Spotlight and AMC. [Full fix and function inventory, with release limits](docs/EXPERIMENTAL-4-PROGRESS.md).
 
-**The experimental.4 EFI/documentation pre-release is published; the full installation package is still in preparation.** The verified widget baseline is System snapshot XID `465063`; the shaderless comparison XID `507545` is currently booted, with Maps candidate XID `493596` as its direct fallback. The physical installation also depends on the EFI, per-user Dock settings and separate Data-volume components. The exact combined experimental.4 EFI and packaged sensor binary have not had a physical regression boot together.
+**The experimental.4 EFI/documentation pre-release is published; the full installation package is still in preparation.** The verified widget baseline is System snapshot XID `465063`; the December 7 shaderless comparison was XID `507545`. The December 9 filesystem result ran on the later XID `553329`, with XID `507545` as its direct snapshot fallback. The physical installation also depends on the EFI, per-user Dock settings and separate Data-volume components. The exact combined experimental.4 EFI and packaged sensor binary have not had a physical regression boot together.
 
 ### December 6, 2026 · Breakthrough: Radeon VII H.264 and HEVC hardware encoding
 

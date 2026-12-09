@@ -163,11 +163,13 @@ predated it. The published EFI archive contains no Apple-derived shader binary.
 
 ## Release boundary and remaining work
 
-The verified widget baseline is System snapshot XID `465063`; the currently
-booted shaderless comparison is XID `507545`, with the Maps candidate XID
-`493596` as its direct fallback. Maps operation was verified on XID `493596`;
-its helper is byte-identical on XID `507545`, but a fresh Maps interaction test
-on the latter snapshot is still pending. The physical installation also
+The verified widget baseline is System snapshot XID `465063`; the December 7
+shaderless comparison was XID `507545`, with the Maps candidate XID `493596`
+as its direct fallback. A later RenderBox compatibility snapshot, XID
+`553329`, booted for the [December 9 filesystem test](DECEMBER-9-FILESYSTEMS.md),
+with XID `507545` as its direct fallback. The owner confirmed Maps, Brave and
+the YouTube helper on XID `553329`; the extFS main app window still does not open.
+The physical installation also
 depends on the tested EFI and separate Data/per-user files (including the AMD video module,
 Dock setting and startup guards). The prepared combined experimental.4 EFI enables
 SimpleHDA, SimpleBCM, VirtualSMC, SMCProcessor, SMCSuperIO,

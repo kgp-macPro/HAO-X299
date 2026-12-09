@@ -2,6 +2,32 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 9 filesystems on physical Golden Gate X299
+
+These twelve PNGs are byte-for-byte copies of the owner's specifically named Desktop files, with [SHA-256 checksums](images/december-9-filesystems/SHA256SUMS). They show one physical Golden Gate 27.2.1 (`26B131`) session. A mounted volume is visible in the screenshots; the owner separately confirmed a small file copy **to and from** Ubuntu, Windows, Scratch, FAT16TEST, FAT32TEST and HFS+TEST. Paragon extFS for Mac and NTFS for Mac supply the proprietary extFS 4 and NTFS drivers. The two Disk Utility menus show available choices, not successful tests of every listed format or partition scheme. No About This Hack image or Paragon account screenshot is part of this set.
+
+**Mounted volumes on the desktop:**
+
+![Desktop with Golden Gate, Tahoe, Ubuntu, Windows, Scratch, FAT16TEST, FAT32TEST and HFS+TEST volumes in a three by three grid](images/december-9-filesystems/Breakthrough.png)
+
+| APFS: Golden Gate Data | APFS: Tahoe Data | APFS: Tahoe-beta Data |
+| --- | --- | --- |
+| [![Golden Gate APFS Data volume in Disk Utility](images/december-9-filesystems/APFS-1.png)](images/december-9-filesystems/APFS-1.png) | [![Tahoe APFS Data volume in Disk Utility](images/december-9-filesystems/APFS-2.png)](images/december-9-filesystems/APFS-2.png) | [![Tahoe-beta APFS Data volume in Disk Utility](images/december-9-filesystems/APFS-3.png)](images/december-9-filesystems/APFS-3.png) |
+
+| Ubuntu: Paragon extFS 4 | Windows: Paragon NTFS | Scratch: ExFAT |
+| --- | --- | --- |
+| [![Mounted Ubuntu extFS 4 volume](images/december-9-filesystems/extFS.png)](images/december-9-filesystems/extFS.png) | [![Mounted Windows NTFS volume](images/december-9-filesystems/NTFS.png)](images/december-9-filesystems/NTFS.png) | [![Mounted Scratch ExFAT volume](images/december-9-filesystems/exFAT.png)](images/december-9-filesystems/exFAT.png) |
+
+| USB: FAT16 | USB: FAT32 | USB: HFS+ Journaled |
+| --- | --- | --- |
+| [![Mounted FAT16TEST USB volume](images/december-9-filesystems/FAT16.png)](images/december-9-filesystems/FAT16.png) | [![Mounted FAT32TEST USB volume](images/december-9-filesystems/FAT32.png)](images/december-9-filesystems/FAT32.png) | [![Mounted HFS+TEST journaled USB volume](images/december-9-filesystems/HFS+.png)](images/december-9-filesystems/HFS+.png) |
+
+| Disk Utility format choices | Disk Utility partition map choices |
+| --- | --- |
+| [![Format menu showing APFS, HFS+, extFS, ExFAT, FAT and NTFS choices](images/december-9-filesystems/System-File-Format.png)](images/december-9-filesystems/System-File-Format.png) | [![Partition map menu showing GUID, Master Boot Record and Apple Partition Map choices](images/december-9-filesystems/GUID.png)](images/december-9-filesystems/GUID.png) |
+
+[Exact change sequence, test limits, source and credits](../docs/DECEMBER-9-FILESYSTEMS.md) · [Breaking News](../README.md#breaking-news)
+
 ## December 7 Xcode 27.2 and installed Intel Command Line Tools
 
 These are the **three original PNG files** supplied by the owner, copied byte for byte. They show the physical X299 running Golden Gate 27.2.1 (`26B131`). The Terminal capture is the complete installed CLT 27.2 proof: C, C++, Swift, CLT Python and SwiftPM ran; the compiled outputs were x86_64. Its SwiftPM test used the native engine with the build sandbox disabled. The Xcode chooser confirms version 27.2 opening from the Dock. The `Build Succeeded / No Issues` image was captured after an **incremental** CProbe build; an earlier clean compile showed a serialized-diagnostics warning, so this is not evidence that clean builds are warning-free. A genuine Swift REPL and LLDB debugging remain open.
