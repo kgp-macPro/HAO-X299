@@ -18,20 +18,22 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
-### December 10, 2026 · Breakthrough: USB audio and MX Brio video on Golden Gate 🎙️📷
+### December 10, 2026 · Breaking News: A USB host patch brings the HyperX QuadCast 2 microphone and Logitech MX Brio webcam to HAO-X299 on macOS 27 🎙️📷
 
-**USB audio inputs and live MX Brio video are now working on our physical HAO-X299 running macOS Golden Gate 27.2.1 (`26B131`).** A narrowly scoped OpenCore kernel patch resolves a mismatch in `IOUSBHostFamily`'s IOData buffer dispatch for this build. After rebooting with the patched 970 PRO EFI, macOS lists the HyperX QuadCast 2 and Brio microphone as inputs, and FaceTime shows live video from the Brio on its existing rear USB connection. A short QuickTime movie contains video and an audio track. No second USB patch or port change was needed.
+On our physical HAO-X299 running macOS Golden Gate 27.2.1 (`26B131`), the QuadCast 2 appeared in the USB tree but was unavailable as a microphone input. The MX Brio appeared in the device lists, yet neither its microphone nor its camera video worked. The Behringer USB Audio CODEC already worked without the patch.
+
+An isolated probe traced the two devices' failures to USB buffer creation: the macOS 27 framework supplies two values to `IOUSBHostFamily`, while two dispatch entries in the loaded driver expect one. A targeted OpenCore patch corrects those entries for this build. After rebooting with the patched 970 PRO EFI, both microphones work and the MX Brio shows live video in FaceTime on its existing rear USB connection. QuickTime also recorded a short video. No second USB patch or port change was needed.
 
 [![HyperX QuadCast 2 microphone in the physical HAO-X299 setup](screenshots/images/december-10-usb-host/hyperx-quadcast-2.jpeg)](screenshots/images/december-10-usb-host/hyperx-quadcast-2.jpeg)
 
 <details>
-<summary>Open eight device, audio and video images</summary>
+<summary>Open eight microphone and camera images</summary>
 
-| Logitech MX Brio | macOS audio inputs: HyperX QuadCast 2 |
+| Logitech MX Brio | macOS microphone input: HyperX QuadCast 2 |
 | --- | --- |
 | <a href="screenshots/images/december-10-usb-host/mx-brio.jpg"><img src="screenshots/images/december-10-usb-host/mx-brio.jpg" alt="Logitech MX Brio on the physical X299 setup" width="390"></a> | <a href="screenshots/images/december-10-usb-host/sound-hyperx-quadcast-2.png"><img src="screenshots/images/december-10-usb-host/sound-hyperx-quadcast-2.png" alt="HyperX QuadCast 2 selected in macOS Sound inputs" width="250"></a> |
 
-| macOS audio inputs: MX Brio | System Information: USB audio devices |
+| macOS microphone input: MX Brio | System Information: microphones |
 | --- | --- |
 | <a href="screenshots/images/december-10-usb-host/sound-mx-brio.png"><img src="screenshots/images/december-10-usb-host/sound-mx-brio.png" alt="MX Brio selected in macOS Sound inputs" width="250"></a> | <a href="screenshots/images/december-10-usb-host/system-information-usb-audio.png"><img src="screenshots/images/december-10-usb-host/system-information-usb-audio.png" alt="System Information lists the HyperX QuadCast 2 and MX Brio audio devices" width="350"></a> |
 
@@ -45,7 +47,7 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 </details>
 
-**This is a tested USB compatibility result for the specified macOS build and X299 EFI, not a universal patch or a new release.** [Exact patch, validation, results and test boundaries](docs/DECEMBER-10-USB-HOST-BUFFER.md) · [full-size image gallery](screenshots/README.md#december-10-usb-audio-and-camera-on-physical-golden-gate-x299).
+**This is a tested fix for these devices and this macOS build, not a universal USB patch or a new release.** [Exact patch, validation and results](docs/DECEMBER-10-USB-HOST-BUFFER.md) · [full-size image gallery](screenshots/README.md#december-10-microphone-and-camera-on-physical-golden-gate-x299).
 
 ### December 10, 2026 · Breakthrough: A day at the Office 🖨️
 
