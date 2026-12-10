@@ -18,6 +18,35 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 10, 2026 · Breakthrough: A day at the Office 🖨️
+
+**Our HAO-X299 system running macOS Golden Gate 27.2.1 (`26B131`) is now doing real office work.** Following a system restart after the initial installation, Adobe Acrobat, Microsoft Word, Excel and PowerPoint are working well. Apple Pages, Numbers and Keynote have been installed for some time; we retested editing in all three on December 10 and found no problems.
+
+| Word and Excel | PowerPoint and Acrobat |
+| --- | --- |
+| <a href="screenshots/images/december-10-office/office-word-excel.png"><img src="screenshots/images/december-10-office/office-word-excel.png" alt="Word calendar and Excel budget open on Golden Gate X299" width="390"></a> | <a href="screenshots/images/december-10-office/office-powerpoint-acrobat.png"><img src="screenshots/images/december-10-office/office-powerpoint-acrobat.png" alt="PowerPoint presentation and Adobe Acrobat PDF open on Golden Gate X299" width="390"></a> |
+
+**Pages, Numbers and Keynote, retested for editing:**
+
+<a href="screenshots/images/december-10-office/iwork-pages-numbers-keynote.png"><img src="screenshots/images/december-10-office/iwork-pages-numbers-keynote.png" alt="Pages, Numbers and Keynote open together on Golden Gate X299" width="790"></a>
+
+Our Samsung ProXpress C2680FX is connected over the network via IPP with macOS's Generic PostScript driver. VueScan 9.8.60.06 handles network scanning, including the duplex document feeder and a two-page PDF scan. With macOS Printer Sharing and [sapireli's AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge), we can also print from an iPhone running iOS 27. The complete setup is in [our updated C2680FX guide](https://www.insanelymac.com/forum/topic/361618-samsung-proxpress-c2680fx-fully-functional-on-macos-26-tahoe-airprint-on-iphoneipad-ios-1826/).
+
+<details>
+<summary>Open four printer, AirPrint and scanning screenshots</summary>
+
+| macOS printer sharing and PostScript driver | VueScan duplex document scan |
+| --- | --- |
+| <a href="screenshots/images/december-10-office/printer-sharing-postscript.png"><img src="screenshots/images/december-10-office/printer-sharing-postscript.png" alt="ProXpress C2680FX shared on macOS with Generic PostScript Printer driver" width="300"></a> | <a href="screenshots/images/december-10-office/vuescan-duplex-pdf.png"><img src="screenshots/images/december-10-office/vuescan-duplex-pdf.png" alt="VueScan 9.8.60 showing a two-page PDF scan from the Samsung duplex feeder" width="480"></a> |
+
+| iPhone AirPrint printer selection | iPhone print job |
+| --- | --- |
+| <a href="screenshots/images/december-10-office/iphone-airprint-selection.png"><img src="screenshots/images/december-10-office/iphone-airprint-selection.png" alt="iPhone print dialog selecting ProXpress C2680FX through AirPrint" width="230"></a> | <a href="screenshots/images/december-10-office/iphone-airprint-print-job.jpeg"><img src="screenshots/images/december-10-office/iphone-airprint-print-job.jpeg" alt="iPhone print job sent to ProXpress C2680FX through AirPrint" width="400"></a> |
+
+</details>
+
+These are physical results from this X299 installation, not a new HAO-X299 release or a claim that every feature of each app has been tested. [Full-size office and printer evidence](screenshots/README.md#december-10-a-day-at-the-office) · [Application status](docs/APP-COMPATIBILITY.md#december-10-office-workflows).
+
 ### December 9, 2026 · Update: Paragon apps and ESP Mounter on Golden Gate
 
 **Both licensed Paragon applications now open on our physical Golden Gate X299.** NTFS for Mac shows the mounted Windows NTFS volume; extFS for Mac shows the mounted Ubuntu extFS 4 volume. The earlier filesystem result proved the drivers and two-way file copies, while the extFS main window still failed to open. A later guarded RenderBox A/B added the extFS `FSApp` executable to the existing process exclusions and to the narrowly scoped compatibility guard for the missing private `DMManager checkUEFIWindowsBootSupport:` selector. The new System snapshot XID `573426` booted and passed the 1,939-file postboot inventory. No Paragon app or driver binary was changed.
@@ -410,6 +439,8 @@ SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardw
 - **[nullmoth](https://github.com/nullmoth)** for [Liberator](https://github.com/nullmoth/liberator). Our comparison with its Beta 8 global RenderBox approach informed the guarded Radeon VII process activation behind the December 6 widget and dynamic-icon result. We later ported its separate shader correction into the physical XID `482918` test snapshot; it preserved the widget result but did not eliminate Spotlight or AppleMonitorCenter flicker.
 - **[Cyberdevs](https://www.insanelymac.com/forum/topic/361492-esp-mounter/)** for developing and continuing to maintain [ESP Mounter](https://www.insanelymac.com/forum/files/file/1077-esp-mounter-ultimate-espefi-mounter/). We tested the unmodified application on the physical X299; it is not distributed in this repository. [Observed result and exception](docs/DECEMBER-9-PARAGON-ESP-UPDATE.md).
 - **[Paragon Software](https://www.paragon-software.com/)** for the separately licensed proprietary NTFS for Mac and extFS for Mac applications and drivers used in the physical filesystem and GUI tests. We did not modify or redistribute their software.
+- **[sapireli](https://github.com/sapireli)** for [AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge), used with macOS Printer Sharing to make the owner's ProXpress C2680FX available to an iPhone running iOS 27. The bridge is not distributed in this repository. [Office and printing evidence](screenshots/README.md#december-10-a-day-at-the-office).
+- **[Hamrick Software](https://www.hamrick.com/)** for VueScan, used for the owner's network and duplex scan test with the ProXpress C2680FX. VueScan is not distributed in this repository.
 - **[NullMoth Systems](https://github.com/nullmoth/nvidia-macos-driver) and [RX4Darwin contributors](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)** for the experimental GPU research linked by [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks). Their work is credited as upstream porting material; this X299 project has not tested those other GPUs under HAO Golden Gate or packaged their drivers.
 - **[laobamac (laobamac_yyds)](https://github.com/laobamac)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
 - **[LorysMay](https://github.com/LorysMay)** for [AppleMonitorCenter](https://github.com/LorysMay/AppleMonitorCenter), the monitoring app used on this Golden Gate X299, and for his contributions to the Radeon VII SMU investigation and AMC telemetry support. [December 5 AMC results](#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry)

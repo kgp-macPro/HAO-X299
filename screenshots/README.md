@@ -2,6 +2,28 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 10 A day at the Office
+
+These seven files are byte-for-byte copies of the owner's screenshots, with [SHA-256 checksums](images/december-10-office/SHA256SUMS). They document office apps, the ProXpress C2680FX setup, a VueScan scan and an iPhone AirPrint job on the physical Golden Gate X299. The owner separately retested editing in Pages, Numbers and Keynote, reported that Microsoft Word, Excel, PowerPoint and Adobe Acrobat worked well after a system restart, and confirmed successful printing from an iPhone running iOS 27. The pictures show the visible workflows; they are not a test of every feature in those apps or of every printer function.
+
+| Microsoft Word and Excel | PowerPoint and Adobe Acrobat |
+| --- | --- |
+| [![Word calendar and Excel budget open on Golden Gate](images/december-10-office/office-word-excel.png)](images/december-10-office/office-word-excel.png) | [![PowerPoint presentation and Acrobat PDF open on Golden Gate](images/december-10-office/office-powerpoint-acrobat.png)](images/december-10-office/office-powerpoint-acrobat.png) |
+
+**Pages, Numbers and Keynote:**
+
+[![Pages, Numbers and Keynote open together on Golden Gate](images/december-10-office/iwork-pages-numbers-keynote.png)](images/december-10-office/iwork-pages-numbers-keynote.png)
+
+| macOS printer sharing and Generic PostScript driver | VueScan 9.8.60.06 network duplex scan to a two-page PDF |
+| --- | --- |
+| [![ProXpress C2680FX shared on macOS with Generic PostScript Printer driver](images/december-10-office/printer-sharing-postscript.png)](images/december-10-office/printer-sharing-postscript.png) | [![VueScan 9.8.60 showing a two-page PDF scan from the Samsung duplex feeder](images/december-10-office/vuescan-duplex-pdf.png)](images/december-10-office/vuescan-duplex-pdf.png) |
+
+| iPhone printer selection | iPhone print job |
+| --- | --- |
+| [![iPhone print dialog selecting ProXpress C2680FX through AirPrint](images/december-10-office/iphone-airprint-selection.png)](images/december-10-office/iphone-airprint-selection.png) | [![iPhone print job sent to ProXpress C2680FX through AirPrint](images/december-10-office/iphone-airprint-print-job.jpeg)](images/december-10-office/iphone-airprint-print-job.jpeg) |
+
+The C2680FX is connected via IPP with macOS's Generic PostScript driver. macOS Printer Sharing and [sapireli's AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge) provide iPhone discovery and printing; the printer is not claimed to have native AirPrint support. VueScan supplies scanning. [Owner's updated setup guide](https://www.insanelymac.com/forum/topic/361618-samsung-proxpress-c2680fx-fully-functional-on-macos-26-tahoe-airprint-on-iphoneipad-ios-1826/) · [Back to the README](../README.md#breaking-news).
+
 ## December 9 Paragon apps and ESP Mounter update
 
 These are byte-for-byte copies of the owner's two later screenshots, with [SHA-256 checksums](images/december-9-paragon-esp-update/SHA256SUMS). The first shows the licensed Paragon NTFS for Mac and extFS for Mac windows open with Windows and Ubuntu mounted. The second shows [ESP Mounter](https://www.insanelymac.com/forum/files/file/1077-esp-mounter-ultimate-espefi-mounter/) by [Cyberdevs](https://www.insanelymac.com/forum/topic/361492-esp-mounter/) and the mounted EFI icons. The owner confirmed that Scratch ExFAT auto-mounted after reboot. The Samsung 840 EVO's Windows EFI remains unmounted after read-only sector I/O errors; its separate NTFS data volume works. FAT16TEST is MBR and has no EFI partition.

@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 6, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). At this report's December 6 checkpoint, the working snapshot was XID 493596; XID 490063 was its direct fallback, while XID 465063 was the verified widget baseline. A later XID 553329 snapshot is documented in the [December 9 filesystem report](DECEMBER-9-FILESYSTEMS.md). This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
+**Last updated:** December 10, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). At the original December 6 checkpoint, the working snapshot was XID 493596; XID 490063 was its direct fallback, while XID 465063 was the verified widget baseline. A later XID 553329 snapshot is documented in the [December 9 filesystem report](DECEMBER-9-FILESYSTEMS.md). This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -9,6 +9,12 @@
 | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png" alt="Golden Gate Apps view showing the main application grid on the physical X299" width="380"></a> | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png" alt="Golden Gate Apps view showing the Other utilities section on the physical X299" width="380"></a> |
 
 *The original Apps-view captures show installed icons, including apps with known failures. The tables below describe what has actually been tested. [Screenshot gallery](../screenshots/README.md#december-3-application-status).*
+
+## December 10 office workflows
+
+After a restart following their initial installation, the owner reports that Microsoft Word, Excel and PowerPoint and Adobe Acrobat are working well. Word and Excel displayed built-in templates, PowerPoint displayed a nonblank presentation template, and Acrobat opened a PDF. PowerPoint had previously crashed on built-in templates; the later post-restart result is the current observation, without an isolated software-fix attribution. Pages, Numbers and Keynote had already been installed for some time; the owner retested editing in all three on December 10 and found no problems. [Original office screenshots](../screenshots/README.md#december-10-a-day-at-the-office).
+
+The owner also confirmed network printing from an iPhone running iOS 27 to a Samsung ProXpress C2680FX shared by macOS, with [sapireli's AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge), and a two-page network scan using VueScan 9.8.60.06 and the duplex document feeder. The printer uses IPP and macOS's Generic PostScript driver. [Setup guide](https://www.insanelymac.com/forum/topic/361618-samsung-proxpress-c2680fx-fully-functional-on-macos-26-tahoe-airprint-on-iphoneipad-ios-1826/).
 
 **Current owner report, December 6:** the installed standard and third-party
 apps used on this X299 are running, while Games/`gamed` remains limited. A
