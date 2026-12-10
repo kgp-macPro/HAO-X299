@@ -186,7 +186,7 @@ receipt are not yet ready.
 
 Games/`gamed` and the residual Spotlight/AMC flicker remain open. AirDrop file
 transfers, Continuity Camera and
-MX Brio capture have not passed the earlier physical tests. Long hardware
+MX Brio capture had not passed the earlier physical tests; [FaceTime video later worked after the December 10 USB host patch](DECEMBER-10-USB-HOST-BUFFER.md). Long hardware
 video export, direct decode and AMD VA persistence after reboot also remain
 to be checked. These feature-level boundaries do not contradict the owner's
 report that the installed apps used day to day now run.

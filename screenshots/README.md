@@ -2,6 +2,28 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 10 USB audio and camera on physical Golden Gate X299
+
+These nine images document the December 10 USB host result on the physical X299. The two device photos retain their image pixels but have camera metadata removed; the seven PNG screenshots are copies of the owner's files. [SHA-256 checksums](images/december-10-usb-host/SHA256SUMS). The owner explicitly approved the FaceTime screenshot with its visible contact names and portraits for publication. The old Voice Memos screenshot is omitted because its recording predates the later restart and does not demonstrate clean audio. The [technical report](../docs/DECEMBER-10-USB-HOST-BUFFER.md) describes the exact patch and the remaining audio and Logi Tune test limits.
+
+**HyperX QuadCast 2:**
+
+[![HyperX QuadCast 2 microphone in the physical HAO-X299 setup](images/december-10-usb-host/hyperx-quadcast-2.jpeg)](images/december-10-usb-host/hyperx-quadcast-2.jpeg)
+
+| Logitech MX Brio | HyperX input in Sound | MX Brio input in Sound |
+| --- | --- | --- |
+| [![Logitech MX Brio on the physical X299](images/december-10-usb-host/mx-brio.jpg)](images/december-10-usb-host/mx-brio.jpg) | [![QuadCast 2 appears in Sound inputs](images/december-10-usb-host/sound-hyperx-quadcast-2.png)](images/december-10-usb-host/sound-hyperx-quadcast-2.png) | [![MX Brio appears in Sound inputs](images/december-10-usb-host/sound-mx-brio.png)](images/december-10-usb-host/sound-mx-brio.png) |
+
+| Audio MIDI Setup: HyperX | Audio MIDI Setup: Brio | System Information: audio devices |
+| --- | --- | --- |
+| [![QuadCast 2 in Audio MIDI Setup](images/december-10-usb-host/audio-midi-hyperx-quadcast-2.png)](images/december-10-usb-host/audio-midi-hyperx-quadcast-2.png) | [![MX Brio in Audio MIDI Setup](images/december-10-usb-host/audio-midi-mx-brio.png)](images/december-10-usb-host/audio-midi-mx-brio.png) | [![System Information lists QuadCast 2 and MX Brio](images/december-10-usb-host/system-information-usb-audio.png)](images/december-10-usb-host/system-information-usb-audio.png) |
+
+| Live FaceTime video | Short QuickTime video playback |
+| --- | --- |
+| [![FaceTime shows a live image from the MX Brio](images/december-10-usb-host/facetime-mx-brio-live-video.png)](images/december-10-usb-host/facetime-mx-brio-live-video.png) | [![QuickTime plays a short MX Brio test recording](images/december-10-usb-host/quicktime-mx-brio-video.png)](images/december-10-usb-host/quicktime-mx-brio-video.png) |
+
+[Exact USB patch and its test boundaries](../docs/DECEMBER-10-USB-HOST-BUFFER.md) · [Back to the Breaking News entry](../README.md#breaking-news)
+
 ## December 10 A day at the Office
 
 These seven files are byte-for-byte copies of the owner's screenshots, with [SHA-256 checksums](images/december-10-office/SHA256SUMS). They document office apps, the ProXpress C2680FX setup, a VueScan scan and an iPhone AirPrint job on the physical Golden Gate X299. The owner separately retested editing in Pages, Numbers and Keynote, reported that Microsoft Word, Excel, PowerPoint and Adobe Acrobat worked well after a system restart, and confirmed successful printing from an iPhone running iOS 27. The pictures show the visible workflows; they are not a test of every feature in those apps or of every printer function.

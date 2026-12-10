@@ -18,6 +18,35 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 10, 2026 · Breakthrough: USB audio and MX Brio video on Golden Gate 🎙️📷
+
+**USB audio inputs and live MX Brio video are now working on our physical HAO-X299 running macOS Golden Gate 27.2.1 (`26B131`).** A narrowly scoped OpenCore kernel patch resolves a mismatch in `IOUSBHostFamily`'s IOData buffer dispatch for this build. After rebooting with the patched 970 PRO EFI, macOS lists the HyperX QuadCast 2 and Brio microphone as inputs, and FaceTime shows live video from the Brio on its existing rear USB connection. A short QuickTime movie contains video and an audio track. No second USB patch or port change was needed.
+
+[![HyperX QuadCast 2 microphone in the physical HAO-X299 setup](screenshots/images/december-10-usb-host/hyperx-quadcast-2.jpeg)](screenshots/images/december-10-usb-host/hyperx-quadcast-2.jpeg)
+
+<details>
+<summary>Open eight device, audio and video images</summary>
+
+| Logitech MX Brio | macOS audio inputs: HyperX QuadCast 2 |
+| --- | --- |
+| <a href="screenshots/images/december-10-usb-host/mx-brio.jpg"><img src="screenshots/images/december-10-usb-host/mx-brio.jpg" alt="Logitech MX Brio on the physical X299 setup" width="390"></a> | <a href="screenshots/images/december-10-usb-host/sound-hyperx-quadcast-2.png"><img src="screenshots/images/december-10-usb-host/sound-hyperx-quadcast-2.png" alt="HyperX QuadCast 2 selected in macOS Sound inputs" width="250"></a> |
+
+| macOS audio inputs: MX Brio | System Information: USB audio devices |
+| --- | --- |
+| <a href="screenshots/images/december-10-usb-host/sound-mx-brio.png"><img src="screenshots/images/december-10-usb-host/sound-mx-brio.png" alt="MX Brio selected in macOS Sound inputs" width="250"></a> | <a href="screenshots/images/december-10-usb-host/system-information-usb-audio.png"><img src="screenshots/images/december-10-usb-host/system-information-usb-audio.png" alt="System Information lists the HyperX QuadCast 2 and MX Brio audio devices" width="350"></a> |
+
+| Audio MIDI Setup: HyperX QuadCast 2 | Audio MIDI Setup: MX Brio |
+| --- | --- |
+| <a href="screenshots/images/december-10-usb-host/audio-midi-hyperx-quadcast-2.png"><img src="screenshots/images/december-10-usb-host/audio-midi-hyperx-quadcast-2.png" alt="Audio MIDI Setup shows the HyperX QuadCast 2 input" width="390"></a> | <a href="screenshots/images/december-10-usb-host/audio-midi-mx-brio.png"><img src="screenshots/images/december-10-usb-host/audio-midi-mx-brio.png" alt="Audio MIDI Setup shows the MX Brio input" width="390"></a> |
+
+| FaceTime: live MX Brio video | QuickTime: recorded MX Brio video |
+| --- | --- |
+| <a href="screenshots/images/december-10-usb-host/facetime-mx-brio-live-video.png"><img src="screenshots/images/december-10-usb-host/facetime-mx-brio-live-video.png" alt="FaceTime displays live video from the MX Brio on Golden Gate X299" width="390"></a> | <a href="screenshots/images/december-10-usb-host/quicktime-mx-brio-video.png"><img src="screenshots/images/december-10-usb-host/quicktime-mx-brio-video.png" alt="QuickTime plays a short MX Brio test recording" width="390"></a> |
+
+</details>
+
+**This is a tested USB compatibility result for the specified macOS build and X299 EFI, not a universal patch or a new release.** [Exact patch, validation, results and test boundaries](docs/DECEMBER-10-USB-HOST-BUFFER.md) · [full-size image gallery](screenshots/README.md#december-10-usb-audio-and-camera-on-physical-golden-gate-x299).
+
 ### December 10, 2026 · Breakthrough: A day at the Office 🖨️
 
 **Our HAO-X299 system running macOS Golden Gate 27.2.1 (`26B131`) is now doing real office work.** Following a system restart after the initial installation, Adobe Acrobat, Microsoft Word, Excel and PowerPoint are working well. Apple Pages, Numbers and Keynote have been installed for some time; we retested editing in all three on December 10 and found no problems.
@@ -247,7 +276,7 @@ Each preview opens its original-size PNG. The owner concealed serial numbers, MA
 | --- | --- |
 | <a href="screenshots/images/december-3-system-information/camera.png"><img src="screenshots/images/december-3-system-information/camera.png" alt="MX Brio detected as a USB camera" width="360"></a> | <a href="screenshots/images/december-3-system-information/power.png"><img src="screenshots/images/december-3-system-information/power.png" alt="System Information power settings" width="360"></a> |
 
-The camera view confirms USB detection only; video capture remains unresolved.
+At this December 3 checkpoint, the camera view confirmed USB detection only. Live MX Brio video was later shown in [FaceTime after the December 10 USB host patch](docs/DECEMBER-10-USB-HOST-BUFFER.md#result-after-boot).
 
 </details>
 

@@ -16,6 +16,10 @@ After a restart following their initial installation, the owner reports that Mic
 
 The owner also confirmed network printing from an iPhone running iOS 27 to a Samsung ProXpress C2680FX shared by macOS, with [sapireli's AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge), and a two-page network scan using VueScan 9.8.60.06 and the duplex document feeder. The printer uses IPP and macOS's Generic PostScript driver. [Setup guide](https://www.insanelymac.com/forum/topic/361618-samsung-proxpress-c2680fx-fully-functional-on-macos-26-tahoe-airprint-on-iphoneipad-ios-1826/).
 
+## December 10 USB audio and camera
+
+After the build-specific [IOUSBHostFamily compatibility patch](DECEMBER-10-USB-HOST-BUFFER.md) was installed on the 970 PRO EFI, the HyperX QuadCast 2 and MX Brio microphone appeared as USB inputs. FaceTime showed live MX Brio video, and a short QuickTime movie contained video and audio. The first FaceTime call and local audio tests had distortion; a later short QuickTime test was reported clean after restart, but FaceTime call audio has not been reverified. Logi Tune's preview was black in its earlier test. [Image gallery](../screenshots/README.md#december-10-usb-audio-and-camera-on-physical-golden-gate-x299).
+
 **Current owner report, December 6:** the installed standard and third-party
 apps used on this X299 are running, while Games/`gamed` remains limited. A
 read-only inventory of the current Golden Gate application directories found
@@ -64,7 +68,7 @@ preserve the narrower individually tested workflows and feature limits.
 | Desktop and system tools | Activity Monitor, AirPort Utility, App Store, Audio MIDI Setup, Automator, Calculator, Clock, Console, Dictionary, Digital Color Meter, Disk Utility, Finder, Font Book, Grapher, Hackintool, Image Capture, Mission Control, Preview, Print Center, Screenshot, Script Editor, Shortcuts, Stickies, System Settings, Terminal, TextEdit, Tips and VoiceOver Utility. The owner describes System Settings as fully functional. |
 | Personal and productivity | Calendar, Contacts, Find My, Home, Journal, Keynote, Mail with Microsoft, Google and iCloud accounts, Maps, Notes, Numbers, Pages, Passwords, Photos, Podcasts, Reminders, Stocks and Voice Memos. |
 | Media and web | Music, Chess, Photo Booth, QuickTime Player, Safari and Cinebench. |
-| Communication and hardware reporting | Phone, Messages/iMessage and FaceTime run; the MX Brio camera is not working in FaceTime. The Intel ChatGPT app with Codex runs. About This Hack 5.3.0 reports the X299 hardware, including Network and native Bluetooth. |
+| Communication and hardware reporting | Phone, Messages/iMessage and FaceTime run; after the December 10 USB host patch, FaceTime displayed live MX Brio video. FaceTime call audio still needs retesting. The Intel ChatGPT app with Codex runs. About This Hack 5.3.0 reports the X299 hardware, including Network and native Bluetooth. |
 
 ## Works with a local fix or dedicated launcher
 
@@ -104,7 +108,7 @@ Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolat
 | Games | The owner still reports limited Games/`gamed` operation. Earlier tests showed intermittent loading, connection failures and slow content; a reliable fix is not yet confirmed. |
 | Spotlight | Search works, but the small search field can flicker after repeated openings. |
 | AppleMonitorCenter | CPU, Radeon VII GPU, memory, network, SSD temperatures and system-fan monitoring now work on the physical X299. The test EFI loaded VirtualSMC's upstream SMCProcessor and SMCSuperIO plug-ins; the Radeon VII power reading comes from SMCRadeonSensors-RadeonVII 2.5.2 source validated in a pre-release physical build. Its menu bar panel is usable, but can flicker persistently. Other menu bar panels can flicker briefly when opened. [Results and screenshots](../README.md#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry). |
-| FaceTime and Logi Tune with MX Brio | FaceTime runs, and Logi Tune detects the camera, but its preview remains black and the camera LED stays off. |
+| FaceTime and Logi Tune with MX Brio | FaceTime now shows live camera video. Logi Tune detected the camera, but its earlier preview was black; it has not passed a later video retest. FaceTime call audio also remains to be rechecked. |
 | Magnifier | Does not find a camera. |
 
 ## Desktop controls and Maps
