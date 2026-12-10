@@ -4,7 +4,7 @@ Open a section to see the evidence and its test conditions. Each image links to 
 
 ## December 10 microphone and camera on physical Golden Gate X299
 
-These nine images document the December 10 USB host result on the physical X299: the HyperX QuadCast 2 microphone and the Logitech MX Brio webcam and microphone. The two device photos retain their image pixels but have camera metadata removed; the seven PNG screenshots are copies of the owner's files. [SHA-256 checksums](images/december-10-usb-host/SHA256SUMS). The owner explicitly approved the FaceTime screenshot with its visible contact names and portraits for publication. The [technical report](../docs/DECEMBER-10-USB-HOST-BUFFER.md) gives the exact patch, validation and observed results.
+These nine images document the December 10 USB host result on the physical X299: the HyperX QuadCast 2 microphone and the Logitech MX Brio webcam and microphone. The QuadCast photo is stored upright in its image pixels so that it does not depend on orientation metadata; camera metadata is removed from both device photos. The seven PNG screenshots are copies of the owner's files. [SHA-256 checksums](images/december-10-usb-host/SHA256SUMS). The owner explicitly approved the FaceTime screenshot with its visible contact names and portraits for publication. The [technical report](../docs/DECEMBER-10-USB-HOST-BUFFER.md) gives the exact patch, validation and observed results.
 
 **HyperX QuadCast 2:**
 
