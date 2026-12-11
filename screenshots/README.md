@@ -2,6 +2,12 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 11 Apple Watch Unlock on physical Golden Gate X299
+
+The owner's photo shows the paired Watch reporting “Mac Pro – Mit dieser Apple Watch entsperrt” after it unlocked the physical X299. The owner confirmed the unlock after the first password login following reboot. This documents one successful unlock, not long-term reliability. The public JPEG is upright in its pixels, independent of EXIF orientation, and has EXIF/XMP metadata removed. [SHA-256 checksum](images/december-11-apple-watch-unlock/SHA256SUMS) · [Exact HAO fix and test boundaries](../docs/DECEMBER-11-APPLE-WATCH-UNLOCK.md).
+
+[![Watch showing that it unlocked the physical Golden Gate X299 Mac Pro](images/december-11-apple-watch-unlock/apple-watch-unlocked-x299.jpg)](images/december-11-apple-watch-unlock/apple-watch-unlocked-x299.jpg)
+
 ## December 11 AirPlay video and audio in both directions
 
 These two photos document video playback between the physical Golden Gate X299 and a MacBook Pro M1. The owner confirmed sound at the receiver in both directions. The photos show video; they do not themselves prove the audio observation. The public JPEG copies preserve the compressed image scans while removing EXIF/XMP metadata, including GPS coordinates. [SHA-256 checksums](images/december-11-airplay/SHA256SUMS) · [Test record and limits](../docs/DECEMBER-11-TWO-WAY-AIRPLAY.md).

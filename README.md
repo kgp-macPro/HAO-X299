@@ -18,6 +18,14 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 11, 2026 · Breakthrough: Apple Watch unlocks the physical Golden Gate X299 ⌚
+
+**Apple Watch Unlock now works on our physical X299 running macOS Golden Gate 27.2.1 (`26B131`).** After the first password login following reboot, the owner locked the Mac and unlocked it with the paired Watch. The Watch displayed “Mac Pro – Mit dieser Apple Watch entsperrt.” This is one confirmed physical unlock; repeated reliability tests remain open.
+
+[![Apple Watch showing that it unlocked the physical Golden Gate X299](screenshots/images/december-11-apple-watch-unlock/apple-watch-unlocked-x299.jpg)](screenshots/images/december-11-apple-watch-unlock/apple-watch-unlocked-x299.jpg)
+
+The failure was an AppleKeyStore ABI mismatch: Golden Gate's x86_64 framework passed two scalar inputs for selector 57 on the legacy remote-peer path, while the Tahoe Intel driver used by HAO accepts exactly one. A narrowly gated interposer in HAO's identity library translates this legacy request from two inputs to one. The existing AirDrop and AirPlay corrections remain present. [Detailed diagnosis and physical verification](docs/DECEMBER-11-APPLE-WATCH-UNLOCK.md) · [exact source patch on top of the AirDrop patch](patches/0004-hao-applekeystore-selector57-26B131.patch) · [upright full-size photo](screenshots/README.md#december-11-apple-watch-unlock-on-physical-golden-gate-x299).
+
 ### December 11, 2026 · Breakthrough: two-way AirPlay video and audio on HAO-X299 📺
 
 **AirPlay movie playback now works in both directions between our physical Golden Gate X299 and a MacBook Pro M1.** The owner confirmed picture and sound on the MacBook Pro when the X299 sent the movie, and picture and sound on the X299 when the MacBook Pro sent it. The second photo shows the MacBook Pro player reporting “This video is playing on ‘Mac Pro’.”
@@ -444,6 +452,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 | AirDrop | On December 11, files were sent and received between the X299, iPhone 18 Pro and MacBook Pro M1. Incoming transfers passed 4/4 from iPhone and 5/5 from MacBook Pro; one outgoing transfer to each peer completed and the files opened. [Technical record](docs/DECEMBER-11-AIRDROP-HAO.md). |
 | Screen Mirroring | Visible video was photographed in both directions between the physical X299 and MacBook Pro M1 after a separate boot with [FeatureUnlock-Tahoe 1.4.0 Screen-only](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) and `-cdfxscreen` for the affected X299 sender path. The combined experimental.4 EFI still needs its own boot check. |
 | AirPlay video and audio | On December 11, movie playback sent between the X299 and MacBook Pro M1 worked in both directions, with picture and sound at each receiver in the observed tests. [Two-way test record](docs/DECEMBER-11-TWO-WAY-AIRPLAY.md). |
+| Apple Watch Unlock | A paired Watch unlocked the physical X299 after the first password login following reboot on December 11. One real unlock is confirmed; repeated reliability tests remain open. [Diagnosis and fix](docs/DECEMBER-11-APPLE-WATCH-UNLOCK.md). |
 | Continuity Camera | The iPhone did not appear as a camera option. |
 
 ### Known issues
