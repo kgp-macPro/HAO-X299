@@ -2,6 +2,20 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 11 two-way AirDrop on physical Golden Gate X299
+
+These are byte-for-byte copies of the owner's three screenshots, approved for publication. The [technical report](../docs/DECEMBER-11-AIRDROP-HAO.md) identifies the two HAO runtime corrections and the exact physical test scope. The X299 send shown below completed to both recipients; the owner confirmed that the files arrived and opened on the iPhone and MacBook Pro. Before this correction, incoming AirDrop had already passed four times from the iPhone and five times from the MacBook Pro.
+
+**X299 → iPhone 18 Pro and MacBook Pro M1, both Sent:**
+
+[![AirDrop on physical X299 shows Sent to both iPhone 18 Pro and MacBook Pro M1](images/december-11-airdrop/x299-to-iphone-and-macbook.png)](images/december-11-airdrop/x299-to-iphone-and-macbook.png)
+
+| MacBook Pro M1 → X299, Sent | iPhone 18 Pro → X299, Gesendet |
+| --- | --- |
+| <a href="images/december-11-airdrop/macbook-to-x299.png"><img src="images/december-11-airdrop/macbook-to-x299.png" alt="MacBook Pro shows Sent to the physical X299" width="390"></a> | <a href="images/december-11-airdrop/iphone-to-x299.png"><img src="images/december-11-airdrop/iphone-to-x299.png" alt="iPhone shows Gesendet to the physical X299" width="230"></a> |
+
+[Original file SHA-256 checksums](images/december-11-airdrop/SHA256SUMS) · [Exact HAO patch](../patches/0003-hao-runtime-airdrop-26B131.patch) · [Back to Breaking News](../README.md#breaking-news)
+
 ## December 10 microphone and camera on physical Golden Gate X299
 
 These nine images document the December 10 USB host result on the physical X299: the HyperX QuadCast 2 microphone and the Logitech MX Brio webcam and microphone. The QuadCast photo is stored upright in its image pixels so that it does not depend on orientation metadata; camera metadata is removed from both device photos. The seven PNG screenshots are copies of the owner's files. [SHA-256 checksums](images/december-10-usb-host/SHA256SUMS). The owner explicitly approved the FaceTime screenshot with its visible contact names and portraits for publication. The [technical report](../docs/DECEMBER-10-USB-HOST-BUFFER.md) gives the exact patch, validation and observed results.

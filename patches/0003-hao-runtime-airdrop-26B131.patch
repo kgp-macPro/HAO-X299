@@ -1,0 +1,40 @@
+--- a/src/aggspi_gen.inc
++++ b/src/aggspi_gen.inc
+@@ -360,7 +360,7 @@
+     {"_DADiskMountWithArgumentsAndBlockAndAuditToken",                  "v^v^vi^v^v" AUDIT_TOKEN},
+     {"_clientHasEntitlement",                                           "B^v" AUDIT_TOKEN},
+     {"_CWFIsCodesignedByApple",                                         "B" AUDIT_TOKEN},
+-    {"_SFProcessCanShareURL",                                           "B" AUDIT_TOKEN "^v"},
++    {"_SFProcessCanShareURL",                                           "B^v" AUDIT_TOKEN},
+     {"_SFSupportsNetworkConnection",                                    "B" AUDIT_TOKEN},
+     {"_SLSScreenWatcherNotificationItemGetAuditToken",                  AUDIT_TOKEN "^v"},
+     {"_CFPasteboardGeneratePasteVerificationToken",                     "v^v" AUDIT_TOKEN "^v^v"},
+--- a/src/swiftvalue.c
++++ b/src/swiftvalue.c
+@@ -1786,7 +1786,25 @@
+     if (hao_opt.no_swift_values || !type || !value) return false;
+     hao_swift_witness_setup();
+     hao_thread *t = hao_current();
+-    if (!t || !optional_metadata || !witness_affected(type,t->cpu.x[30],0)) return false;
++    if (!t || !optional_metadata) return false;
++    /* A native AsyncStream.Iterator.next() returning Error?? writes the
++     * outer nil as 2 on x86_64. The arm64e caller expects 1 and otherwise
++     * passes 2 to swift_errorRetain. This exact 8-byte type and value were
++     * measured on 26B131, then reproduced in an isolated async guest. */
++    const witnesses *v = vwt(type);
++    if (v && v->size == 8 && v->stride == 8) {
++        static const char target[] = "Swift.Optional<Swift.Optional<Swift.Error>>";
++        type_name n = name_of(type);
++        uint64_t bits;
++        memcpy(&bits,value,sizeof bits);
++        if (n.length == sizeof target - 1 && !memcmp(n.text,target,sizeof target - 1) && bits == 2) {
++            const uint64_t guest = 1;
++            guest_bits_note(t,value,value,bits,guest);
++            memcpy(value,&guest,sizeof guest);
++            return true;
++        }
++    }
++    if (!witness_affected(type,t->cpu.x[30],0)) return false;
+     unsigned before = t->swift_made_n;
+     witness_to_guest(t,type,value,"native result has unresolved active representation",t->cpu.x[30],0);
+     return t->swift_made_n != before;

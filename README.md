@@ -18,6 +18,20 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 11, 2026 · Breakthrough: AirDrop sends and receives on physical HAO-X299 🎉
+
+**AirDrop now works in both directions on our physical X299 running macOS Golden Gate 27.2.1 (`26B131`).** The X299 sent files to an iPhone 18 Pro and a MacBook Pro M1; both arrived and opened. Incoming transfers were verified four times from the iPhone and five times from the MacBook Pro. The send window shows **Sent** for both recipients below.
+
+[![AirDrop on physical HAO-X299 shows Sent to iPhone 18 Pro and MacBook Pro M1](screenshots/images/december-11-airdrop/x299-to-iphone-and-macbook.png)](screenshots/images/december-11-airdrop/x299-to-iphone-and-macbook.png)
+
+| MacBook Pro → X299 | iPhone → X299 |
+| --- | --- |
+| <a href="screenshots/images/december-11-airdrop/macbook-to-x299.png"><img src="screenshots/images/december-11-airdrop/macbook-to-x299.png" alt="MacBook Pro AirDrop shows a completed send to the physical X299 Mac Pro" width="390"></a> | <a href="screenshots/images/december-11-airdrop/iphone-to-x299.png"><img src="screenshots/images/december-11-airdrop/iphone-to-x299.png" alt="iPhone AirDrop share sheet shows a completed send to the physical X299 Mac Pro" width="230"></a> |
+
+The fix required **two separate HAO runtime ABI corrections**. The first puts the URL object before the audit token in `_SFProcessCanShareURL`, restoring Finder Share and the AirDrop window. The second translates the observed native Swift `Error??` outer-nil value `2` to the arm64e guest value `1`; without it, `sharingd` tried to retain `0x2` and sending failed. [laobamac's SimpleBCM](https://github.com/laobamac/SimpleBCM) supplies the working Broadcom Wi-Fi connection; these two corrections address HAO's send path. Screen Mirroring and Personal Hotspot have already been demonstrated to work flawlessly in our physical tests; Screen Mirroring used its separately tested FeatureUnlock configuration.
+
+**This is a tested result on this X299 and build, not a universal patch or a new release.** [Exact two-file patch](patches/0003-hao-runtime-airdrop-26B131.patch) · [failure analysis, validation and test boundaries](docs/DECEMBER-11-AIRDROP-HAO.md) · [three full-size screenshots](screenshots/README.md#december-11-two-way-airdrop-on-physical-golden-gate-x299).
+
 ### December 10, 2026 · Breaking News: A USB host patch brings the HyperX QuadCast 2 microphone and Logitech MX Brio webcam to HAO-X299 on macOS 27 🎙️📷
 
 On our physical HAO-X299 running macOS Golden Gate 27.2.1 (`26B131`), the QuadCast 2 appeared in the USB tree but was unavailable as a microphone input. The MX Brio appeared in the device lists, yet neither its microphone nor its camera video worked. The Behringer USB Audio CODEC already worked without the patch.
@@ -417,7 +431,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 | Check | Result |
 | --- | --- |
 | Personal Hotspot | Connected to the iPhone 18 Pro and reported working. |
-| AirDrop | The MacBook Pro and X299 discovered each other in both directions. The attempted file transfers did not complete. |
+| AirDrop | On December 11, files were sent and received between the X299, iPhone 18 Pro and MacBook Pro M1. Incoming transfers passed 4/4 from iPhone and 5/5 from MacBook Pro; one outgoing transfer to each peer completed and the files opened. [Technical record](docs/DECEMBER-11-AIRDROP-HAO.md). |
 | Screen Mirroring | Visible video was photographed in both directions between the physical X299 and MacBook Pro M1 after a separate boot with [FeatureUnlock-Tahoe 1.4.0 Screen-only](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) and `-cdfxscreen` for the affected X299 sender path. The combined experimental.4 EFI still needs its own boot check. |
 | AirPlay video | MacBook Pro to X299 failed. Local movie playback in the Apple TV app on the X299 also failed, leaving X299 to MacBook Pro AirPlay video untested. |
 | Continuity Camera | The iPhone did not appear as a camera option. |

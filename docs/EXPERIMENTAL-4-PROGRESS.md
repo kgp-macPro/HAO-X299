@@ -190,3 +190,5 @@ MX Brio capture had not passed the earlier physical tests; [FaceTime video later
 video export, direct decode and AMD VA persistence after reboot also remain
 to be checked. These feature-level boundaries do not contradict the owner's
 report that the installed apps used day to day now run.
+
+**Later result, December 11:** [Two-way AirDrop now works](DECEMBER-11-AIRDROP-HAO.md) on the physical X299 in the tested transfers after two HAO runtime corrections. The earlier AirDrop statement above describes the experimental.4 release checkpoint, not the current physical installation. Continuity Camera remains open.
