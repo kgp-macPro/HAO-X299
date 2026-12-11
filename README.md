@@ -1,20 +1,90 @@
 # macOS 27 Golden Gate on Intel X299 with HAO
 
-**This project is built on HAO by lythka and the HAO contributors.** HAO provides the Golden Gate image assembly pipeline, the Intel boot and recovery workflow, the kernel-collection tools, the OpenCore patch binder and the runtime. This repository documents our X299 adaptation and the results of running it on physical hardware. [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
+Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS X299 Sage/10G with an Intel Core i9-7980XE and Radeon VII. The current physical build supports AirDrop file transfers, AirPlay video and audio, and Screen Mirroring in both directions between the X299 and MacBook Pro M1, as well as Handoff and Apple Watch Unlock. AirDrop transfers with an iPhone 18 Pro also work in both directions. Finder, Dock, Broadcom Wi-Fi, 10GbE Ethernet, Titan Ridge Thunderbolt storage and optical onboard audio work. The tested results, fixes and remaining limitations are documented below.
 
-Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X299 Sage/10G in Intel Tahoe Recovery under QEMU/HVF. The resulting image reached the desktop on a dedicated Samsung 970 PRO with an Intel Core i9-7980XE and a Radeon VII. Finder, Dock, Control Center and the installed apps used day to day are now usable on the physical X299; Games/`gamed` remains limited. This remains an experimental build for this specific hardware configuration. [Complete physical progress since experimental.3 and the experimental.4 release boundary](docs/EXPERIMENTAL-4-PROGRESS.md).
+**Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
-**New physical demonstration:** [Watch the 18:39 experimental.4 candidate preview, from boot to desktop](https://youtu.be/HFIE5bFnNLw). The video shows the physical machine. The [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4) publishes its credential-free EFI candidate and documentation; a complete System/Data installation package is still in progress.
+[What we added](#what-we-added-for-x299) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
 
-**December 7 shader stability update:** On our Radeon VII X299, leave out Liberator Beta 8's separate RenderBox shader patch for now. It did not fix flicker and caused system-wide lag in Internet use, System Settings and other UI; WindowServer also crashed overnight. Restoring the original shader library while keeping the Maps and widget fixes immediately restored responsiveness. A WindowServer conflict is possible, but the crash mechanism is unproven. The experimental.4 EFI contains no shader binary. [A/B details](docs/EXPERIMENTAL-4-PROGRESS.md#shader-stability-ab-on-december-7).
+**Release boundary:** The current physical installation has advanced beyond the published [experimental.4 EFI candidate](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4). That exact EFI archive has passed static checks but has not had a physical regression boot; the later AirDrop and Apple Watch patches are public source, not a complete System/Data installation package.
 
-**Already on experimental.3?** Read [Moving from experimental.3 toward experimental.4](docs/UPGRADING-EXPERIMENTAL-3-TO-4.md) before changing an existing disk. There is no supported in-place merge command yet; the .4 EFI candidate is for the documented X299 hardware, not a drop-in EFI for other machines.
-
-**Graphics support beyond this X299:** The new public [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks) repository collects our Radeon VII helper source and tested binaries, plus clearly labelled porting briefs for other discrete AMD cards. It gives contributors one place to submit a reproducible HAO graphics adaptation and a hardware report by PR. The other card families have **no HAO Golden Gate result yet**, and the separate repository does not supply a universal EFI or Apple graphics drivers. [Purpose, scope and contribution path](docs/GRAPHICS-STACKS.md).
+**Before testing:** Read the [upgrade boundaries](docs/UPGRADING-EXPERIMENTAL-3-TO-4.md) before changing a disk. There is no supported in-place merge from experimental.3, and the .4 EFI is not a drop-in configuration for other machines. The separate Liberator Beta 8 shader variant caused lag and an overnight WindowServer crash in our physical A/B test and is excluded from the experimental.4 EFI; see the [stability record](docs/EXPERIMENTAL-4-PROGRESS.md#shader-stability-ab-on-december-7). Other GPUs in [HAO Graphics Stacks](docs/GRAPHICS-STACKS.md) are porting candidates without a HAO Golden Gate hardware result.
 
 [![About This Hack on the physical X299 displays Golden Gate 27.2.1 and Radeon VII Metal 3](screenshots/images/physical-x299/about-this-hack-metal-3.png)](screenshots/images/physical-x299/about-this-hack-metal-3.png)
 
 *Physical X299 desktop with About This Hack (Glass), Radeon VII and Metal 3.*
+
+## What we added for X299
+
+Our starting point is [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) by lythka and the HAO contributors. HAO supplies the macOS 27 assembly pipeline, Intel boot/recovery workflow, kernel-collection and OpenCore patch binding, and translation runtime. We adapted that foundation to the ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII and Golden Gate 27.2.1 (`26B131`). The build ran in Intel Tahoe Recovery under QEMU/HVF on the X299 itself and booted a dedicated Samsung 970 PRO. The pinned source revisions are [HAO Patcher `b3367205`](https://github.com/lythka/hao-patcher/commit/b3367205d7244fb4289a186cb487fea3f3a40235) and [HAO Runtime `5a7d3fc4`](https://github.com/lythka/hao-runtime/commit/5a7d3fc49758f1555042a5a6f0fb6523a56b124b).
+
+- **Board build and boot path:** We added the [X299 target and assembly recipe](patches/0001-hao-patcher-x299-local.patch), input locks and checked reference [EFI staging](efi/README.md). We selected and verified the Tahoe Vega 20 donor set, diagnosed the staged-kext ownership failure in `kmutil`, handled paths containing spaces and `TMPDIR`, and added a numeric Mach-O subtype fallback for CoreWiFi/IO80211 inspection. Final OpenCore patches must be generated against each build's own BootKC. The initial assembly used locally compiled HAO runtime inputs after the packaged runtime asset returned HTTP 404; its initial limitations are recorded in the [build guide](docs/BUILD.md). Subsequent targeted additions, including Control Center's matching interface and thunk files, are documented in the [physical progress record](docs/EXPERIMENTAL-4-PROGRESS.md).
+- **Radeon VII and desktop:** We verified Metal render/compute readback against CPU reference values, then added build-specific MPSGraph allocation compatibility, an OpenGL subtype adjustment and an AMD OpenCL compiler overlay. We adapted StefanAlMare's Finder/IconServices, Dock, Option-key and Foundation desktop work, developed a Radeon VII RenderBox adapter and repaired the affected per-user icon caches. Later guarded HAO/RenderBox work brought Control Center, Weather, Freeform, Maps, widgets and dynamic Dock icons into the observed physical tests. We also [ported Stefan's compressed APFS hardlink fix](patches/0002-hao-livepatch-compressed-hardlinks.patch) into HAO's live-patch tool and verified an interrupted patch with rollback.
+- **Devices and Continuity:** We diagnosed and published a build-specific [IOUSBHostFamily method-count patch](docs/DECEMBER-10-USB-HOST-BUFFER.md) that enabled the HyperX QuadCast 2 microphone and Logitech MX Brio microphone/camera. Two separate [HAO runtime ABI corrections](patches/0003-hao-runtime-airdrop-26B131.patch) restored Finder Share and outgoing AirDrop; incoming and outgoing transfers then completed with the iPhone 18 Pro and MacBook Pro M1. The corrected runtime also enabled two-way AirPlay movie playback with picture and sound in our tests. A third, narrowly scoped [HAO identity-library correction](patches/0004-hao-applekeystore-selector57-26B131.patch) resolved the AppleKeyStore selector-57 scalar-count mismatch, and one real Apple Watch unlock succeeded. Screen Mirroring in both directions used a separately tested [FeatureUnlock-Tahoe Screen configuration](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0). These are build- and hardware-specific results, not universal macOS 27 patches.
+- **Other physical integrations:** We qualified laobamac's [SimpleBCM](https://github.com/laobamac/SimpleBCM) for our Broadcom Wi-Fi card and [SimpleHDA](https://github.com/laobamac/SimpleHDA) for onboard optical audio, [IntelLucy](https://github.com/Mieze/IntelLucy) for the two X550 Ethernet ports, and the Titan Ridge Thunderbolt path. For my licensed Paragon extFS/NTFS drivers, we documented the [filesystem settings](docs/DECEMBER-9-FILESYSTEMS.md) and built a guarded Intel AuxKC; the later extFS 15.0.75 update restored the Ubuntu mount. These upstream and third-party components remain credited to their authors.
+
+**What is public:** This repository contains the X299 build patch, APFS hardlink patch, build instructions, diagnostic tools, redacted evidence and a credential-free EFI template. The [experimental.4 pre-release](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4) contains a statically checked combined EFI candidate; that exact archive has not had a physical regression boot. The later AirDrop and Apple Watch source patches are published for review. The Apple Watch patch applies **after** the AirDrop patch on the matching adapted HAO source, not to an untouched upstream checkout. These patches are **not** a ready-to-install System/Data package; the complete installation package is still in preparation. Obtain Apple and licensed third-party inputs locally, use your own SMBIOS values, bind patches to your own BootKC, and use only a dedicated test disk for the documented installation workflow. See [source and component provenance](docs/PROVENANCE.md).
+
+HAO maintainers and other contributors are welcome to review and adapt the applicable source changes. The first upstream review candidates include the staging fix for paths with spaces, the Mach-O slice inspection fallback and a staged-kext ownership check before linking.
+
+## Hardware summary
+
+| Component | Physical X299 configuration |
+| --- | --- |
+| Motherboard | ASUS WS X299 Sage/10G |
+| CPU | Intel Core i9-7980XE, 18 cores / 36 threads |
+| Memory | 128 GB Corsair DDR4-3200, 8 × 16 GB (`CMD128GX4M8B3200C16`) |
+| GPU | AMD Radeon VII, 16 GB VRAM |
+| Display | LG 5K2K HDR UltraWide, 5120 × 2160 at 60 Hz via DisplayPort |
+| System disk | Dedicated Samsung 970 PRO NVMe SSD |
+| Ethernet | Dual Intel X550-AT2 10GbE ports with IntelLucy |
+| Wi-Fi | Broadcom BCM943602CDP with SimpleBCM |
+| Bluetooth peripherals | Apple Magic Keyboard and Magic Mouse, both connected |
+| Thunderbolt | Intel JHL7540 Titan Ridge Thunderbolt 3 controller; LaCie Rugged tested through a TB2-to-TB3 adapter |
+| Audio | Realtek ALC S1220A with SimpleHDA; optical S/PDIF playback verified on Edifier 361S speakers |
+| USB devices | HyperX QuadCast 2 microphone and Logitech MX Brio camera/microphone |
+| Network printer and scanner | Samsung ProXpress C2680FX; IPP printing, VueScan network scanning and iPhone printing through macOS Printer Sharing with AirPrint Bridge |
+| Continuity test devices | MacBook Pro M1 and iPhone 18 Pro |
+
+The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile on Darwin 27.2.0 x86_64; its BootKC patches must be regenerated for each new build. The [System Information gallery](screenshots/README.md#december-3-system-information-and-titan-ridge) includes the memory-slot, display, networking, audio and Thunderbolt evidence. The list above describes **this machine**; tested functions and limits follow.
+
+## Physical hardware results
+
+*Updated December 11, 2026. Results below refer to the physical X299 installation, not an unbooted release candidate.*
+
+- **Display and GPU:** Radeon VII drives the LG HDR 5K display. System Settings reported 5120 × 2160 at 60 Hz with HDR enabled. The Vega 20 accelerator is present; About This Hack reports Metal 3. Accelerated OpenGL contexts and OpenCL kernel execution were also verified.
+- **Metal:** A physical Radeon VII probe matched the CPU reference for all 256 rendered RGBA pixels and all 64 compute words. Geekbench 7 Metal/OpenCL and Cinebench 2024.1 Redshift completed on this X299. [Benchmark record](#november-26-2026--radeon-vii-benchmarks-and-final-cut-pro) · [readback excerpt](evidence/physical-x299-metal-readback.txt).
+- **Video codecs:** With the AMD VA correction, VideoToolbox hardware-encoded one 1280 × 720 frame in H.264 and one in HEVC. VideoProc reports both codecs available. Longer exports, direct hardware decoding and persistence after reboot have not yet been verified. [Codec test](docs/DECEMBER-6-VIDEO-CODEC.md).
+- **Ethernet:** IntelLucy drives both onboard Intel X550-AT2 ports. The connected `en0` negotiated 10GBASE-T and completed an HTTPS request with TLS verification.
+- **Wi-Fi:** The BCM943602CDP binds to `AirPort_BrcmNIC` as `en5` with SimpleBCM and AppleVTD active. WPA3-Personal and an interface-bound HTTPS request passed independently of Ethernet on 5 GHz, channel 44, 80 MHz. The DEBUG profile is bound to the matching `26B131` BootKC.
+- **Bluetooth and power:** Magic Keyboard and Magic Mouse appeared connected. Sleep and wake worked in the physical test.
+- **Thunderbolt:** The Intel JHL7540 Titan Ridge controller detected a LaCie Rugged drive via a TB2-to-TB3 adapter at 10 Gb/s. Its APFS volume mounted after cold boot, warm restart and hotplug. Sustained throughput has not been measured.
+- **FileVault:** FileVault was off; APFS reported System and Data as unencrypted, with no encryption migration in progress. [Physical FileVault record](evidence/physical-x299-filevault.json).
+- **Audio:** SimpleHDA/AppleHDA provide the onboard Realtek ALC S1220A. Optical S/PDIF playback on Edifier 361S speakers passed at 44.1 kHz, two channels. Internal Speakers, two Line Out entries and LG display audio appeared as outputs; analog and display playback remain unverified. The Behringer USB Audio CODEC worked in the observed Golden Gate test. [Exact kext configuration](efi/README.md).
+- **USB microphone and camera:** After the build-specific IOUSBHostFamily buffer-count patch, the HyperX QuadCast 2 and Logitech MX Brio microphones worked. The MX Brio showed live FaceTime video, and QuickTime recorded a short video. [USB host report](docs/DECEMBER-10-USB-HOST-BUFFER.md).
+- **Network printing and scanning:** The Samsung ProXpress C2680FX is connected over IPP using macOS's Generic PostScript driver. VueScan 9.8.60.06 completed a two-page PDF scan through its duplex document feeder. Printing from an iPhone running iOS 27 worked through macOS Printer Sharing and sapireli's AirPrint Bridge; this is not a claim of native AirPrint support in the printer. [Test evidence and screenshots](screenshots/README.md#december-10-a-day-at-the-office).
+- **Filesystems:** APFS, ExFAT, FAT16, FAT32 and HFS+ volumes mounted in the observed tests. Paragon extFS and NTFS supplied the Ubuntu extFS 4 and Windows NTFS mounts; small file copies passed in both directions. The updated extFS 15.0.75 AuxKC restored the Ubuntu mount after the Paragon update. [Filesystem record](docs/DECEMBER-9-FILESYSTEMS.md).
+- **Boot and sleep/wake:** The owner reports 100% successful boots and 100% successful sleep/wake in recent tests. Earlier black-screen boots and their diagnostics remain in the [historical record](docs/FIRST-BOOT.md); this recent result is not a long-term reliability claim.
+
+[Hardware screenshot gallery](screenshots/README.md) · [Physical progress and release boundary](docs/EXPERIMENTAL-4-PROGRESS.md)
+
+## Continuity and remaining issues
+
+*Updated December 11, 2026.*
+
+- **Handoff:** Handoff works between the iPhone, MacBook Pro M1 and X299. When compatible apps are in use on the iPhone or MacBook Pro, their Handoff icons appear in the X299 Dock.
+- **AirDrop:** Sending and receiving work on this physical X299. Incoming files arrived and opened in 4/4 iPhone → X299 and 5/5 MacBook Pro M1 → X299 tests. X299 → iPhone and X299 → MacBook Pro also completed; the files arrived and opened on both recipients. Two HAO runtime ABI corrections restored Finder Share and outgoing transfer. [Technical report and screenshots](docs/DECEMBER-11-AIRDROP-HAO.md).
+- **AirPlay video and audio:** Movie playback worked with picture and sound at the receiver in both directions between the X299 and MacBook Pro M1. These tests used the corrected HAO runtime, with no separate AirPlay patch. [Two-way test record and photos](docs/DECEMBER-11-TWO-WAY-AIRPLAY.md).
+- **Screen Mirroring:** Visible video was demonstrated in both directions between the X299 and MacBook Pro M1. The affected X299 → MacBook Pro sender path used the separately tested FeatureUnlock-Tahoe 1.4.0 Screen-only configuration with `-cdfxscreen`; the reverse direction had already shown video. The combined experimental.4 EFI still needs its own boot check.
+- **Personal Hotspot:** The physical X299 connected to the iPhone 18 Pro hotspot and it worked in the observed test.
+- **Apple Watch Unlock:** After the first password login following reboot, a paired, unlocked Watch unlocked the physical X299. The Watch displayed “Mac Pro – Mit dieser Apple Watch entsperrt.” A third, narrowly scoped HAO ABI correction translated the legacy AppleKeyStore selector-57 scalar count from two to one. One physical unlock is confirmed; repeated reliability tests remain open. [Fix, test boundary and photo](docs/DECEMBER-11-APPLE-WATCH-UNLOCK.md).
+- **Continuity Camera:** The iPhone has not appeared as a camera option on the X299. This remains open.
+- **Liquid Glass:** The intermittent flicker is now greatly reduced, but remains most noticeable in Spotlight and the AppleMonitorCenter menu panel. The underlying live WindowServer cause has not been isolated. The separate Liberator Beta 8 shader variant was a negative physical test and is not included in the documented successful snapshot.
+- **Apps and desktop features:** Weather works. Freeform passed a physical board launch and a one-minute regression test, and the owner reports regular use; long-term stability of its experimental HAO fix remains to be qualified. All widgets available under “Widgets” rendered and worked in the observed gallery and desktop tests. Dynamic Dock icons, including Calendar's current date and Clock's live hands, worked. Games/`gamed` remains limited. Local Apple TV movie playback failed in an earlier test and has not been separately retested; the successful two-way AirPlay movie tests above are a different workflow.
+
+**Remaining validation:** Repeat Apple Watch Unlock over more lock/wake cycles; test Continuity Camera; isolate the remaining Liquid Glass flicker and Games issue; directly test hardware video decoding and longer exports; qualify display startup, System Information and About This Mac across further boots; boot-check the combined experimental.4 EFI and its packaged sensor binary. The exact current physical System/Data installation is beyond that pre-release.
+
+The dated entries below preserve their results and limits as recorded at the time. Use the summaries above for the current cumulative status.
 
 ## Breaking News
 
@@ -402,76 +472,6 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 </details>
 
 [All screenshots and test details](screenshots/README.md#november-25-hardware-follow-up) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
-
-## What comes from HAO and what we added
-
-The tested upstream pins are HAO Patcher [`b3367205`](https://github.com/lythka/hao-patcher/commit/b3367205d7244fb4289a186cb487fea3f3a40235) and HAO Runtime [`5a7d3fc4`](https://github.com/lythka/hao-runtime/commit/5a7d3fc49758f1555042a5a6f0fb6523a56b124b). HAO supplies the assembly stages, input and donor mechanisms, runtime and compatibility shim sources, and BootKC-dependent patch generation. The X299 build runs those components with a local recipe, an Intel-built runtime payload and board-specific inputs.
-
-| X299 contribution | What we implemented or verified |
-| --- | --- |
-| X299 target and OpenCore integration | Added the X299 target, assembly recipe, patch set and profile for `26B131` with Tahoe `25G342` donors. Added a checked `x299_reference` EFI source for the board’s `MacPro7,1` configuration and a staging path that records the EFI inputs. HAO’s binder generates the final patches against the BootKC from each build. |
-| Intel build and kext linking | Ran the complete HAO assembly in Intel Tahoe Recovery on the X299. Isolated the kernel-only link to the staged kext files’ ownership. Added a diagnostic probe for that condition and verified that correcting the files to `root:wheel` allowed Tahoe’s `kmutil` to link both collections. |
-| Build-tool fixes | Updated staging to handle paths with spaces and respect `TMPDIR`. Added a fallback for CoreWiFi and IO80211 inspection when the Intel host tools cannot name an ARM Mach-O subtype in `26B131`. It selects the slice by numeric CPU type and subtype. WLAN device support is a separate issue. |
-| Local HAO runtime inputs | Built and recorded the payload and shim variants from pinned HAO sources after the packaged runtime asset returned HTTP 404 during the build. The tested variant lacks the external interface units, prebuilt ABI thunks and Swift async provider. |
-| Radeon VII support and evidence | Selected the Tahoe Vega 20 kexts and Radeon Metal plug-in, verified seven Vega 20 providers in the collections, and built a Metal readback test. The latest follow-up adds the build-specific MPSGraph allocation fix, the OpenGL subtype adjustment and the AMD OpenCL compiler overlay. |
-| Boot and installation verification | Diagnosed APFS discovery and AVX2 Cryptex startup on the test image. The working candidate used the Tahoe APFS EFI driver and HAO’s AVX2 option. Verified VM setup, FileVault status, and readback of the image deployed to the 970 PRO. |
-| Desktop recovery | Adapted StefanAlMare's four desktop modules to the X299. Built and verified the X299-specific RenderBox adapter and traced the stale IconServices and Dock cache entries in the main hardware account. The isolated adapter comparison passed 14 pixel readbacks across seven apps. |
-| APFS live patching | Ported StefanAlMare's fix for compressed APFS hardlinks into the local HAO live-patch tool. Tested that peer links retain their contents and inode on a disposable APFS volume, including an interrupted patch with rollback. |
-| Audio and wireless compatibility | Validated laobamac's SimpleHDA and SimpleBCM on physical X299 hardware. SimpleBCM is an upstream driver. The reported Wi-Fi result applies to the specific build-bound test configuration described below. |
-
-### Contributions back to HAO
-
-HAO maintainers are welcome to review, adapt or incorporate these changes. The first candidates for upstream review are the staging fixes for paths with spaces, the Mach-O slice inspection fallback, and a staged-kext ownership check before linking. The X299 EFI, Vega 20 donor selection and Radeon VII readback are available as a tested hardware case.
-
-## Physical hardware results
-
-| Check | Result |
-| --- | --- |
-| Boot and desktop | Golden Gate `26B131`, Darwin `27.2.0 x86_64`, boots on the 970 PRO with OpenCore 1.0.5 and `MacPro7,1`. The November 26 benchmark snapshot is XID 219510. Finder, Dock and app icons are usable. Earlier starts intermittently reached a black screen. |
-| Radeon VII | Physical output to the LG HDR 5K display. We verified accelerated OpenGL contexts, OpenCL kernel execution, and Metal render and compute readbacks. Geekbench 7 Metal and OpenCL and Cinebench 2024.1 Redshift all completed. [Benchmarks](#november-26-2026--radeon-vii-benchmarks-and-final-cut-pro) |
-| Hardware video encoding | With the privately recovered AMD VA module on the Data volume, VideoToolbox hardware-encoded one 1280 × 720 frame each in H.264 and HEVC on the physical Radeon VII. VideoProc reports both codecs available. Longer exports, direct decoding and reboot persistence remain untested. [December 6 technical record](docs/DECEMBER-6-VIDEO-CODEC.md) |
-| Ethernet | [IntelLucy](https://github.com/Mieze/IntelLucy) by Mieze (Laura Müller) drives both onboard Intel X550-AT2 ports. The connected `en0` port reported 10GBASE-T and completed an HTTPS request with successful TLS verification. |
-| Thunderbolt | System Information reports the Intel JHL7540 Titan Ridge controller and a LaCie Rugged drive connected through a TB2-to-TB3 adapter at 10 Gb/s. Its APFS volume is mounted; the owner confirmed operation after cold boot, warm restart and hotplugging. Sustained transfer has not yet been measured. |
-| Bluetooth | Magic Keyboard and Magic Mouse showed as connected in Bluetooth settings. |
-| Audio | SimpleHDA 1.0.2, Lilu 1.7.2, AppleALC 1.9.8, HDEF input layout 2 and `shda-lang=en`. AppleHDA drove the Realtek ALC S1220A (`10ec:1168`). Optical S/PDIF playback passed at 44.1 kHz with two channels. Internal Speakers and two Line Out entries were listed, and analog playback remains untested. USB Audio and LG display audio via HDAU were also listed. |
-| Sleep and wake | Sleep and wake worked in the physical X299 test. |
-| FileVault | The post-setup desktop run reported FileVault off. APFS reported no encryption or migration on System or Data. |
-| Wi-Fi | BCM943602CDP (`14e4:43ba`) bound to `AirPort_BrcmNIC` as `en5` with AppleVTD active. The X299 DEBUG profile depends on the matching `26B131` BootKC. WPA3-Personal and interface-bound HTTPS passed on 802.11ac, 5 GHz, channel 44 at 80 MHz. |
-
-```text
-PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU expectations
-```
-
-[Hardware screenshot gallery](screenshots/README.md) · [Metal readback excerpt](evidence/physical-x299-metal-readback.txt) · [Physical FileVault record](evidence/physical-x299-filevault.json)
-
-### Continuity results
-
-| Check | Result |
-| --- | --- |
-| Personal Hotspot | Connected to the iPhone 18 Pro and reported working. |
-| AirDrop | On December 11, files were sent and received between the X299, iPhone 18 Pro and MacBook Pro M1. Incoming transfers passed 4/4 from iPhone and 5/5 from MacBook Pro; one outgoing transfer to each peer completed and the files opened. [Technical record](docs/DECEMBER-11-AIRDROP-HAO.md). |
-| Screen Mirroring | Visible video was photographed in both directions between the physical X299 and MacBook Pro M1 after a separate boot with [FeatureUnlock-Tahoe 1.4.0 Screen-only](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) and `-cdfxscreen` for the affected X299 sender path. The combined experimental.4 EFI still needs its own boot check. |
-| AirPlay video and audio | On December 11, movie playback sent between the X299 and MacBook Pro M1 worked in both directions, with picture and sound at each receiver in the observed tests. [Two-way test record](docs/DECEMBER-11-TWO-WAY-AIRPLAY.md). |
-| Apple Watch Unlock | A paired Watch unlocked the physical X299 after the first password login following reboot on December 11. One real unlock is confirmed; repeated reliability tests remain open. [Diagnosis and fix](docs/DECEMBER-11-APPLE-WATCH-UNLOCK.md). |
-| Continuity Camera | The iPhone did not appear as a camera option. |
-
-### Known issues
-
-- **Combined experimental.4 EFI.** The individual FeatureUnlock 1.4.0 Screen test worked, but its combination with the packaged SMCRadeonSensors-RadeonVII 2.5.2 binary remains to be boot-tested on the physical X299.
-- **Liquid Glass artifacts** remain in Spotlight and the AppleMonitorCenter menu panel. The live WindowServer cause remains under investigation.
-- **Games/`gamed`** still has intermittent loading or connection problems. A TCP PRR mitigation is installed, but no Games fix has been proved.
-- **Boot reliability** still needs repeated cold-boot and restart validation. Earlier black screens included a Radeon VRAM self-test failure and, in a separate run, a `kernelmanagerd` crash after Vega 20 initialization.
-- **Hardware video decoding** remains unverified by a direct sample test. After the AMD VA correction, VideoProc reports H.264 and HEVC hardware decoders available; an earlier Hackintool VDA failure has not yet been retested.
-
-### Next work for HAO-X299
-
-1. Fix the Liquid Glass artifacts by isolating the first incorrect WindowServer render pass. The standalone AppKit probe reproduced the flicker in `glassBackground`. A private render target stabilized that probe, and the live Metal System Trace captured pass and surface metadata. A comparable live pixel readback remains open.
-2. Qualify repeatable display startup.
-3. Qualify the combined experimental.4 EFI with FeatureUnlock 1.4.0, SMCRadeonSensors-RadeonVII 2.5.2 and the inherited SimpleHDA/SimpleBCM/VirtualSMC plug-ins; retain the physically tested Screen Mirroring result.
-4. Check that native System Information and About This Mac remain reliable across later boots, preserving XID 344135 and XID 219510 as fallbacks.
-5. Test H.264/HEVC hardware decoding with local playback, a longer hardware export, and persistence of the AMD VA correction after a reboot.
-
-SimpleBCM driver development stays upstream. HAO-X299 documents the tested hardware and configuration.
 
 ## How the image was built
 
