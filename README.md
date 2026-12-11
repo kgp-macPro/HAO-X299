@@ -18,6 +18,16 @@ Using HAO, we built macOS 27.2.1 Golden Gate (`26B131`) entirely on an ASUS WS X
 
 ## Breaking News
 
+### December 11, 2026 · Breakthrough: two-way AirPlay video and audio on HAO-X299 📺
+
+**AirPlay movie playback now works in both directions between our physical Golden Gate X299 and a MacBook Pro M1.** The owner confirmed picture and sound on the MacBook Pro when the X299 sent the movie, and picture and sound on the X299 when the MacBook Pro sent it. The second photo shows the MacBook Pro player reporting “This video is playing on ‘Mac Pro’.”
+
+| X299 → MacBook Pro | MacBook Pro → X299 |
+| --- | --- |
+| <a href="screenshots/images/december-11-airplay/x299-to-macbook-pro.jpg"><img src="screenshots/images/december-11-airplay/x299-to-macbook-pro.jpg" alt="AirPlay video from the physical Golden Gate X299 playing on the MacBook Pro M1" width="390"></a> | <a href="screenshots/images/december-11-airplay/macbook-pro-to-x299.jpg"><img src="screenshots/images/december-11-airplay/macbook-pro-to-x299.jpg" alt="AirPlay video from the MacBook Pro M1 playing on the physical Golden Gate X299 display" width="390"></a> |
+
+This result followed the two [HAO runtime ABI corrections](docs/DECEMBER-11-AIRDROP-HAO.md) below. The same corrected library is installed; there is no separate AirPlay patch in this record. The tests do not distinguish which of the two corrections AirPlay needed. [Two-way test record and limits](docs/DECEMBER-11-TWO-WAY-AIRPLAY.md) · [full-size photos](screenshots/README.md#december-11-airplay-video-and-audio-in-both-directions).
+
 ### December 11, 2026 · Breakthrough: AirDrop sends and receives on physical HAO-X299 🎉
 
 **AirDrop now works in both directions on our physical X299 running macOS Golden Gate 27.2.1 (`26B131`).** The X299 sent files to an iPhone 18 Pro and a MacBook Pro M1; both arrived and opened. Incoming transfers were verified four times from the iPhone and five times from the MacBook Pro. The send window shows **Sent** for both recipients below.
@@ -433,7 +443,7 @@ PASS Radeon VII PCI 1002:66af: 256 RGBA pixels and 64 compute words matched CPU 
 | Personal Hotspot | Connected to the iPhone 18 Pro and reported working. |
 | AirDrop | On December 11, files were sent and received between the X299, iPhone 18 Pro and MacBook Pro M1. Incoming transfers passed 4/4 from iPhone and 5/5 from MacBook Pro; one outgoing transfer to each peer completed and the files opened. [Technical record](docs/DECEMBER-11-AIRDROP-HAO.md). |
 | Screen Mirroring | Visible video was photographed in both directions between the physical X299 and MacBook Pro M1 after a separate boot with [FeatureUnlock-Tahoe 1.4.0 Screen-only](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) and `-cdfxscreen` for the affected X299 sender path. The combined experimental.4 EFI still needs its own boot check. |
-| AirPlay video | MacBook Pro to X299 failed. Local movie playback in the Apple TV app on the X299 also failed, leaving X299 to MacBook Pro AirPlay video untested. |
+| AirPlay video and audio | On December 11, movie playback sent between the X299 and MacBook Pro M1 worked in both directions, with picture and sound at each receiver in the observed tests. [Two-way test record](docs/DECEMBER-11-TWO-WAY-AIRPLAY.md). |
 | Continuity Camera | The iPhone did not appear as a camera option. |
 
 ### Known issues

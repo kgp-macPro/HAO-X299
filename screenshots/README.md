@@ -2,6 +2,14 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 11 AirPlay video and audio in both directions
+
+These two photos document video playback between the physical Golden Gate X299 and a MacBook Pro M1. The owner confirmed sound at the receiver in both directions. The photos show video; they do not themselves prove the audio observation. The public JPEG copies preserve the compressed image scans while removing EXIF/XMP metadata, including GPS coordinates. [SHA-256 checksums](images/december-11-airplay/SHA256SUMS) · [Test record and limits](../docs/DECEMBER-11-TWO-WAY-AIRPLAY.md).
+
+| X299 → MacBook Pro M1 | MacBook Pro M1 → X299 |
+| --- | --- |
+| <a href="images/december-11-airplay/x299-to-macbook-pro.jpg"><img src="images/december-11-airplay/x299-to-macbook-pro.jpg" alt="AirPlay movie from X299 playing on the MacBook Pro" width="390"></a> | <a href="images/december-11-airplay/macbook-pro-to-x299.jpg"><img src="images/december-11-airplay/macbook-pro-to-x299.jpg" alt="AirPlay movie from MacBook Pro playing on the X299 display" width="390"></a> |
+
 ## December 11 two-way AirDrop on physical Golden Gate X299
 
 These are byte-for-byte copies of the owner's three screenshots, approved for publication. The [technical report](../docs/DECEMBER-11-AIRDROP-HAO.md) identifies the two HAO runtime corrections and the exact physical test scope. The X299 send shown below completed to both recipients; the owner confirmed that the files arrived and opened on the iPhone and MacBook Pro. Before this correction, incoming AirDrop had already passed four times from the iPhone and five times from the MacBook Pro.
