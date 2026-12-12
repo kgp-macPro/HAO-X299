@@ -1,5 +1,7 @@
 # macOS 27 Golden Gate on Intel X299 with HAO
 
+**A Golden Build for Golden Gate — now we just need to figure out how to reach macOS 27.3 without losing it. 😉**
+
 Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS X299 Sage/10G with an Intel Core i9-7980XE and Radeon VII. The current physical build supports AirDrop file transfers, AirPlay video and audio, and Screen Mirroring in both directions between the X299 and MacBook Pro M1, as well as Handoff, Apple Watch Unlock and wireless Continuity Camera video from an iPhone 18 Pro in QuickTime and FaceTime. AirDrop transfers with the iPhone also work in both directions. Finder, Dock, Broadcom Wi-Fi, 10GbE Ethernet, Ethernet-to-Wi-Fi Internet Sharing, Titan Ridge Thunderbolt storage and optical onboard audio work in the documented tests. The tested results, fixes and remaining limitations are documented below.
 
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
@@ -106,8 +108,6 @@ The initial agent trace said **“Continuity Camera is disabled on the host side
 | <a href="screenshots/images/december-12-continuity-camera/facetime-wireless-live-video.png"><img src="screenshots/images/december-12-continuity-camera/facetime-wireless-live-video.png" alt="FaceTime displaying the iPhone camera live view without USB" width="390"></a> | <a href="screenshots/images/december-12-continuity-camera/facetime-wireless-camera-selected.png"><img src="screenshots/images/december-12-continuity-camera/facetime-wireless-camera-selected.png" alt="FaceTime Video menu showing iPhone 18 Pro Camera selected" width="250"></a> |
 
 With this result, **the core X299 Golden Gate system integration is working in our documented physical tests**. Mission gorgeously accomplished. A small set of targeted fixes and longer validation remain, including the residual Liquid Glass flicker and Games limitation. The iPhone microphone was offered but not separately recorded, and persistence after reboot is still open. [Full-size image gallery and checksums](screenshots/README.md#december-12-wireless-continuity-camera-in-quicktime-and-facetime) · [exact test and rollback](docs/DECEMBER-12-CONTINUITY-CAMERA.md).
-
-**A Golden Build for Golden Gate — now we just need to figure out how to reach macOS 27.3 without losing it. 😉**
 
 ### December 12, 2026 · Breakthrough: X299 shares Ethernet Internet over Wi-Fi to an iPhone 📶
 
