@@ -2,6 +2,23 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 12 Ethernet-to-Wi-Fi Internet Sharing
+
+The owner approved all four screenshots for publication. They document macOS Internet Sharing from `Ethernet 1` to **Wi-Fi only**, the “Mac Pro” WPA2-Personal network, the iPhone 18 Pro joining it, and Safari loading the public GitHub repository. The owner confirmed cellular data was disabled during the Safari test; that condition is not visible in the screenshots. These are byte-for-byte PNG copies. The Wi-Fi password is obscured in the configuration image. [SHA-256 checksums](images/december-12-internet-sharing/SHA256SUMS) · [Configuration and test limits](../docs/DECEMBER-12-ETHERNET-WIFI-INTERNET-SHARING.md).
+
+<details>
+<summary>Open four Internet Sharing images</summary>
+
+| Wi-Fi Options: “Mac Pro”, WPA2-Personal | Sharing on: Ethernet 1 → Wi-Fi |
+| --- | --- |
+| <a href="images/december-12-internet-sharing/wifi-options-ssid.png"><img src="images/december-12-internet-sharing/wifi-options-ssid.png" alt="Wi-Fi Options for the Mac Pro Internet Sharing network" width="310"></a> | <a href="images/december-12-internet-sharing/ethernet-to-wifi-sharing-on.png"><img src="images/december-12-internet-sharing/ethernet-to-wifi-sharing-on.png" alt="Internet Sharing enabled from Ethernet 1 to Wi-Fi only" width="310"></a> |
+
+| iPhone joined “Mac Pro” | Safari loaded GitHub over the shared Wi-Fi |
+| --- | --- |
+| <a href="images/december-12-internet-sharing/iphone-joined-mac-pro.png"><img src="images/december-12-internet-sharing/iphone-joined-mac-pro.png" alt="iPhone Wi-Fi settings with Mac Pro joined" width="210"></a> | <a href="images/december-12-internet-sharing/iphone-safari-over-shared-wifi.png"><img src="images/december-12-internet-sharing/iphone-safari-over-shared-wifi.png" alt="iPhone Safari showing the HAO-X299 GitHub page" width="210"></a> |
+
+</details>
+
 ## December 11 Apple Watch Unlock on physical Golden Gate X299
 
 The owner's photo shows the paired Watch reporting “Mac Pro – Mit dieser Apple Watch entsperrt” after it unlocked the physical X299. The owner confirmed the unlock after the first password login following reboot. This documents one successful unlock, not long-term reliability. The public JPEG is upright in its pixels, independent of EXIF orientation, and has EXIF/XMP metadata removed. [SHA-256 checksum](images/december-11-apple-watch-unlock/SHA256SUMS) · [Exact HAO fix and test boundaries](../docs/DECEMBER-11-APPLE-WATCH-UNLOCK.md).
