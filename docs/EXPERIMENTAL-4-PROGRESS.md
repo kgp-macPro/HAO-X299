@@ -191,6 +191,8 @@ video export, direct decode and AMD VA persistence after reboot also remain
 to be checked. These feature-level boundaries do not contradict the owner's
 report that the installed apps used day to day now run.
 
-**Later result, December 11:** [Two-way AirDrop now works](DECEMBER-11-AIRDROP-HAO.md) on the physical X299 in the tested transfers after two HAO runtime corrections. The earlier AirDrop statement above describes the experimental.4 release checkpoint, not the current physical installation. Continuity Camera remains open.
+**Later result, December 11:** [Two-way AirDrop now works](DECEMBER-11-AIRDROP-HAO.md) on the physical X299 in the tested transfers after two HAO runtime corrections. The earlier AirDrop statement above describes the experimental.4 release checkpoint, not the current physical installation.
+
+**Further December 12 result:** [Wireless Continuity Camera live video now works in QuickTime and FaceTime](DECEMBER-12-CONTINUITY-CAMERA.md) on the physical X299 after enabling a disabled macOS host setting. This is a later result on the current installation, not a retroactive claim for the experimental.4 package.
 
 **Further December 11 result:** [AirPlay movie playback now works with picture and sound in both directions](DECEMBER-11-TWO-WAY-AIRPLAY.md) between the X299 and MacBook Pro M1 in the observed tests. The older failure above remains part of the release history; this is a later physical result on the corrected HAO runtime.

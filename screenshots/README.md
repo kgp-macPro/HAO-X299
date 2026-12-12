@@ -2,6 +2,20 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 12 wireless Continuity Camera in QuickTime and FaceTime
+
+The owner approved these four screenshots for publication. They are byte-for-byte copies of the original PNGs. The QuickTime images show the iPhone 18 Pro selected as a camera and supplying live video after USB was disconnected. The agent trace recorded `Wired:0` from 02:23:47 and continued receiving video frames at the 02:24:46 screenshot. The FaceTime images show the iPhone's live view and its camera selected without USB. The microphone appeared in the menus but was not separately recorded. [SHA-256 checksums](images/december-12-continuity-camera/SHA256SUMS) · [Exact host-setting correction and limits](../docs/DECEMBER-12-CONTINUITY-CAMERA.md).
+
+**Four test screenshots — click a preview to open the full-size image:**
+
+| QuickTime camera selection | QuickTime wireless live view |
+| --- | --- |
+| <a href="images/december-12-continuity-camera/quicktime-wireless-camera-selected.png"><img src="images/december-12-continuity-camera/quicktime-wireless-camera-selected.png" alt="QuickTime menu showing iPhone 18 Pro Camera selected after USB disconnect" width="310"></a> | <a href="images/december-12-continuity-camera/quicktime-wireless-live-video.png"><img src="images/december-12-continuity-camera/quicktime-wireless-live-video.png" alt="QuickTime displaying live iPhone camera video without USB" width="390"></a> |
+
+| FaceTime wireless live view | FaceTime camera selection |
+| --- | --- |
+| <a href="images/december-12-continuity-camera/facetime-wireless-live-video.png"><img src="images/december-12-continuity-camera/facetime-wireless-live-video.png" alt="FaceTime displaying the iPhone camera live view without USB" width="390"></a> | <a href="images/december-12-continuity-camera/facetime-wireless-camera-selected.png"><img src="images/december-12-continuity-camera/facetime-wireless-camera-selected.png" alt="FaceTime Video menu showing iPhone 18 Pro Camera selected" width="250"></a> |
+
 ## December 12 Ethernet-to-Wi-Fi Internet Sharing
 
 The owner approved all four screenshots for publication. They document macOS Internet Sharing from `Ethernet 1` to **Wi-Fi only**, the “Mac Pro” WPA2-Personal network, the iPhone 18 Pro joining it, and Safari loading the public GitHub repository. The owner confirmed cellular data was disabled during the Safari test; that condition is not visible in the screenshots. These are byte-for-byte PNG copies. The Wi-Fi password is obscured in the configuration image. [SHA-256 checksums](images/december-12-internet-sharing/SHA256SUMS) · [Configuration and test limits](../docs/DECEMBER-12-ETHERNET-WIFI-INTERNET-SHARING.md).
