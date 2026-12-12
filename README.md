@@ -71,7 +71,7 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 
 ## Continuity and remaining issues
 
-*Updated December 11, 2026.*
+*Updated December 12, 2026.*
 
 - **Handoff:** Handoff works between the iPhone, MacBook Pro M1 and X299. When compatible apps are in use on the iPhone or MacBook Pro, their Handoff icons appear in the X299 Dock.
 - **AirDrop:** Sending and receiving work on this physical X299. Incoming files arrived and opened in 4/4 iPhone → X299 and 5/5 MacBook Pro M1 → X299 tests. X299 → iPhone and X299 → MacBook Pro also completed; the files arrived and opened on both recipients. Two HAO runtime ABI corrections restored Finder Share and outgoing transfer. [Technical report and screenshots](docs/DECEMBER-11-AIRDROP-HAO.md).
