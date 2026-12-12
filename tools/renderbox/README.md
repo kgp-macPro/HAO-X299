@@ -29,3 +29,17 @@ build/desktop/renderbox-fallback
 ```
 
 The expected result is `mismatch=0/256 destination_copies=0`. Build `framebuffer-readback.m` with the same flags and encoder source to compare framebuffer input with the explicit texture path.
+
+## Later status items and widgets
+
+The `prepare.py` command above is the original **IconServices** profile. It is
+not the builder for the December 5 Wi-Fi/Bluetooth status images or the
+December 6 global-widget snapshot. Their
+[exact historical activation sources and helper hashes](profiles/README.md)
+are preserved here, including Weather ASTC and the later Maps exclusion. The
+[December 9 case-study builder](../filesystems/physical-x299-20261209/renderbox/build-local.sh)
+illustrates a later variant and requires adaptation to a matching local SDK;
+it was not the exact source build for the earlier snapshots. See the
+[status-item test](../../docs/DECEMBER-5-BREAKTHROUGH.md),
+[widget test](../../docs/DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md) and
+[fix/source index](../../docs/FIX-SOURCE-INDEX.md) for source and deployment limits.

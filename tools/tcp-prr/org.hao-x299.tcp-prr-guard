@@ -1,0 +1,22 @@
+#!/bin/zsh -f
+set -euo pipefail
+
+version=$(/usr/sbin/sysctl -n kern.osversion)
+release=$(/usr/sbin/sysctl -n kern.osrelease)
+if [[ "$version" != "26B131" || "$release" != "27.2.0" ]]; then
+  print "TCP PRR guard: kernel $version/$release is outside this fix; no change."
+  exit 0
+fi
+
+current=$(/usr/sbin/sysctl -n net.inet.tcp.prr)
+if [[ "$current" == 0 ]]; then
+  print 'TCP PRR guard: already disabled.'
+  exit 0
+fi
+if [[ "$current" != 1 ]]; then
+  print -u2 "TCP PRR guard: unexpected value $current; no change."
+  exit 1
+fi
+
+/usr/sbin/sysctl -w net.inet.tcp.prr=0
+[[ "$(/usr/sbin/sysctl -n net.inet.tcp.prr)" == 0 ]]

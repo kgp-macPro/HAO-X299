@@ -1,0 +1,179 @@
+diff --git a/README.X299.md b/README.X299.md
+new file mode 100644
+index 0000000..0d79987
+--- /dev/null
++++ b/README.X299.md
+@@ -0,0 +1,17 @@
++# SimpleBCM 1.2.1 DEBUG for HAO-X299 26B131
++
++This local test branch starts at laobamac/SimpleBCM v1.2.1, commit ced5aa3795023e2a5698ed2e70fd95536377995e. The standard build keeps the four upstream profiles. Setting SIMPLEBCM_X299_BOOTKC selects only the additional GoldenGateX299 profile for a separate Debug artifact. The entry point rejects another collection hash and a Release or package request in X299 mode.
++
++The inputs are the BootKC from the validated X299 26B131/27.2.0 image (SHA-256 cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d), IOSkywalkFamily A6EDB8DB-175B-3A49-8919-5769FCDB6BED and IO80211Family 4C2B4969-2B92-3646-9512-C1769BE0F9A4. The generator extracts actual table layouts from that input. It validates the native families, symbols, class sizes and slot layouts before emitting link data. The reference 26B123 profile sees 358 Ethernet slots. The X299 IOSkywalkEthernetInterface has 353 slots. At offset 0xA50 the 26B123 guard expects RESERVEDIOSkywalkNetworkInterface0, while the X299 entry points to RESERVEDIOSkywalkNetworkInterface5.
++
++On the Intel build host, run these commands from the SimpleBCM checkout with the pinned X299 BootKC available locally.
++
++    python3 -B Tools/bootstrap.py
++    python3 -B Tools/check.py
++    mkdir -p build/tmp
++    export TMPDIR="$PWD/build/tmp"
++    export SIMPLEBCM_X299_BOOTKC="/local/path/to/BootKernelExtensions.kc"
++    python3 -B Tools/native_abi.py verify --system GoldenGateX299
++    python3 -B Tools/build.py build --configuration Debug
++
++The result is under build/DerivedData/Build/Products/Debug. Validation-Debug.json records the SHA-256, Mach-O UUID, resolver and sanitizer checks. Retain the verified native IO80211Family and IOSkywalkFamily, and scope this test kext to Darwin 27 in a separate EFI. Match the loaded UUID to the debug artifact at run time. The code preserves the inherited checks for EAPOL and kernel mount signatures, which require separate Wi-Fi authentication and sharing verification on physical hardware.
+diff --git a/SimpleBCM/Loader.cpp b/SimpleBCM/Loader.cpp
+index 4ce6b0a..6d362d4 100644
+--- a/SimpleBCM/Loader.cpp
++++ b/SimpleBCM/Loader.cpp
+@@ -158,8 +158,10 @@ bool preparePayloads() {
+     auto kernel = getKernelVersion();
+     if (!nativeSystemForKernel(kernel))
+         return fail("UnsupportedKernel", "SimpleBCM", kernel);
+-    if (!validateNativeSkywalk())
++    if (!validateNativeSkywalk()) {
++        SYSLOG("loader", "native Skywalk guard: %s", nativeSkywalkStatus());
+         return fail("UnsupportedNativeSkywalk", "com.apple.iokit.IOSkywalkFamily");
++    }
+     if (!prepareNativeUserClients())
+         return fail("UnsupportedNativeWireless", "com.apple.iokit.IO80211Family");
+     for (auto index : selected) {
+diff --git a/SimpleBCM/NativeSkywalk.cpp b/SimpleBCM/NativeSkywalk.cpp
+index 8d57b0d..d825286 100644
+--- a/SimpleBCM/NativeSkywalk.cpp
++++ b/SimpleBCM/NativeSkywalk.cpp
+@@ -161,6 +161,8 @@ static void copyProperties(InterfaceContext *context) {
+     properties->release();
+ }
+ 
++const char *nativeSkywalkStatus() { return nativeStatus; }
++
+ bool validateNativeSkywalk() {
+     if (nativeABIValidated)
+         return true;
+@@ -175,8 +177,10 @@ bool validateNativeSkywalk() {
+     }
+     if (skyClassCount != 3 || skyLegacySlotCount + 2 > 512 ||
+         skyNativeSlotCount + 2 > 512 || skyPacketSlotCount + 2 > 128 ||
+-        skyPacketSubclassSlotCount + 2 > 128)
++        skyPacketSubclassSlotCount + 2 > 128) {
++        nativeStatus = "NativeTableBounds";
+         return false;
++    }
+     for (uint32_t i = 0; i < nativeSystem->classGuardCount; ++i) {
+         const auto &guard = nativeSystem->classGuards[i];
+         if (guard.meta >= nativeImportCount ||
+@@ -190,6 +194,9 @@ bool validateNativeSkywalk() {
+         if (guard.parent >= nativeImportCount || guard.method >= nativeImportCount ||
+             *reinterpret_cast<const uintptr_t *>(bcmNativeImports[guard.parent] + guard.offset) != bcmNativeImports[guard.method]) {
+             nativeStatus = "NativeMethodLayoutMismatch";
++            if (guard.parent < nativeImportCount && guard.method < nativeImportCount)
++                DBGLOG("skywalk", "%s vtable %s offset 0x%x expected %s", nativeSystem->name,
++                       nativeImportNames[guard.parent], guard.offset, nativeImportNames[guard.method]);
+             return false;
+         }
+     }
+diff --git a/SimpleBCM/NativeSkywalk.hpp b/SimpleBCM/NativeSkywalk.hpp
+index 0e42c37..9034a2d 100644
+--- a/SimpleBCM/NativeSkywalk.hpp
++++ b/SimpleBCM/NativeSkywalk.hpp
+@@ -16,6 +16,7 @@
+ namespace bcm {
+ 
+ bool validateNativeSkywalk();
++const char *nativeSkywalkStatus();
+ bool prepareNativeSkywalk(LinkedImage *, size_t);
+ void publishNativeSkywalk(IOService *);
+ IOReturn nativeSkywalkUserClient(IOService *, task_t, void *, uint32_t,
+diff --git a/Tools/build.py b/Tools/build.py
+index 32a89e3..a6b915a 100644
+--- a/Tools/build.py
++++ b/Tools/build.py
+@@ -565,6 +565,9 @@ def main():
+     parser.add_argument('--channel', choices=['pre', 'rel'], default='rel')
+     parser.add_argument('--target-volume', type=Path, action='append')
+     args = parser.parse_args()
++    if os.environ.get('SIMPLEBCM_X299_BOOTKC'):
++        if args.configuration != 'Debug' or args.action == 'package' or args.target_volume:
++            parser.error('X299 mode requires Debug, the pinned BootKC input and a local, unpackaged result')
+     if args.action in ['build', 'verify', 'analyze']:
+         validate_reference_systems()
+     if args.action in ['build', 'analyze']:
+diff --git a/Tools/embed.py b/Tools/embed.py
+index 8272ff6..beae0be 100644
+--- a/Tools/embed.py
++++ b/Tools/embed.py
+@@ -10,6 +10,7 @@
+ import gzip
+ import hashlib
+ import json
++import os
+ import plistlib
+ import re
+ import struct
+@@ -125,6 +126,8 @@ def route_prefixes(image, label):
+ 
+ 
+ def generate():
++    if os.environ.get('SIMPLEBCM_X299_BOOTKC') and os.environ.get('CONFIGURATION') not in (None, 'Debug'):
++        raise ValueError('X299 native ABI is a Debug-only test target')
+     plans = [SkywalkPlan(system) for system in SYSTEMS]
+     plan = plans[-1]
+     for candidate in plans:
+diff --git a/Tools/native_references.py b/Tools/native_references.py
+index 6409163..58db769 100644
+--- a/Tools/native_references.py
++++ b/Tools/native_references.py
+@@ -18,7 +18,7 @@ from pathlib import Path
+ from types import SimpleNamespace
+ 
+ from bootstrap import ROOT
+-from system_profiles import SYSTEMS, system_volumes
++from system_profiles import SYSTEMS, X299_BOOTKC_SHA256, X299_SYSTEM, system_volumes
+ 
+ 
+ DIRECTORY = ROOT / 'Resources/NativeABI'
+@@ -41,7 +41,22 @@ def load_reference(path):
+     return reference
+ 
+ 
++@functools.lru_cache(maxsize=1)
++def x299_bootkc(path):
++    path = Path(path).resolve(strict=True)
++    checksum = hashlib.sha256()
++    with path.open('rb') as stream:
++        for chunk in iter(lambda: stream.read(16 * 1024 * 1024), b''):
++            checksum.update(chunk)
++    digest = checksum.hexdigest()
++    if digest != X299_BOOTKC_SHA256:
++        raise ValueError(f'Unexpected X299 26B131 BootKC SHA-256: {digest}')
++    return path
++
++
+ def reference_paths():
++    if path := os.environ.get('SIMPLEBCM_X299_BOOTKC'):
++        return {X299_SYSTEM: x299_bootkc(path)}
+     source = os.environ.get('SIMPLEBCM_NATIVE_SOURCE', 'snapshot')
+     if source == 'snapshot':
+         paths = {name: DIRECTORY / (name + '.json') for name in SYSTEMS}
+diff --git a/Tools/system_profiles.py b/Tools/system_profiles.py
+index dd612a1..d21bf48 100644
+--- a/Tools/system_profiles.py
++++ b/Tools/system_profiles.py
+@@ -33,6 +33,17 @@ SYSTEMS = {
+                    'ethernetSize': 288, 'poolSize': 192, 'ethernetSlots': 358},
+ }
+ 
++# The binary emitted in this mode is only an X299 DEBUG test target.
++# Keep the public v1.2.1 profile definitions as the default.
++X299_SYSTEM = 'GoldenGateX299'
++X299_BOOTKC_SHA256 = 'cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d'
++X299_PROFILE = {'kernel': 27, 'version': '27.2.1', 'build': '26B131',
++                'skywalk': 'A6EDB8DB-175B-3A49-8919-5769FCDB6BED',
++                'wireless': '4C2B4969-2B92-3646-9512-C1769BE0F9A4',
++                'ethernetSize': 288, 'poolSize': 192, 'ethernetSlots': 353}
++if os.environ.get('SIMPLEBCM_X299_BOOTKC'):
++    SYSTEMS = {X299_SYSTEM: X299_PROFILE}
++
+ 
+ def system_volumes():
+     found = {}

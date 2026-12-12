@@ -1,0 +1,131 @@
+--- a/include/hao/swiftvalue.h
++++ b/include/hao/swiftvalue.h
+@@ -41,6 +41,8 @@
+  * call: NULL to lend it as it is, else a copy with its nils in the native
+  * encoding to lend instead (free it after the call). */
+ void *hao_swift_borrow_to_native(const void *type, const void *value);
++void *hao_swift_borrow_owned_to_native(const void *type, const void *value, bool *owned);
++void hao_swift_borrow_release(const void *type, void *copy, bool owned);
+ /* After a guest call of swift_cvw_initStructMetadataWithLayoutString laid
+  * out the guest struct METADATA from its N FIELDS (TAGS): its extra
+  * inhabitant count set to arm64's, which the guest's compiled witnesses
+--- a/src/swiftcc.c
++++ b/src/swiftcc.c
+@@ -2048,7 +2048,7 @@
+     uint64_t at[8];
+     const void *types[8];   /* a generic call's tuple elements' types (NULL: the tuple's metadata in call->type) */
+     bool throwing;          /* convert the result only when no error was thrown (x21 zero) */
+-    struct { void *orig, *copy; const void *type; uint64_t size; bool inout; } copies[8];
++    struct { void *orig, *copy; const void *type; uint64_t size; bool inout, owned; } copies[8];
+ } genres_more;
+ static genres_more *genres_more_of(hao_genres_call *call)
+ {
+@@ -2082,7 +2082,10 @@
+     uint64_t *slot = &c->x[reg];
+     if (!type || !*slot) return;
+     hao_crit_enter();   /* the walk and its copy allocate: no guest signal on top */
+-    void *copy = hao_swift_borrow_to_native(type, (const void *)(uintptr_t)*slot);   /* NULL: lent as it is */
++    bool owned = false;
++    void *copy = how == GENRES_INOUT ?
++        hao_swift_borrow_to_native(type, (const void *)(uintptr_t)*slot) :
++        hao_swift_borrow_owned_to_native(type, (const void *)(uintptr_t)*slot, &owned);   /* NULL: lent as it is */
+     hao_crit_leave();
+     const uint64_t *vw = (const uint64_t *)(uintptr_t)*((const uint64_t *)type - 1);
+     uint64_t size = vw[8];   /* the value witnesses' size, flags */
+@@ -2097,13 +2100,14 @@
+     }
+     if (!copy) return;
+     genres_more *m = genres_more_of(call);
+-    if (!m || m->ncopies >= 8) { hao_crit_enter(); free(copy); hao_crit_leave(); return; }   /* lent as it is */
++    if (!m || m->ncopies >= 8) { hao_crit_enter(); hao_swift_borrow_release(type,copy,owned); hao_crit_leave(); return; }   /* lent as it is */
+     unsigned i = m->ncopies++;
+     m->copies[i].orig = (void *)(uintptr_t)*slot;
+     m->copies[i].copy = copy;
+     m->copies[i].type = type;
+     m->copies[i].size = size;
+     m->copies[i].inout = how == GENRES_INOUT;
++    m->copies[i].owned = owned;
+     *slot = (uint64_t)(uintptr_t)copy;
+     if (hao_opt.bridge_check) fprintf(HAO_DIAG, "hao: native generic argument %u of %s: a native-encoded copy\n", k, g->sym);
+ }
+@@ -2451,7 +2455,8 @@
+     }
+     if (!m) return;
+     hao_crit_enter();
+-    for (unsigned i = 0; i < m->ncopies; i++) free(m->copies[i].copy);
++    for (unsigned i = 0; i < m->ncopies; i++)
++        hao_swift_borrow_release(m->copies[i].type,m->copies[i].copy,m->copies[i].owned);
+     free(m);
+     hao_crit_leave();
+ }
+--- a/src/swiftvalue.c
++++ b/src/swiftvalue.c
+@@ -2201,6 +2201,68 @@
+     return copy;
+ }
+ 
++/* A narrow trial for address-sensitive borrowed values.  The native value
++ * witness owns the clone; byte copying a weak reference is not sufficient.
++ * The source's optional tags are translated only for the synchronous witness
++ * call, then restored at the same address before returning to guest code. */
++void *hao_swift_borrow_owned_to_native(const void *type, const void *value, bool *owned)
++{
++    if (owned) *owned = false;
++    if (hao_opt.no_swift_values || !type || !value || !owned)
++        return hao_swift_borrow_to_native(type,value);
++    const witnesses *v = vwt(type);
++    if (!v || !(v->flags & 0x00100000) || !v->size || v->size > 1024 * 1024 ||
++        !v->fn[1] || !v->fn[2]) return hao_swift_borrow_to_native(type,value);
++    type_name name = name_of(type);
++    bool target = name.length == sizeof("Freeform.CRLBoardEntity") - 1 &&
++                  !memcmp(name.text,"Freeform.CRLBoardEntity",name.length) &&
++                  v->size == 120 && v->flags == 0x3130007;
++#ifdef HAO_TEST_SWITCHES
++    if (!target && getenv("HAO_BORROW_TEST"))
++        target = name.length == sizeof("BorrowLib.Entity") - 1 &&
++                 !memcmp(name.text,"BorrowLib.Entity",name.length) &&
++                 v->size == 32 && v->flags == 0x2130007;
++#endif
++    if (!target) return hao_swift_borrow_to_native(type,value);
++    hao_swift_witness_setup();
++    if (!optional_metadata || !witness_affected(type,0,0)) return NULL;
++    int state = witness_state(type);
++    if (state == WITNESS_CONVERTS || state == WITNESS_UNPROVEN) witness_add_type(type);
++    witness_patches w;
++    witness_walk(type,value,&w,"lent value has unresolved active representation",0,0);
++    unsigned changed = 0;
++    for (int i = 0; i < w.count; ++i) changed += w.p[i].bits != w.p[i].receiver_bits;
++    if (w.count <= 0 || !changed) return NULL;
++    size_t align = (v->flags & 0xff) + 1;
++    if (align < sizeof(void *)) align = sizeof(void *);
++    void *copy = NULL;
++    if (posix_memalign(&copy,align,(size_t)v->size)) {
++        decline(type,"scratch allocation",NULL,NULL,type,0,0);
++        return NULL;
++    }
++    witness_encode((void *)value,&w);
++    typedef void *SWIFT copy_fn(void *, const void *, const void *);
++    ((copy_fn *)v->fn[2])(copy,value,type);
++    for (int i = 0; i < w.count; ++i)
++        memcpy((char *)value + w.p[i].offset,&w.p[i].bits,8);
++    *owned = true;
++    if (hao_opt.bridge_check)
++        fprintf(HAO_DIAG,"hao: owned Swift borrow of %.*s size=%llu patches=%u\n",
++                (int)name.length,name.text,(unsigned long long)v->size,changed);
++    return copy;
++}
++
++void hao_swift_borrow_release(const void *type, void *copy, bool owned)
++{
++    if (!copy) return;
++    if (owned) {
++        const witnesses *v = vwt(type);
++        typedef void SWIFT destroy_fn(void *, const void *);
++        ((destroy_fn *)v->fn[1])(copy,type);
++    }
++    free(copy);
++}
++
+ /* swift_dynamicCast from guest code (an unspecialized `x as? T`): the native
+  * runtime reads the source with its own witnesses and writes the destination
+  * in the native encoding. The source (an Any's contents too: the walk enters

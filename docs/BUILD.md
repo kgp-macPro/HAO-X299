@@ -14,6 +14,8 @@ The present .4 pre-release is not an in-place upgrade installer.
 | QEMU | Locally built from [11.1.3 source](QEMU-INTEL-HVF-BUILD.md) for x86_64 with Apple's Hypervisor.framework and bundled OVMF |
 | OpenCore | `1.0.5` |
 
+These pins reproduce the **initial assembly recipe**. The later physical Freeform, AirDrop and Apple Watch corrections form a separate [ordered HAO Runtime source chain](../patches/README.md) against the audited December 3 runtime. The [December 12 upstream comparison](UPSTREAM-PR-READINESS-20261212.md) explains why that chain must be rebuilt and retested before it can become a current HAO pull request. Do not silently substitute the later source for the initial pin or treat the original assembly command as a recipe for the entire current installation.
+
 ## Set up the source
 
 Use this kit as the working directory. Keep the upstream pins separate from the patched build tree. The following commands clone both sources, verify the patch and print the X299 recipe and input plan. They require Git and Python 3.14.

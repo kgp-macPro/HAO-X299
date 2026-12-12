@@ -32,7 +32,7 @@ The tested release variant loads Lilu 1.7.2, AppleALC 1.9.8 and SimpleHDA 1.0.2 
 
 ## Optional SimpleBCM compatibility
 
-The template leaves SimpleBCM disabled. The hardware test used laobamac's SimpleBCM 1.2.1 with a local 26B131 DEBUG profile at `74b43f647398505b5968b517019451a5548fe5b6`, bound to the matching local BootKC. Keep that binary local. Enable its single Darwin-27 entry only when you have verified a matched build. Keep AppleVTD active for this tested Wi-Fi configuration (`DisableIoMapper=false`), use native IOSkywalkFamily and IO80211Family, and leave the competing legacy injectors disabled. See the [hardware and Continuity results](../README.md#continuity-results) and the [SimpleBCM release](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1). Driver development belongs in laobamac's project.
+The template leaves SimpleBCM disabled. The hardware test used laobamac's SimpleBCM 1.2.1 with a local 26B131 DEBUG profile at `74b43f647398505b5968b517019451a5548fe5b6`, bound to the matching local BootKC. Keep that binary local. Enable its single Darwin-27 entry only when you have verified a matched build. Keep AppleVTD active for this tested Wi-Fi configuration (`DisableIoMapper=false`), use native IOSkywalkFamily and IO80211Family, and leave the competing legacy injectors disabled. See the [exact X299 source delta and build notes](../docs/SIMPLEBCM-X299-26B131.md), [hardware and Continuity results](../README.md#continuity-and-remaining-issues) and [SimpleBCM release](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1). Driver development belongs in laobamac's project.
 
 ## Optional RadeonBoost comparison
 
