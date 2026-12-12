@@ -34,13 +34,13 @@ On our host, `--inspect` reported `host flag: 0`; `--enable` changed it to `1`, 
 
 ## Physical evidence
 
-1. With USB connected, QuickTime listed `iPhone 18 Pro Camera` and `iPhone 18 Pro Microphone`; the owner then showed a live iPhone camera view.
-2. The agent's device state changed from `Wired:1` to `Wired:0` at **02:23:47**. At **02:24:46**, with `Wired:0`, the agent dispatched 31 iPhone video frames in one second. The owner captured the live QuickTime window at that time, and the 02:24:54 menu still showed `iPhone 18 Pro Camera` selected.
-3. The 02:28:44 FaceTime screenshot shows the iPhone's live view. The 02:29:36 Video menu shows `iPhone 18 Pro Camera` selected without USB.
+1. We tested QuickTime first. With USB connected, it listed `iPhone 18 Pro Camera` and `iPhone 18 Pro Microphone`, and the owner showed a live iPhone camera view.
+2. The owner disconnected the USB cable and reconnected the camera in QuickTime over Wi-Fi. The agent trace reported `Wired:0` at **02:23:47**. At **02:24:46**, with `Wired:0`, the agent dispatched 31 iPhone video frames in one second. The owner captured the new wireless QuickTime live view at that time; the 02:24:54 menu showed `iPhone 18 Pro Camera` selected. This was a new wireless camera connection, not uninterrupted playback from the USB session.
+3. Only after the QuickTime tests did the owner test FaceTime. The 02:28:44 FaceTime screenshot shows the iPhone's live view. The 02:29:36 Video menu shows `iPhone 18 Pro Camera` selected without USB.
 
 | QuickTime: wireless camera selected | QuickTime: wireless live view |
 | --- | --- |
-| <a href="../screenshots/images/december-12-continuity-camera/quicktime-wireless-camera-selected.png"><img src="../screenshots/images/december-12-continuity-camera/quicktime-wireless-camera-selected.png" alt="QuickTime camera menu with iPhone 18 Pro Camera selected after USB disconnect" width="310"></a> | <a href="../screenshots/images/december-12-continuity-camera/quicktime-wireless-live-video.png"><img src="../screenshots/images/december-12-continuity-camera/quicktime-wireless-live-video.png" alt="QuickTime live video from the iPhone after USB disconnect" width="390"></a> |
+| <a href="../screenshots/images/december-12-continuity-camera/quicktime-wireless-camera-selected.png"><img src="../screenshots/images/december-12-continuity-camera/quicktime-wireless-camera-selected.png" alt="QuickTime camera menu after reconnecting iPhone 18 Pro Camera over Wi-Fi" width="310"></a> | <a href="../screenshots/images/december-12-continuity-camera/quicktime-wireless-live-video.png"><img src="../screenshots/images/december-12-continuity-camera/quicktime-wireless-live-video.png" alt="QuickTime live video from the reconnected iPhone camera over Wi-Fi" width="390"></a> |
 
 | FaceTime: wireless live view | FaceTime: wireless camera selected |
 | --- | --- |
