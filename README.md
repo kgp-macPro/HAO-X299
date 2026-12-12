@@ -95,8 +95,7 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 This uses macOS's built-in Internet Sharing, IntelLucy for Ethernet and laobamac's SimpleBCM for Wi-Fi. **No new HAO binary patch was needed.** The working settings were `Share your connection from: Ethernet 1` and `To devices using: Wi-Fi` only. This result is one successful physical iPhone browsing test, not a throughput or multi-client qualification. [Configuration, test and limits](docs/DECEMBER-12-ETHERNET-WIFI-INTERNET-SHARING.md).
 
-<details>
-<summary>View four Internet Sharing test screenshots</summary>
+**Four test screenshots — click a preview to open the full-size image:**
 
 | Wi-Fi Options: SSID and WPA2-Personal | Sharing on: Ethernet 1 → Wi-Fi |
 | --- | --- |
@@ -105,8 +104,6 @@ This uses macOS's built-in Internet Sharing, IntelLucy for Ethernet and laobamac
 | iPhone joined “Mac Pro” | Safari loaded GitHub on the shared Wi-Fi |
 | --- | --- |
 | <a href="screenshots/images/december-12-internet-sharing/iphone-joined-mac-pro.png"><img src="screenshots/images/december-12-internet-sharing/iphone-joined-mac-pro.png" alt="iPhone Wi-Fi settings showing the joined Mac Pro network" width="210"></a> | <a href="screenshots/images/december-12-internet-sharing/iphone-safari-over-shared-wifi.png"><img src="screenshots/images/december-12-internet-sharing/iphone-safari-over-shared-wifi.png" alt="iPhone Safari displaying the public HAO-X299 GitHub page on the Mac Pro Wi-Fi network" width="210"></a> |
-
-</details>
 
 [Four full-size screenshots and SHA-256 checksums](screenshots/README.md#december-12-ethernet-to-wi-fi-internet-sharing).
 
