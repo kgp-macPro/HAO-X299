@@ -60,7 +60,7 @@ An independent reconstruction of the entire current System/Data installation is 
 | Audio | Realtek ALC S1220A with SimpleHDA; optical S/PDIF playback verified on Edifier 361S speakers |
 | USB devices | HyperX QuadCast 2 microphone and Logitech MX Brio camera/microphone |
 | Network printer and scanner | Samsung ProXpress C2680FX; IPP printing, VueScan network scanning and iPhone printing through macOS Printer Sharing with AirPrint Bridge |
-| Continuity test devices | MacBook Pro M1 and iPhone 18 Pro |
+| Continuity test devices | MacBook Pro M1, iPhone 18 Pro and Apple Watch Ultra 4 |
 
 The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile on Darwin 27.2.0 x86_64; its BootKC patches must be regenerated for each new build. The [System Information gallery](screenshots/README.md#december-3-system-information-and-titan-ridge) includes the memory-slot, display, networking, audio and Thunderbolt evidence. The list above describes **this machine**; tested functions and limits follow.
 
