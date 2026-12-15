@@ -68,7 +68,7 @@ preserve the narrower individually tested workflows and feature limits.
 | Desktop and system tools | Activity Monitor, AirPort Utility, App Store, Audio MIDI Setup, Automator, Calculator, Clock, Console, Dictionary, Digital Color Meter, Disk Utility, Finder, Font Book, Grapher, Hackintool, Image Capture, Mission Control, Preview, Print Center, Screenshot, Script Editor, Shortcuts, Stickies, System Settings, Terminal, TextEdit, Tips and VoiceOver Utility. The owner describes System Settings as fully functional. |
 | Personal and productivity | Calendar, Contacts, Find My, Home, Journal, Keynote, Mail with Microsoft, Google and iCloud accounts, Maps, Notes, Numbers, Pages, Passwords, Photos, Podcasts, Reminders, Stocks and Voice Memos. |
 | Media and web | Music, Chess, Photo Booth, QuickTime Player, Safari and Cinebench. |
-| Communication and hardware reporting | Phone, Messages/iMessage and FaceTime run; after the December 10 USB host patch, FaceTime displayed live MX Brio video. The Intel ChatGPT app with Codex runs. [About This Hack 5.5.3](../screenshots/README.md#about-this-hack-553-hardware-report) reports the X299 hardware, including Network, Bluetooth and the connected LaCie Thunderbolt drive. |
+| Communication and hardware reporting | Phone, Messages/iMessage and FaceTime run; after the December 10 USB host patch, FaceTime displayed live MX Brio video. The Intel ChatGPT app with Codex runs. [About This Hack 5.5.5](../screenshots/README.md#about-this-hack-555-hardware-report) reports the X299 hardware, including Network, Bluetooth and the connected LaCie Thunderbolt drive in its own Thunderbolt pane. |
 
 ## Works with a local fix or dedicated launcher
 

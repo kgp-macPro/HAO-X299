@@ -243,40 +243,36 @@ These two original, unmodified Apps-view captures were taken on the physical X29
 
 [Application compatibility results](../docs/APP-COMPATIBILITY.md) · [Back to the December 3 Breaking News entry](../README.md#december-3-2026--application-status-on-the-physical-x299)
 
-## About This Hack 5.5.3 hardware report
+## About This Hack 5.5.5 hardware report
 
-These twelve original, unmodified captures show **About This Hack 5.5.3** on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). They cover the hardware views and the connected LaCie Thunderbolt drive. The Mac serial number and network MAC addresses are masked in the captures. [SHA-256 checksums](images/december-13-about-this-hack-5.5.3/SHA256SUMS).
+These ten original, unmodified captures show **About This Hack 5.5.5** on the physical X299 running macOS 27.2.1 Golden Gate (`26B131`). They cover Overview, Displays, Storage, Audio, Network, Bluetooth and the dedicated Thunderbolt pane with the connected LaCie drive. The Mac serial number and network MAC addresses are masked in the captures. [SHA-256 checksums](images/december-15-about-this-hack-5.5.5/SHA256SUMS).
 
 <details open>
-<summary>Overview, Displays, Storage, Audio, Ethernet, Wi-Fi, Bluetooth, Support and Thunderbolt</summary>
+<summary>Open all ten hardware screenshots</summary>
 
 | Overview: Radeon VII with Metal 3 | Displays: LG UltraWide via DisplayPort |
 | --- | --- |
-| [![About This Hack Overview shows Golden Gate 27.2.1, Intel Core i9-7980XE and Radeon VII Metal 3](images/december-13-about-this-hack-5.5.3/overview.png)](images/december-13-about-this-hack-5.5.3/overview.png) | [![About This Hack Displays shows the LG UltraWide at 3440 by 1440, 60 Hz, connected via DisplayPort](images/december-13-about-this-hack-5.5.3/displays.png)](images/december-13-about-this-hack-5.5.3/displays.png) |
+| [![About This Hack 5.5.5 Overview shows Golden Gate 27.2.1, Intel Core i9-7980XE and Radeon VII Metal 3](images/december-15-about-this-hack-5.5.5/overview.png)](images/december-15-about-this-hack-5.5.5/overview.png) | [![About This Hack 5.5.5 Displays shows the LG UltraWide at 3440 by 1440, 60 Hz, connected via DisplayPort](images/december-15-about-this-hack-5.5.5/displays.png)](images/december-15-about-this-hack-5.5.5/displays.png) |
 
 | macOS system volume | Audio: Realtek ALC S1220A via SimpleHDA |
 | --- | --- |
-| [![About This Hack Storage shows the macOS 1 TB volume](images/december-13-about-this-hack-5.5.3/system-disk.png)](images/december-13-about-this-hack-5.5.3/system-disk.png) | [![About This Hack Audio shows SimpleHDA driving the Realtek ALC S1220A codec](images/december-13-about-this-hack-5.5.3/audio.png)](images/december-13-about-this-hack-5.5.3/audio.png) |
+| [![About This Hack 5.5.5 Storage shows the macOS 1 TB volume](images/december-15-about-this-hack-5.5.5/system-disk.png)](images/december-15-about-this-hack-5.5.5/system-disk.png) | [![About This Hack 5.5.5 Audio shows SimpleHDA driving the Realtek ALC S1220A codec](images/december-15-about-this-hack-5.5.5/audio.png)](images/december-15-about-this-hack-5.5.5/audio.png) |
 
-| Network: Ethernet via IntelLucy | Network: BCM943602CDP Wi-Fi via SimpleBCM |
+| Network: X550-AT2 Ethernet via IntelLucy | Network: BCM943602CDP Wi-Fi via SimpleBCM |
 | --- | --- |
-| [![About This Hack Network reports the Intel X550-AT2 10 Gigabit Ethernet controller with IntelLucy on en0](images/december-13-about-this-hack-5.5.3/ethernet.png)](images/december-13-about-this-hack-5.5.3/ethernet.png) | [![About This Hack Network reports the connected Wi-Fi interface en5 and its wireless details](images/december-13-about-this-hack-5.5.3/wifi.png)](images/december-13-about-this-hack-5.5.3/wifi.png) |
+| [![About This Hack 5.5.5 Network shows IntelLucy on X550-AT2 Ethernet 1 at 10GBASE-T](images/december-15-about-this-hack-5.5.5/ethernet.png)](images/december-15-about-this-hack-5.5.5/ethernet.png) | [![About This Hack 5.5.5 Network shows the connected AirPort_BrcmNIC Wi-Fi interface en5](images/december-15-about-this-hack-5.5.5/wifi.png)](images/december-15-about-this-hack-5.5.5/wifi.png) |
 
-| Bluetooth: BCM_20703A1 | Support and credits |
+| Bluetooth: BCM_20703A1 | Thunderbolt: GIGABYTE/Titan Ridge bus |
 | --- | --- |
-| [![About This Hack 5.5.3 reports Bluetooth On, BCM_20703A1, Apple vendor ID and USB transport](images/december-13-about-this-hack-5.5.3/bluetooth.png)](images/december-13-about-this-hack-5.5.3/bluetooth.png) | [![About This Hack 5.5.3 Support view and contributor credits](images/december-13-about-this-hack-5.5.3/support.png)](images/december-13-about-this-hack-5.5.3/support.png) |
+| [![About This Hack 5.5.5 Bluetooth shows the BCM_20703A1 controller on USB](images/december-15-about-this-hack-5.5.5/bluetooth.png)](images/december-15-about-this-hack-5.5.5/bluetooth.png) | [![About This Hack 5.5.5 dedicated Thunderbolt pane shows the GIGABYTE bus and connected Rugged THB USB-C](images/december-15-about-this-hack-5.5.5/thunderbolt-bus.png)](images/december-15-about-this-hack-5.5.5/thunderbolt-bus.png) |
 
-| Thunderbolt bus before attaching the LaCie | LaCie connected at 10 Gb/s |
+| Thunderbolt: LaCie device at 10 Gb/s | Storage: mounted 4 TB LaCie APFS volume |
 | --- | --- |
-| [![About This Hack shows the GIGABYTE Thunderbolt bus with no device connected](images/december-13-about-this-hack-5.5.3/thunderbolt-bus-empty.png)](images/december-13-about-this-hack-5.5.3/thunderbolt-bus-empty.png) | [![About This Hack shows the LaCie Rugged THB USB-C connected to the GIGABYTE Thunderbolt bus at 10 Gb/s](images/december-13-about-this-hack-5.5.3/thunderbolt-lacie-connected.png)](images/december-13-about-this-hack-5.5.3/thunderbolt-lacie-connected.png) |
-
-| LaCie APFS volume: 4 TB | LaCie Share APFS volume: 1 TB |
-| --- | --- |
-| [![About This Hack shows the mounted 4 TB LaCie APFS volume over Thunderbolt](images/december-13-about-this-hack-5.5.3/lacie-volume.png)](images/december-13-about-this-hack-5.5.3/lacie-volume.png) | [![About This Hack shows the mounted 1 TB LaCie Share APFS volume on the same Thunderbolt disk](images/december-13-about-this-hack-5.5.3/lacie-share-volume.png)](images/december-13-about-this-hack-5.5.3/lacie-share-volume.png) |
+| [![About This Hack 5.5.5 Thunderbolt device card shows the LaCie Rugged THB USB-C on bus 0 port 2 at 10 Gb/s](images/december-15-about-this-hack-5.5.5/thunderbolt-device.png)](images/december-15-about-this-hack-5.5.5/thunderbolt-device.png) | [![About This Hack 5.5.5 Storage shows the mounted 4 TB LaCie APFS volume on the external Thunderbolt disk](images/december-15-about-this-hack-5.5.5/lacie-volume.png)](images/december-15-about-this-hack-5.5.5/lacie-volume.png) |
 
 </details>
 
-The bus view identifies the **LaCie Rugged THB USB-C** on the GIGABYTE/Titan Ridge Thunderbolt path at **10 Gb/s**. The Storage views show two mounted APFS volumes, **4 TB + 1 TB**, on the same 5 TB `ST5000LM000-2AN170` HDD. The 10 Gb/s value is the negotiated Thunderbolt link rate, not a measured disk throughput.
+The Thunderbolt pane identifies the **LaCie Rugged THB USB-C** on the GIGABYTE/Titan Ridge bus at **10 Gb/s**; this is the negotiated link rate, not measured disk throughput. The current Storage capture shows its mounted **4 TB** APFS volume. An [earlier capture](images/december-13-about-this-hack-5.5.3/lacie-share-volume.png) also shows the **1 TB LaCie Share** APFS volume on the same 5 TB HDD.
 
 [Back to the December 1 Breaking News entry](../README.md#december-1-2026--about-this-hack-adds-network-reporting-on-golden-gate)
 
