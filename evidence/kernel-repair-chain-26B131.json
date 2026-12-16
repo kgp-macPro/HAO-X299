@@ -14,6 +14,21 @@
   "binding_profile_sha256": "344f5cde3510d7b43c828556f8edd29185353511fc8216fbf053a9b08ef78dd9",
   "initial_assembled_boot_kc_sha256": "cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d",
   "initial_assembled_binding_mode": "binder-only",
+  "reference_root_extension_comparison": {
+    "reference_root_regular_files": 5335,
+    "tahoe_25G342_extensions_donor_regular_files": 3700,
+    "donor_files_present_and_byte_identical_in_reference_root": 3700,
+    "reference_files_outside_donor_role": 1635,
+    "outside_donor_role_matching_current_tahoe_beta_25G422": 1634,
+    "outside_donor_role_different_from_current_tahoe_beta_25G422": [
+      {
+        "path": "AMDRadeonX5000HWServices.kext/Contents/PlugIns/AMDRadeonX5400HWLibs.kext/Contents/MacOS/AMDRadeonX5400HWLibs",
+        "reference_sha256": "a08a1f7270c40f2f2c86180aca5acdf742b8e3760247542051d599067168e697",
+        "current_tahoe_beta_sha256": "ab9e5e0998177c0f61867d453c5468106a72dfa8aad49421b75660298941ad1e"
+      }
+    ],
+    "interpretation": "Byte comparison only; the precise original source of the 1635 non-donor files has not been established. Current Tahoe-beta is 25G422, not the pinned 25G342 donor."
+  },
   "local_record_paths": {
     "bootstrap_collection": "build/intel-kc-ownership/root-corrected-complete/BootKernelExtensions.kc",
     "completed_profile": "build/intel-kernel-profile-x299/profile.json",
