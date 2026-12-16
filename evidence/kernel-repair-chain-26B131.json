@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "scope": "Measured X299 26B131 initial assembly; local source-built variant, not the upstream release artifact",
+  "hao_patcher_commit": "b3367205d7244fb4289a186cb487fea3f3a40235",
+  "target_kernel_sha256": "3c9317518535791503970fbec322b9bba70e91f3a233536205ccd77b047ffc83",
+  "bootstrap_boot_kc_sha256": "6f870457dba57f9f9a0972ed4710f9d63385b730e00b3e27b8bbf82b3b13e22f",
+  "completed_profile_sha256": "5dac2208600d3fccdc2d510287d77a7cf6029022ae9ac44206a832d93f25b308",
+  "early_vm_capture_sha256": "2aa12ab01b2d72e9a26de3e2721b1401357942c62665dc4fd07d6b2bb526e6f3",
+  "commpage_abi_sha256": "9e389c17303fd438746e5e15b5c2853292f704b0c10f3cca3775cc9427f54d15",
+  "commpage_executable_sha256": "7e0dc7bcd21c3248197785a920e0bf39a5a2e8f5a13270962529af35ba2b771c",
+  "repair_efi_row_sha256": "11bf65cd71c5cee22ccaeac77f5e3b8a4f047a582693e3e9d9224836a399b1a4",
+  "repair_config_sha256": "699066dc801af104a4173546bdfe1fd7ebe4607db2f131422893452b717c91d2",
+  "binding_row_sha256": "b1b29b414c0c6bc3e1950c0c471caf4505cd69511f9b8277683bb84f8f9756f6",
+  "binding_profile_sha256": "344f5cde3510d7b43c828556f8edd29185353511fc8216fbf053a9b08ef78dd9",
+  "initial_assembled_boot_kc_sha256": "cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d",
+  "initial_assembled_binding_mode": "binder-only",
+  "local_record_paths": {
+    "bootstrap_collection": "build/intel-kc-ownership/root-corrected-complete/BootKernelExtensions.kc",
+    "completed_profile": "build/intel-kernel-profile-x299/profile.json",
+    "early_vm_capture": "build/intel-kernel-profile-x299/early-vm.json",
+    "commpage_build": "build/intel-commpage-x299/build.json",
+    "repair_build": "build/intel-kernel-repairs-x299/build.json",
+    "binding_build": "build/intel-kernel-binding-x299/build.json",
+    "assembled_image_fingerprint": "evidence/collection-binding.json"
+  }
+}
