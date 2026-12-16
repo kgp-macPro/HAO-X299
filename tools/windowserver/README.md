@@ -1,0 +1,5 @@
+# Experimental Radeon VII WindowServer queue hook
+
+[vega-onequeue-late-20261206.m](vega-onequeue-late-20261206.m) is the exact local source for the experimental WindowServer command-queue hook present in the December 16 physical X299 test. Source SHA-256: `a98c0a45924c4329cebb4350051b428d992ed03bdf0af4957c121253501db6c5`. The installed `windowserver_filter.dylib` SHA-256 was `e9ac8d03e550df6b07089540ea34db6a263f96bb87f0a839a15e1cac20ea751d`; this source file by itself is not a complete rebuild recipe for that composite filter.
+
+The constructor exits before installing queue hooks when `HAO_ONEQUEUE_OFF` is present in the WindowServer launch environment. On the physical X299, a one-plist snapshot set that variable to `1` and the Dock background stayed normal in the first Handoff test. System Settings' initial pane delay persisted until the separate RenderBox Settings-host A/B. See the [physical test record](../../docs/DECEMBER-16-UI-RESPONSIVENESS.md) for the exact hashes, snapshot sequence and result boundary.
