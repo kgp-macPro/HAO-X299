@@ -67,6 +67,8 @@ def apply_donor_modes(target, manifest_path):
             continue
         if entry['kind'] not in ('file', 'directory') or path.is_symlink():
             raise ValueError(f'Donor kind mismatch: {source}')
+        if entry['kind'] == 'file' and sha(path) != entry['sha256']:
+            raise ValueError(f'Donor file hash mismatch: {source}')
         path.chmod(int(entry['mode'], 8))
         applied += 1
     print(f'DONOR MODES: applied {applied} file/directory modes from manifest')
