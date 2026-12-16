@@ -19,6 +19,16 @@
     "tahoe_25G342_extensions_donor_regular_files": 3700,
     "donor_files_present_and_byte_identical_in_reference_root": 3700,
     "reference_files_outside_donor_role": 1635,
+    "outside_donor_role_matching_25G342_kdk": 1634,
+    "outside_donor_role_different_from_25G342_kdk": [
+      {
+        "path": "AMDRadeonX5000HWServices.kext/Contents/PlugIns/AMDRadeonX5400HWLibs.kext/Contents/MacOS/AMDRadeonX5400HWLibs",
+        "reference_sha256": "a08a1f7270c40f2f2c86180aca5acdf742b8e3760247542051d599067168e697",
+        "kdk_sha256": "ab9e5e0998177c0f61867d453c5468106a72dfa8aad49421b75660298941ad1e",
+        "difference": "14 bytes in two adjacent ranges of the Mach-O __DATA,__data section; purpose not established",
+        "reference_collection_membership": "SystemKC only; absent from the reference BootKC member list"
+      }
+    ],
     "outside_donor_role_matching_current_tahoe_beta_25G422": 1634,
     "outside_donor_role_different_from_current_tahoe_beta_25G422": [
       {
@@ -27,7 +37,7 @@
         "current_tahoe_beta_sha256": "ab9e5e0998177c0f61867d453c5468106a72dfa8aad49421b75660298941ad1e"
       }
     ],
-    "interpretation": "Byte comparison only; the precise original source of the 1635 non-donor files has not been established. Current Tahoe-beta is 25G422, not the pinned 25G342 donor."
+    "interpretation": "All but one non-donor-role file match the pinned 25G342 KDK byte for byte. The origin and purpose of the one 14-byte Radeon library change remain unestablished. That kext was a SystemKC member, not a reference BootKC member. Current Tahoe-beta is 25G422, not the pinned donor. These are kernel-extension inputs, not Control Center files."
   },
   "local_record_paths": {
     "bootstrap_collection": "build/intel-kc-ownership/root-corrected-complete/BootKernelExtensions.kc",
