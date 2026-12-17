@@ -97,6 +97,12 @@ review its real hash rather than assigning the measured X299 hash to it.
 Each `lock.py path` call verifies the file against its active row and stops
 if it is absent or mismatched. These are **three additional staging checks**,
 not replacements for the image's donor, OpenCore, EFI and kernel-repair checks.
+For a **folder** row, also point the active lock at a real directory root:
+HAO's `lock.py stage` uses macOS `cp -Rpc`, which preserves a root directory
+symlink as a link and then rejects the copied link as “not a folder.” The
+measured X299 `codeid_carrier` row in the source patch points directly at
+its real output directory. This path-type rule applies to any locally
+reconstructed donor or helper folder, even when its row hash passes.
 
 **Protected Runtime inputs.** The pinned HAO `pipeline/make-on-mac` mounts the Golden Gate System image with ownership enabled and copies root-owned, setuid executables such as `usr/libexec/security_authtrampoline` into its temporary root view. Running that completion stage as an ordinary user can stop with `PermissionError`; run **HAO's `make-on-mac` stage through `sudo` from that user's Tahoe Terminal**. HAO then hands the verified working files to the invoking user and runs `tools/hao-runtime-on-mac` without root privileges, as its source requires. After an interrupted root-view copy, use a fresh `--work` directory for the retry so HAO does not reuse an incomplete view. Verify the completed payload manifest and row hash before registration. This requirement concerns source-image preparation on the Tahoe host, not the physical X299 EFI or System snapshot.
 
