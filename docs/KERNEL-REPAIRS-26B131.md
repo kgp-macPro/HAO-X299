@@ -29,7 +29,8 @@ python3 -I tools/kernel-fixes/kernel-fixes commpage-kext \
   --profile NEW_PROFILE --donor-amfi AMFI --donor-sandbox SANDBOX \
   --donor-endpoint ENDPOINT --out COMMPAGE
 python3 -I tools/kernel-fixes/kernel-fixes build-repairs \
-  --boot-kc BOOT_KC --commpage-artifact COMMPAGE --output REPAIRS
+  --capture NEW_PROFILE/early-vm.json --boot-kc BOOT_KC \
+  --commpage-artifact COMMPAGE --output REPAIRS
 python3 -I tools/kernel-fixes/kernel-fixes repair-binding profile \
   --artifact REPAIRS --boot-kc BOOT_KC --metadata-kc BOOT_KC \
   --abi-header COMMPAGE/build/commpage_abi.hpp --output BINDING

@@ -84,6 +84,22 @@ records both hashes and the local store path. HAO's `build-fl` producer writes
 the binary and a `build.json` source/toolchain record to a **new** output
 directory. A different toolchain can produce a different binary; record and
 review its real hash rather than assigning the measured X299 hash to it.
+For a fresh X299 build on the Intel Tahoe host, use the patched HAO checkout
+and a new output directory, then check the resulting binary and its HAO row
+before staging:
+
+```sh
+(
+  cd build/intel-stage-source
+  python3.14 -I pipeline/unpack/pristine-tools/build-fl store/artifacts/fl-x299-xcode26.5
+  shasum -a 256 store/artifacts/fl-x299-xcode26.5/fl
+  python3.14 -I pipeline/lock.py path pipeline/inputs/common fl
+)
+```
+
+The recorded X299 binary hash is `8c40ed1edb2d7adc5ecd3d23f25e1696100ae90b90f27cf78157aca5fd3277fd`.
+If the producer reports another hash, stop and inspect its `build.json` and
+toolchain; the local lock row must describe the actual, reviewed artifact.
 
 ```sh
 (
@@ -176,9 +192,7 @@ reference BootKC, completed profile, IntelCommpage, repair EFI, binding and
 initial-image checksums, with the HAO producer commands and the remaining
 intermediate-tree reproduction gap.
 
-The first BootKC is a bootstrap input, not a bootable result. The pinned HAO Patcher has an **alternate** [development bootstrap set](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/pipeline/sets/dev-golden-bootstrap.txt) and [assembly](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/pipeline/assemblies/dev-26B131-bootstrap.json) that link a collection before the kernel repairs exist and retain it as `guest-output/guest/BootKernelExtensions.kc`. This breaks the input cycle for HAO's `build-repairs` and `commpage-kext` producers; their output and the repair binding must match that collection and its IntelCommpage ABI. The upstream example targets `mbp92` and did not produce the measured X299 reference collection. It is not an X299 or Z790 EFI recipe. Produce the bootstrap collection and matching repair inputs for your own target, then rebind the OpenCore patches and IntelCommpage address table and stamp HaoExec against the **final** BootKC after assembly. Do not copy offsets or repair binaries from a different collection.
-
-The separate [Z790 / RX 6800 XT build path](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD-PATH.md) is a concrete second use of this procedure: dogansan reports a measured `26B131` bootstrap BootKC, three locally generated repair rows, a passing binding self-test and 25 of 25 required core input rows present. Its [guarded final-image builder](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/firstboot/build_z790_final.py) stages the board-specific kit and checks the **final** BootKC, repair binding and generated EFI before any physical write. The builder is for his Z790 reference and Tahoe host; it is not an X299 rebuild command. A completed final Z790 image or physical boot has not yet been reported. For an independent X299 rebuild, use this guide's X299 input pins and reference EFI, then require the same final-collection binding and EFI checks.
+The first BootKC is a bootstrap input, not a bootable result. The pinned HAO Patcher has an **alternate** [development bootstrap set](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/pipeline/sets/dev-golden-bootstrap.txt) and [assembly](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/pipeline/assemblies/dev-26B131-bootstrap.json) that link a collection before the kernel repairs exist and retain it as `guest-output/guest/BootKernelExtensions.kc`. This breaks the input cycle for HAO's `build-repairs` and `commpage-kext` producers; their output and the repair binding must match that collection and its IntelCommpage ABI. The upstream example targets `mbp92` and did not produce the measured X299 reference collection. It is not an X299 EFI recipe. Produce the bootstrap collection and matching repair inputs for your own target, then rebind the OpenCore patches and IntelCommpage address table and stamp HaoExec against the **final** BootKC after assembly. Do not copy offsets or repair binaries from a different collection.
 
 ### Recovery image and target scope
 
