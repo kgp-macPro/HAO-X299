@@ -18,6 +18,7 @@ test "$(cat "$build/intel-runtime-full-work/runtime-exit")" = 0
 corewifi=$(find "$build/intel-x299-corewifi/artifacts" -type f -name 'corewifi_compat.dylib')
 test -f "$corewifi"
 "$py" -B "$root/sources/register-intel-x299-inputs.py" --runtime --corewifi "$corewifi"
+"$py" -B "$root/sources/check-intel-x299-stage-inputs.py"
 "$py" -B "$stage/pipeline/golden-run" "$stage/pipeline/assemblies/x299-26B131-local.json" \
     --stage-kit --link-on-target --no-cryptex-cache --work /Volumes/HAOX299KIT/stage --record "$record"
 fi

@@ -197,7 +197,18 @@ python3.14 -B sources/prepare-intel-assembly-media.py
 sources/stage-and-boot.sh --stage-only
 ```
 
-The staging script checks the kit volume UUID, runs the HAO `golden-run` staging entry point and generates `assemble.sh` with the exact kit and work volume UUIDs. Attach the staged kit as read-only or snapshot-backed media and the work image as a writable virtual disk. In the Tahoe Recovery shell in that VM run:
+The staging script checks the kit volume UUID, runs the HAO `golden-run` staging entry point and generates `assemble.sh` with the exact kit and work volume UUIDs.
+
+Before `golden-run` creates its kit, `stage-and-boot.sh` now runs the
+[read-only X299 input preflight](../sources/check-intel-x299-stage-inputs.py).
+It derives the active patch rows from HAO's plan, adds the fixed KDK, `fl`,
+PatcherSupportPkg, Python, OpenCore and X299 reference rows, and checks every
+row's hash, source ownership and root path type. A directory-symlink root
+stops there, before HAO attempts to copy it. This preflight covers the
+**initial X299 image**; later physical snapshot fixes follow their own
+source and deployment records.
+
+Attach the staged kit as read-only or snapshot-backed media and the work image as a writable virtual disk. In the Tahoe Recovery shell in that VM run:
 
 ```sh
 /bin/sh /Volumes/HAOX299KIT/assemble.sh
