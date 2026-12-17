@@ -7,6 +7,8 @@
 | Entry | Contents | HAO Golden Gate evidence |
 | --- | --- | --- |
 | Radeon VII / Vega 20 | [Two HAO x86_64 helper binaries, source, hashes and an offline build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/tree/main/drivers/radeon-vii-26b131). Use the [X299 overlay builders](../tools/renderbox/README.md) and locally obtained matching Apple inputs for the full system. | Physical X299/Radeon VII result for the specified `26B131` build. The helper package is not a complete graphics driver or an installer. |
+| Intel HD 630 / Kaby Lake | [litemint09's HP ProDesk HAO port and graphics record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/INTEL-IGPU.md#intel-hd-graphics-630-kaby-lake) | Contributor-reported visible Golden Gate desktop on physical hardware, using the generic HAO build workflow described in this repository. Metal render/readback and a complete graphics test remain open. |
+| Intel HD 5500 / Broadwell | [litemint09's generic HAO boot record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/INTEL-IGPU.md#intel-hd-graphics-5500-broadwell) | Contributor-reported boot with severe flicker; no demonstrated hardware acceleration. |
 | RX 580/590, Vega 56/64, RX 5700, RX 6600/6650, RX 6800/6900/6950 | [Apple donor porting briefs](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/APPLE-DONOR.md) | No HAO Golden Gate hardware result for these cards. |
 | RX 6700/6750, RX 6400/6500, RX 7000 including RX 7700 XT/7800 XT, RX 9060/9070 | [NullMoth and RX4Darwin source references](https://github.com/kgp-macPro/HAO-Graphics-Stacks#readme) with per-family porting briefs | Experimental upstream research; no HAO Golden Gate hardware result for these cards. |
 

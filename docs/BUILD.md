@@ -81,6 +81,8 @@ The [exact variant ledger and guarded Tahoe-host producer](https://github.com/kg
 
 The public handoff closes the **missing archive and provenance gap** for the initial Runtime variant. A complete fresh-machine X299 rebuild of the Runtime, Apple donor roles and later physical snapshot chain remains unverified; the published initial assembly recipe must not be described as a byte-for-byte reconstruction of the current installed system.
 
+There is already public evidence that this guide helps on **other hardware**: [litemint09's HP ProDesk report](https://www.insanelymac.com/forum/topic/363527-macos-27-via-hao-patcher-on-hp-prodesk-400-g3-mini/) explicitly credits HAO-X299 for the generic VM profile, Golden Gate image and SSD installation. He reports first trying the approach on a Broadwell HD 5500 laptop before the HD 630 ProDesk; see his [HD 5500 walkthrough](https://github.com/Litemint09/HowTo-Hao-Patcher). Those community results support reuse of the workflow, while leaving the exact X299 Runtime, donor and later snapshot reproduction boundary above intact.
+
 **Native donor hash clarification.** Our measured `tahoe_native_donors` row is
 `17d2cd6e385d9b4bd887f58a2d5ba6e2adf3e7773034bd8c308d1fce477576a7`.
 The upstream canonical row is
