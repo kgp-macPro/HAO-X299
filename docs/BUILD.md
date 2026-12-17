@@ -38,7 +38,9 @@ git -C build/intel-stage-source apply "$kit/patches/0001-hao-patcher-x299-local.
 )
 ```
 
-The [pinned HAO build guide](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/building.md) describes the upstream maintainers' VM flow. Use its [input manifest and producers](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/inputs.md) to acquire the inputs for this Intel flow. Obtain the matching KDK from Apple Developer and verify its build identity. Use `tools/tahoe-donors` for the donor roles. The Tahoe installer used here has SHA-256 `3d9551b7a18c1fa2f86e7002a132ec3db34d7915fa842cb1e890480b51be4ef3`.
+The [pinned HAO build guide](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/building.md) describes the upstream maintainers' VM flow. Use its [input manifest and producers](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/inputs.md) to acquire the inputs for this Intel flow. Obtain the matching KDK from Apple Developer and verify its build identity. The retained `Kernel_Debug_Kit_26.7.3_build_25G342.dmg` has SHA-256 `219f27c7e039b6ab3426496e0d5852d55a31d00b3d3984d855cba04377c5dba0`. Use `tools/tahoe-donors` for the donor roles. The Tahoe installer used here has SHA-256 `3d9551b7a18c1fa2f86e7002a132ec3db34d7915fa842cb1e890480b51be4ef3`.
+
+The retained OpenCore 1.0.5 archives also have exact pins: `OpenCore-1.0.5-RELEASE.zip` is `2608743afe81001114a85b6fba6555edbc43813b82538e1f70220aeb0662d8be`, `OpenCore-1.0.5-DEBUG.zip` is `db0720000455502b34ad5a0fc53114f7cd6d388bc6af7636e8a530276a6bf0a1`, and the local `ocvalidate` binary is `cf4e2fa53fee10f57a5bf8437b9b1f88ef0eb11f7604a44f54307ef6e8fe1d1b`. Verify the archive and validator actually used; the release and debug packages serve different roles in this kit.
 
 ## Produce and register the X299 inputs
 
@@ -53,6 +55,31 @@ The [pinned HAO build guide](https://github.com/lythka/hao-patcher/blob/b3367205
    ```
 
 The X299 patch records the hashes and lock layout of the measured build. Point each local row at your actual output and hash it with HAO's lock rules before staging. The supplied [input registrar](../sources/register-intel-x299-inputs.py) regenerates the donor, shim and runtime rows for the layout below. Rebuild the Tahoe KernelCollectionBuilder and firmlink tool using the pinned HAO producers and update their lock rows to match your files. Required source trees, including the patched Patcher and local EFI directories, are laid out relative to this kit.
+
+### The missing HAO Runtime release asset
+
+HAO Patcher's pinned Runtime archive was unavailable during the initial X299 build; the release URL returned HTTP 404. We built a local Runtime from the pinned `hao-runtime` source and recorded its actual output instead of labeling it as HAO's canonical release asset.
+
+On 16 December, we made a [public archive of the retained X299 variant](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/f4ad164d9cd7bdc21852b8bda6714e7773c63b4c/ports/z790-navi21/firstboot/assets/hao-runtime-26B131-5a7d3fc49758-public.tar.gz). This archive was published **after** the original X299 assembly; it is a reproducibility handoff of the retained output, not a file the November build downloaded. All 1,942 archived payload files byte-match the retained X299 payload. It contains HAO-owned binaries, generators and zeroed stub skeletons. The completed Apple-derived stubs and modified `dyld` are generated locally from the exact 26B131 System image, Rosetta x86_64 cache and OS/App cryptexes and are not in the archive. Its `GENERATE.md` describes those inputs and checks.
+
+| Check | Initial X299 variant | HAO canonical pin |
+| --- | --- | --- |
+| Public source archive SHA-256 | `1f3b080664321981ed176d18ccdd152e3687c46943e0e127a2686c8d5d801935` | `a036e33c0d37abaf4a1f1afc8e07af46940cb8f0eb4a074022b54c7457153a3b` |
+| Full payload manifest SHA-256 | `2df3305851df959fead720161053a57571dab529a1b8d3efa894724eb3683972` | `19efe61f1212314cfad0f4cc5b32a2b605d7ec4e7903791f5c9035c0535e51ee` |
+| Complete `hao_runtime` input row | `7ebd3912bf1ab7be68dd0277ddfceb21f794986425e71a65e14264085e1ef7df` | `a9fff2dada2fde376028c86a11c66a406fa1fa42aafda5bc1e2b900e40896bdc` |
+| Source-built `codeid_carrier` input row | `09790685b69650f494ab82c3b7d610b00354a121ac722e26a62ff71d31abe48e` | `16120d970182b199587ceb963fe718d907eca038826126097e18a30db7e7cb7d` |
+
+From the X299 kit root, fetch and verify the immutable public archive. The expected archive hash is in the table above:
+
+```sh
+git clone https://github.com/kgp-macPro/HAO-Graphics-Stacks.git upstream/HAO-Graphics-Stacks
+git -C upstream/HAO-Graphics-Stacks checkout --detach f4ad164d9cd7bdc21852b8bda6714e7773c63b4c
+shasum -a 256 upstream/HAO-Graphics-Stacks/ports/z790-navi21/firstboot/assets/hao-runtime-26B131-5a7d3fc49758-public.tar.gz
+```
+
+The [exact variant ledger and guarded Tahoe-host producer](https://github.com/kgp-macPro/HAO-Graphics-Stacks/tree/f4ad164d9cd7bdc21852b8bda6714e7773c63b4c/ports/z790-navi21/firstboot) record the source hashes, archive inspection, local completion, HAO lock changes and output checks. That producer is **Z790-specific** and must not be run as an X299 installation command. For X299, complete the Runtime using HAO's pinned `tools/hao-runtime-on-mac` against the locally verified Apple images, then verify the retained full payload manifest and HAO row before registration. The CodeID carrier is built from the clean pinned Runtime source using `patches/golden-gate-userspace/src/codeid/make`; its retained `build.json` records the five source hashes and object hashes. The local X299 registrar above records the resulting hashes in the X299 lock rows. The X299 payload had 2,905 files, 963 embedded programs and 961 stub identities; it omitted the external interface units, prebuilt ABI thunks, Swift async provider and AOT. The later Control Center work supplied a separate, matching interface/thunk set; this original archive alone does not reproduce that later physical state.
+
+The public handoff closes the **missing archive and provenance gap** for the initial Runtime variant. A complete fresh-machine X299 rebuild of the Runtime, Apple donor roles and later physical snapshot chain remains unverified; the published initial assembly recipe must not be described as a byte-for-byte reconstruction of the current installed system.
 
 **Native donor hash clarification.** Our measured `tahoe_native_donors` row is
 `17d2cd6e385d9b4bd887f58a2d5ba6e2adf3e7773034bd8c308d1fce477576a7`.
