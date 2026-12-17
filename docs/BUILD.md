@@ -105,8 +105,11 @@ row excludes `build.json` but includes its other recorded files, such as
 directly, though metadata recorded *inside* a JSON file changes that file's
 bytes. A matching filename list alone cannot identify the cause of a mismatch.
 Compare file checksums, modes, symlinks and generated manifests before
-attributing it to metadata. A stray Finder `.DS_Store` should be excluded by
-the donor recipe; it is not evidence that a different native row is equivalent.
+attributing it to metadata. The donor recipe should produce no Finder
+`.DS_Store`; if Finder adds one inside a registered donor tree later, HAO's
+folder-row hash includes it. Removing only that file can restore the original
+hash if no other entry changed. It cannot establish that the separate X299
+native-donor variant equals the upstream canonical row.
 
 | Local path | Contents |
 | --- | --- |
