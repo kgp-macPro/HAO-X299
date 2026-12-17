@@ -1,5 +1,9 @@
 # Intel-only build for 26B131
 
+**This guide builds the initial X299 image.** Start with [the build-path map](BUILD-PATHS.md)
+to choose between that image, an individual later fix and the current
+physical installation. The latter is not yet a verified single rebuild.
+
 Already using experimental.3 with files or accounts to preserve? Start with
 [Moving from experimental.3 toward experimental.4](UPGRADING-EXPERIMENTAL-3-TO-4.md).
 The present .4 pre-release is not an in-place upgrade installer.

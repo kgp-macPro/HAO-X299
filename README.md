@@ -6,7 +6,7 @@ Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS
 
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
-[What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
+[What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
 
 **Release boundary:** The current physical installation has advanced beyond the published [experimental.4 EFI candidate](https://github.com/kgp-macPro/HAO-X299/releases/tag/v0.1.0-experimental.4). That exact EFI archive has passed static checks but has not had a physical regression boot; the later AirDrop and Apple Watch patches are public source, not a complete System/Data installation package.
 

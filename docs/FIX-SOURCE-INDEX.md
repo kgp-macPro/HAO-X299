@@ -1,5 +1,8 @@
 # Fixes, source and reproducibility for the physical X299
 
+For an ordered entry point, see [X299 build paths and reproducibility](BUILD-PATHS.md).
+This index records individual changes; it is not an installation sequence.
+
 This index maps the **changes used or tested on the physical ASUS WS X299 Sage/10G** running Golden Gate 27.2.1 (`26B131`) to their source, build instructions and evidence. It is an index of this installation, not a claim that every change is portable or that the published experimental.4 EFI reproduces the later System/Data state. The [build guide](BUILD.md) pins HAO Patcher and HAO Runtime and explains the locally supplied Apple inputs. The [provenance record](PROVENANCE.md) credits upstream work.
 
 **How to read the status column:** **Recipe** means source plus a documented build or configuration path are public. **Source** means inspectable source is public, but a complete rebuild/deployment of the exact physical candidate is not yet documented. **Record** means the observed change and test are documented, but its exact source delta or production recipe is still missing. A photo, log, snapshot XID or checksum is evidence of the stated test; it is not source code or a reproducible installation method. Generated Apple binaries, private EFI values and licensed third-party binaries are not distributed here.
