@@ -24,8 +24,10 @@ Use this kit as the working directory. Keep the upstream pins separate from the 
 kit="$(pwd -P)"
 mkdir -p upstream build tmp
 git clone https://github.com/lythka/hao-patcher.git upstream/hao-patcher
+git -C upstream/hao-patcher fetch origin b3367205d7244fb4289a186cb487fea3f3a40235
 git -C upstream/hao-patcher checkout --detach b3367205d7244fb4289a186cb487fea3f3a40235
 git clone https://github.com/lythka/hao-runtime.git upstream/hao-runtime
+git -C upstream/hao-runtime fetch origin 5a7d3fc49758f1555042a5a6f0fb6523a56b124b
 git -C upstream/hao-runtime checkout --detach 5a7d3fc49758f1555042a5a6f0fb6523a56b124b
 git clone --no-hardlinks upstream/hao-patcher build/intel-stage-source
 git -C build/intel-stage-source checkout --detach b3367205d7244fb4289a186cb487fea3f3a40235
@@ -37,6 +39,8 @@ git -C build/intel-stage-source apply "$kit/patches/0001-hao-patcher-x299-local.
     --locks pipeline/inputs/golden/26B131:pipeline/inputs/25G342:pipeline/inputs/common
 )
 ```
+
+Both historical pins are still available on GitHub, but a fresh clone of the current default branch no longer includes either commit. On 17 December 2026, we reproduced the resulting `fatal: unable to read tree` error for both repositories and verified that fetching each commit by its full hash before checkout resolves it. The two explicit `fetch` commands above are therefore required for a fresh clone; they do not change a system installation or EFI.
 
 The [pinned HAO build guide](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/building.md) describes the upstream maintainers' VM flow. Use its [input manifest and producers](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/docs/inputs.md) to acquire the inputs for this Intel flow. Obtain the matching KDK from Apple Developer and verify its build identity. The retained `Kernel_Debug_Kit_26.7.3_build_25G342.dmg` has SHA-256 `219f27c7e039b6ab3426496e0d5852d55a31d00b3d3984d855cba04377c5dba0`. Use `tools/tahoe-donors` for the donor roles. The Tahoe installer used here has SHA-256 `3d9551b7a18c1fa2f86e7002a132ec3db34d7915fa842cb1e890480b51be4ef3`.
 
