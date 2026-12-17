@@ -30,7 +30,9 @@ of today's installed snapshot.
    with their actual HAO lock-row hashes. The missing upstream Runtime
    archive is handled as a named local variant with a public HAO-owned
    [source archive and ledger](BUILD.md#the-missing-hao-runtime-release-asset),
-   not as the unavailable canonical release asset.
+   not as the unavailable canonical release asset. Check the separate
+   [KDK, firmlink and PatcherSupportPkg staging rows](BUILD.md#check-the-three-staging-support-inputs)
+   before `golden-run`.
 3. **Link and bind the kernel collection.** Use the [measured kernel repair
    chain](KERNEL-REPAIRS-26B131.md) and its matching IntelCommpage ABI. The
    bootstrap BootKC is an input to repairs, not a bootable result. Bind the

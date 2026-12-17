@@ -64,6 +64,40 @@ The retained OpenCore 1.0.5 archives also have exact pins: `OpenCore-1.0.5-RELEA
 
 The X299 patch records the hashes and lock layout of the measured build. Point each local row at your actual output and hash it with HAO's lock rules before staging. The supplied [input registrar](../sources/register-intel-x299-inputs.py) regenerates the donor, shim and runtime rows for the layout below. Rebuild the Tahoe KernelCollectionBuilder and firmlink tool using the pinned HAO producers and update their lock rows to match your files. Required source trees, including the patched Patcher and local EFI directories, are laid out relative to this kit.
 
+### Check the three staging-support inputs
+
+The registrar above handles the X299 donor, helper and repair variants; it does
+**not** register three separate rows that HAO's `golden-first` staging also
+requires. Before running `golden-run`, check all three in the patched
+`build/intel-stage-source` checkout:
+
+| HAO row | Initial X299 build | Source |
+| --- | --- | --- |
+| `kdk` | `219f27c7e039b6ab3426496e0d5852d55a31d00b3d3984d855cba04377c5dba0` | Apple `Kernel_Debug_Kit_26.7.3_build_25G342.dmg`, registered at `store/inputs/kdk-25G342/` |
+| `fl` | `8c40ed1edb2d7adc5ecd3d23f25e1696100ae90b90f27cf78157aca5fd3277fd` | Local Xcode 26.5 build from the pinned HAO `pipeline/unpack/pristine-tools/fl.c` and `ent.plist`, registered at `store/artifacts/fl-x299-xcode26.5/fl` |
+| `psp_2.0.5` | `1c290781bc726759ff37a110ffcb7182a6c6fd3d8ebce112d134d482c8de52a3` | [Dortania PatcherSupportPkg 2.0.5 Universal-Binaries.dmg](https://github.com/dortania/PatcherSupportPkg/releases/download/2.0.5/Universal-Binaries.dmg), registered at `store/inputs/psp-2.0.5/` |
+
+The `fl` pin is a measured **local variant**; upstream HAO's canonical release
+row is `b4fb876f0d60f5f63c274fa9115be1196575b0f5f1037fa94b23f53ca8f7140e`.
+The [X299 source patch](../patches/0001-hao-patcher-x299-local.patch)
+records both hashes and the local store path. HAO's `build-fl` producer writes
+the binary and a `build.json` source/toolchain record to a **new** output
+directory. A different toolchain can produce a different binary; record and
+review its real hash rather than assigning the measured X299 hash to it.
+
+```sh
+(
+  cd build/intel-stage-source
+  python3.14 -I pipeline/lock.py path pipeline/inputs/25G342 kdk
+  python3.14 -I pipeline/lock.py path pipeline/inputs/common fl
+  python3.14 -I pipeline/lock.py path pipeline/inputs/common psp_2.0.5
+)
+```
+
+Each `lock.py path` call verifies the file against its active row and stops
+if it is absent or mismatched. These are **three additional staging checks**,
+not replacements for the image's donor, OpenCore, EFI and kernel-repair checks.
+
 **Protected Runtime inputs.** The pinned HAO `pipeline/make-on-mac` mounts the Golden Gate System image with ownership enabled and copies root-owned, setuid executables such as `usr/libexec/security_authtrampoline` into its temporary root view. Running that completion stage as an ordinary user can stop with `PermissionError`; run **HAO's `make-on-mac` stage through `sudo` from that user's Tahoe Terminal**. HAO then hands the verified working files to the invoking user and runs `tools/hao-runtime-on-mac` without root privileges, as its source requires. After an interrupted root-view copy, use a fresh `--work` directory for the retry so HAO does not reuse an incomplete view. Verify the completed payload manifest and row hash before registration. This requirement concerns source-image preparation on the Tahoe host, not the physical X299 EFI or System snapshot.
 
 ### The missing HAO Runtime release asset
