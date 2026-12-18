@@ -241,6 +241,41 @@ The end-link changes the offsets that the boot patches and IntelCommpage table d
 
 The QEMU test used a virtual NVMe without SATA, Standard VGA, a VM-only MCE reporter disabler and eight OVMF-specific Booter changes. Keep that test on its own copy. The published EFI template does not contain the VM-only settings or a Darwin-27 FileVault patch. The [release candidate record](../evidence/release-candidate.json) describes the three ESP changes after assembly. Reproduction from a second clean machine remains unverified.
 
+### Transfer the initial image to a dedicated X299 test disk
+
+The physical X299 test used an **80 GiB raw, whole-disk image** derived from the
+release candidate above, then wrote it to a dedicated Samsung 970 PRO 1 TB.
+The image SHA-256 was
+`d3748862c4d923d4dc0ef6852d4256909c820b2655bdcf7659a583dbe7e8d1c3`.
+The [physical deployment record](../evidence/physical-deployment.json) reports
+the image size, readback hash, resized APFS capacity, 701 checked EFI files,
+both collection hashes and a native boot. This stage happened after the VM
+assembly; booting the VM image alone did not install the physical SSD.
+
+The local transfer first checked the complete source hash, GPT CRCs and the
+expected EFI/APFS partition layout. It identified the target by its current
+hardware model, serial number, capacity, physical bus, 512-byte logical
+sector size and existing partition identities; the `diskN` value was resolved
+again on that boot. The source and working files were on a different volume.
+A sparse-file preflight checked the proposed backup-GPT relocation. Only then
+did the transfer unmount the target, recheck its identity, write the raw image
+through the exclusive whole-disk device, and hash the full 80 GiB readback.
+It moved the backup GPT to the physical end of the larger SSD, updated the
+protective MBR and primary GPT, checked both GPT tables and the APFS volume
+group, ran `diskutil verifyDisk`, expanded the APFS container and verified the
+disk again. The [first-boot guide](FIRST-BOOT.md) covers the subsequent
+FileVault, display and Metal checks.
+
+The historical transfer program is bound to the owner's private drive
+identity, prior partitions and local image path; it is **not** a public,
+general-purpose disk writer. This guide records the measured transfer and
+verification sequence, but does not yet supply a second-machine-tested
+physical write command. A new build needs its own guarded target selection
+and a checked image/EFI before any whole-disk write. In particular, the Z790
+100 GiB file image and ADATA SU630 require their own target identity and
+post-write checks; the X299 disk identifiers and collection hashes do not
+apply to them.
+
 ## Desktop overlays and rollback
 
 Assemble a base 26B131 system first. Apply [the compressed-hardlink fix](../tools/apfs-livepatch/README.md) to the local pinned HAO Patcher checkout before using live patch on APFS. Keep the patched HAO tools and local overlays with the test image.

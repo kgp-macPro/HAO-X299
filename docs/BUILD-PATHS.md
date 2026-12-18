@@ -38,9 +38,12 @@ of today's installed snapshot.
    bootstrap BootKC is an input to repairs, not a bootable result. Bind the
    OpenCore repairs to the **final image's own** BootKC.
 4. **Assemble the image and EFI.** Follow [file-backed assembly and checks](BUILD.md#assemble-and-verify)
-   in the Tahoe Recovery VM, then inspect the [release-candidate record](../evidence/release-candidate.json)
-   and [physical first-boot checks](FIRST-BOOT.md). The QEMU EFI and physical
-   MacPro7,1 EFI have different roles.
+   in the Tahoe Recovery VM, then inspect the [release-candidate record](../evidence/release-candidate.json).
+   The QEMU EFI and physical MacPro7,1 EFI have different roles.
+5. **Transfer and boot on the dedicated SSD.** Follow the [measured physical
+   transfer sequence and its stated reproduction boundary](BUILD.md#transfer-the-initial-image-to-a-dedicated-x299-test-disk),
+   then the [physical first-boot checks](FIRST-BOOT.md). The repository does
+   not yet provide a general whole-disk write command for a new machine.
 
 This is the most coherent published path for the **initial** build. The
 [input variant ledger](../evidence/input-variants.json) and
