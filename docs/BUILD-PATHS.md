@@ -43,7 +43,9 @@ of today's installed snapshot.
 5. **Transfer and boot on the dedicated SSD.** Follow the [measured physical
    transfer sequence and its stated reproduction boundary](BUILD.md#transfer-the-initial-image-to-a-dedicated-x299-test-disk),
    then the [physical first-boot checks](FIRST-BOOT.md). The repository does
-   not yet provide a general whole-disk write command for a new machine.
+   not yet provide a general whole-disk write command for a new X299 machine.
+   The Z790 / ADATA-specific transfer is documented separately in
+   [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD-PATH.md).
 
 This is the most coherent published path for the **initial** build. The
 [input variant ledger](../evidence/input-variants.json) and

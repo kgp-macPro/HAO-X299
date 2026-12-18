@@ -270,11 +270,13 @@ The historical transfer program is bound to the owner's private drive
 identity, prior partitions and local image path; it is **not** a public,
 general-purpose disk writer. This guide records the measured transfer and
 verification sequence, but does not yet supply a second-machine-tested
-physical write command. A new build needs its own guarded target selection
-and a checked image/EFI before any whole-disk write. In particular, the Z790
-100 GiB file image and ADATA SU630 require their own target identity and
-post-write checks; the X299 disk identifiers and collection hashes do not
-apply to them.
+physical write command for an X299 replacement disk. A new build needs its
+own guarded target selection and a checked image/EFI before any whole-disk
+write. The [Z790 / ADATA-specific build and transfer guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD-PATH.md)
+now supplies its own target identification, image readback, GPT relocation,
+APFS growth and EFI comparison. Dogansan reports that its read-only preflight
+passed; the physical transfer and boot are not yet reported. The X299 disk
+identifiers and collection hashes do not apply to Z790.
 
 ## Desktop overlays and rollback
 
