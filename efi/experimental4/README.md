@@ -36,6 +36,11 @@ path (SHA-256 `b671a487460b26bc5db0f7f3e7149d40f0c0c53a9e42930ba9081286d178162d`
 OpenCore loads this driver; our local build notes identify it as a matched
 Tahoe APFS input. The archive is not a macOS System image or installer.
 
+The archive also contains **CryptexFixup 1.0.5** (`EFI/OC/Kexts/CryptexFixup.kext`),
+enabled once in `Kernel/Add`; `boot-args` includes `-crypt_force_avx` for the
+AVX2 CPU. Both bundled files match the pinned OCLP release hashes recorded in
+the [X299 build guide](../../docs/BUILD.md#produce-and-register-the-x299-inputs).
+
 Before use, set your **own** SMBIOS identity, review the X299-specific ACPI
 and device properties, and regenerate the BootKC-bound patches for your
 assembled image as described in the [build guide](../../docs/BUILD.md).
