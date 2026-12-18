@@ -274,8 +274,9 @@ physical write command for an X299 replacement disk. A new build needs its
 own guarded target selection and a checked image/EFI before any whole-disk
 write. The [Z790 / ADATA-specific build and transfer guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD-PATH.md)
 now supplies its own target identification, image readback, GPT relocation,
-APFS growth and EFI comparison. Dogansan reports that its read-only preflight
-passed; the physical transfer and boot are not yet reported. The X299 disk
+APFS growth and EFI comparison. Dogansan reports that the 100 GiB physical
+readback, APFS growth and 428-file EFI comparison passed; his first Z790 boot
+is not yet reported. The X299 disk
 identifiers and collection hashes do not apply to Z790.
 
 ## Desktop overlays and rollback
