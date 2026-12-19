@@ -2,6 +2,18 @@
 
 Use a confirmed local test image on a dedicated drive whose contents may be replaced. Match the physical model, serial and current partitions before imaging. Verify the source hash and the full written image prefix before adjusting the backup GPT. Verify the two GPT tables, then the APFS volume group and ESP, keeping the matched target identity throughout. If resizing APFS, check the group and both GPT copies again. For this experiment the owner reserved a Samsung 970 PRO. A separate Tahoe drive and its Broadcom production EFI are the rollback path.
 
+Before the first setup boot, check the private OpenCore config: `prev-lang:kbd`
+must be absent from `NVRAM/Add` and present once in `NVRAM/Delete` under Apple's
+`7C436110-AB2A-4BBB-A880-FE41995C9F82` GUID. The published X299 template and
+experimental.4 EFI candidate already have this setting. If a separate drive
+has FAT16, FAT32 or exFAT **data** volumes, temporarily disconnect that drive
+for the first setup boot. The initial X299 setup waited while an extra exFAT
+data volume was present; it reached Finder after the other drives were
+isolated. Leave the Golden Gate target and its FAT EFI connected. APFS/HFS+
+data drives may remain. Reconnect the other drives after setup. This changes
+neither the image nor the data on those drives; the later
+[filesystem work](DECEMBER-9-FILESYSTEMS.md) is a separate post-boot step.
+
 1. Select the test drive’s UEFI entry from the ASUS one-time boot menu. Select Golden Gate in OpenCore and connect the display directly to Radeon VII.
 2. Complete local setup. At FileVault choose **Later**, then continue without FileVault. Stop at that dialog if your build offers no opt-out.
 3. At the desktop record the build and encryption state before gathering graphics results.

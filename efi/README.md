@@ -20,6 +20,12 @@ Keep a single copy of each placeholder field. Supply the ACPI tables, port map, 
 
 The kernel patch entries represent the tested BootKC. Regenerate them with HAO's binder for each newly linked collection and validate with matching OpenCore 1.0.5 `ocvalidate`. Keep the existing Tahoe FileVault guard limited to Darwin 21–25. Select **Later** in the Golden Gate FileVault prompt. The tested boot path used Tahoe's `apfs_aligned.efi`, APFS `GlobalConnect` and `-crypt_force_avx`. The desktop baseline had WhateverGreen and RadeonBoost disabled.
 
+For the first Golden Gate setup, the published template and experimental.4
+candidate omit `prev-lang:kbd` from `NVRAM/Add` and include it once in
+`NVRAM/Delete` under Apple's NVRAM GUID. Preserve that setting in your private
+EFI; otherwise the Language Chooser may not appear. See the
+[first-boot steps](../docs/FIRST-BOOT.md).
+
 ## Local inputs and BootKC binding
 
 Supply matching OpenCore 1.0.5 `BOOTx64.efi`, `OpenCore.efi`, `OpenRuntime.efi`, `OpenCanopy.efi`, its resources, HfsPlus and the Tahoe APFS driver. Bring compatible ACPI tables, a board-specific USB map, and the enabled local kext bundles listed in the dependency inventory, including Lilu, VirtualSMC, CpuTscSync, RTCMemoryFixup, IntelLucy, AGPMEnabler, RestrictEvents, the board and display injectors, CryptexFixup, IntelCommpage and HaoExec. Confirm each device path and board table before enabling its entry.

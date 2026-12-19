@@ -287,12 +287,24 @@ The initial X299 hardware boot showed Apple's `Installer Progress` bar even
 after `-v debug=0x100` was added. Those arguments made the kernel's verbose
 phase visible; the bar appeared later in userspace during `loginwindow Boot`.
 The Language Chooser became visible when `prev-lang:kbd` was removed from
-OpenCore `NVRAM/Add` and cleared through `NVRAM/Delete`. After a language was
-selected, Setup Assistant waited on a filesystem operation while another drive's exFAT partition was
-present. The first Finder boot used the same X299 installation with other
-physical drives isolated. This hardware sequence is a diagnostic history,
-not an extra image-build step. It does not show a switch that keeps kernel
-verbose text on screen throughout the userspace setup phase.
+OpenCore `NVRAM/Add` and cleared through `NVRAM/Delete`. The published X299
+config template and experimental.4 EFI candidate have that combination. Check
+the **private EFI actually used for the first boot**: the Apple NVRAM GUID must
+have no `prev-lang:kbd` in `Add` and exactly one in `Delete`. `ocvalidate`
+checks the plist schema, not this first-boot condition.
+
+After a language was selected, Setup Assistant waited on a filesystem
+operation while another drive's exFAT data partition was present. The first
+Finder boot used the same X299 installation with other physical drives
+isolated. For a fresh physical setup, temporarily disconnect additional drives
+with FAT16, FAT32 or exFAT **data** volumes before the first boot; keep the
+X299 target and its FAT EFI partition connected. APFS/HFS+ data drives may
+remain. Reconnect the other drives after setup. This is an isolation step
+based on the observed X299 wait, not a finding that every FAT partition blocks
+setup. The later [filesystem fixes](DECEMBER-9-FILESYSTEMS.md) were applied
+after the desktop boot and are not required to rebuild the initial image.
+Neither the language setting nor the drive isolation keeps kernel verbose
+text on screen throughout the userspace setup phase.
 
 Assemble a base 26B131 system first. Apply [the compressed-hardlink fix](../tools/apfs-livepatch/README.md) to the local pinned HAO Patcher checkout before using live patch on APFS. Keep the patched HAO tools and local overlays with the test image.
 
