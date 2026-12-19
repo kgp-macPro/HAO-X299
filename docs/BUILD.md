@@ -281,6 +281,19 @@ apply to Z790.
 
 ## Desktop overlays and rollback
 
+### Physical first-boot progress bar
+
+The initial X299 hardware boot showed Apple's `Installer Progress` bar even
+after `-v debug=0x100` was added. Those arguments made the kernel's verbose
+phase visible; the bar appeared later in userspace during `loginwindow Boot`.
+The Language Chooser became visible when `prev-lang:kbd` was removed from
+OpenCore `NVRAM/Add` and cleared through `NVRAM/Delete`. After a language was
+selected, Setup Assistant waited on a filesystem operation while another drive's exFAT partition was
+present. The first Finder boot used the same X299 installation with other
+physical drives isolated. This hardware sequence is a diagnostic history,
+not an extra image-build step. It does not show a switch that keeps kernel
+verbose text on screen throughout the userspace setup phase.
+
 Assemble a base 26B131 system first. Apply [the compressed-hardlink fix](../tools/apfs-livepatch/README.md) to the local pinned HAO Patcher checkout before using live patch on APFS. Keep the patched HAO tools and local overlays with the test image.
 
 - Build the [four-module desktop profile](../tools/desktop-profile/README.md) with the pinned HAO Runtime and an Apple-signed Tahoe 25G422 Intel Finder agent. Keep this donor separate from the 25G342 base assembly.
