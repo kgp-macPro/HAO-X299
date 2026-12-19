@@ -8,7 +8,9 @@ For dogansan's ASUS Z790 Dark Hero and RX 6800 XT, use the separate
 [HAO / Navi 21 installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md)
 and [post-boot plan](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/POST-BOOT.md).
 That physical build has reached the Golden Gate desktop with RX 6800 XT
-DisplayPort output. Its board EFI, GPU overlay and transfer checks complement
+DisplayPort output; its separate [RenderBox and icon-cache stages](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/RENDERBOX-TRIAL.md)
+subsequently restored icons, menu bar graphics and Liquid Glass in dogansan's
+physical report. Its board EFI, GPU overlay and transfer checks complement
 the X299/Radeon VII procedure here; the two machine recipes are not
 interchangeable. See the [reported result and limits](GRAPHICS-STACKS.md).
 
