@@ -4,6 +4,14 @@
 to choose between that image, an individual later fix and the current
 physical installation. The latter is not yet a verified single rebuild.
 
+For dogansan's ASUS Z790 Dark Hero and RX 6800 XT, use the separate
+[HAO / Navi 21 installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md)
+and [post-boot plan](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/POST-BOOT.md).
+That physical build has reached the Golden Gate desktop with RX 6800 XT
+DisplayPort output. Its board EFI, GPU overlay and transfer checks complement
+the X299/Radeon VII procedure here; the two machine recipes are not
+interchangeable. See the [reported result and limits](GRAPHICS-STACKS.md).
+
 Already using experimental.3 with files or accounts to preserve? Start with
 [Moving from experimental.3 toward experimental.4](UPGRADING-EXPERIMENTAL-3-TO-4.md).
 The present .4 pre-release is not an in-place upgrade installer.
