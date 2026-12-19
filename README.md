@@ -117,6 +117,12 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 19, 2026 · Breakthrough: Golden Gate reaches the desktop on Z790 with RX 6800 XT 🎉
+
+**Dogansan reports a successful physical macOS 27.2.1 (`26B131`) desktop boot on his ASUS Z790 Dark Hero with a Gigabyte RX 6800 XT.** We built the Z790 image from the pinned HAO and Tahoe inputs, added the Navi 21 graphics candidate and CryptexFixup, verified the 100 GiB image and EFI, and checked the guarded transfer to a dedicated ADATA SU630 SATA SSD. DisplayPort output, wired Ethernet and System Settings work in his first desktop report. The initial setup required `agdpmod=pikera`, a Language Chooser NVRAM correction and temporary isolation of three other NVMe drives.
+
+This establishes a **boot and display milestone**, not yet a qualified Navi 21 acceleration or complete desktop release. Metal shader and render/compute readback, Finder/Dock icons, Control Center, menu bar symbols, filesystems and RenderBox remain in the [ordered post-boot work](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/POST-BOOT.md). The [complete Z790 / RX 6800 XT build and installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md) complements our [X299 build guide](docs/BUILD.md); each has its own board EFI and GPU inputs. Credit to [lythka and the HAO contributors](https://github.com/lythka/hao-patcher) for the foundation and to dogansan for the physical Z790 build and testing.
+
 ### December 12, 2026 · Breakthrough: wireless Continuity Camera completes the core X299 integration 📱📷
 
 **The iPhone 18 Pro now delivers live camera video wirelessly to both QuickTime and FaceTime on our physical Golden Gate 27.2.1 (`26B131`) X299.** We tested QuickTime first: it showed the iPhone camera over USB. After disconnecting the cable, the owner reconnected the camera in QuickTime over Wi-Fi and obtained a new live view. The `ContinuityCaptureAgent` trace reported `Wired:0` at 02:23:47 and 31 dispatched iPhone video frames during the second at 02:24:46. Only after the QuickTime test did we open FaceTime, where the iPhone live view appeared with `iPhone 18 Pro Camera` selected, also without USB.
