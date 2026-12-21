@@ -1,5 +1,11 @@
 # December 16 physical X299 UI responsiveness A/B
 
+**Later result (December 20):** lag developed before 20 hours on XID `739358` and became severe after roughly 14 hours across multiple apps, including Mail and System Settings. The
+December 16 four-hour improvement did not persist. The subsequent
+[scoped RenderBox trial](DECEMBER-20-SCOPED-RENDERBOX.md) records the long-uptime
+evidence, the FileProvider regression in its first source revision and the
+corrected XID `856185` result. The owner subsequently reported 21 hours of fluid operation on that new snapshot.
+
 This is a **physical Golden Gate 27.2.1 (`26B131`) result on the Radeon VII X299**, not a change to the published experimental.4 EFI or a general HAO release. Two separate, recoverable APFS System snapshots were tested. They address two observed symptoms and should not be treated as one proven root cause.
 
 ## Symptoms and isolation
@@ -30,7 +36,7 @@ The changed `RenderBox` hash reflects re-signing. The local deployment check com
 sh tools/renderbox/profiles/build-settings-skip.sh CLANG_PATH SDK_PATH NEW_OUTPUT_DIRECTORY
 ```
 
-The guarded local deploy selected snapshot **XID 739358** (UUID `63E5717A-A98A-4054-BDAD-7DC52F7BD831`), with XID 733292 retained as its direct fallback. After reboot, the owner reported that System Settings opened and switched between panes smoothly. About This Hack and the other previously tested desktop features also worked. After more than two hours, System Settings was still smooth. Brave was then started and left running. At more than four hours on this candidate, the owner reported that both System Settings and About This Hack remained smooth with Brave running. A read-only check of the three live RenderBox files in the table above and the WindowServer plist matched all candidate hashes. This is the current observed result on this X299. It does not identify which internal RenderBox call caused the old delay, establish an outcome after the previous roughly 13-hour failure interval, or qualify another GPU.
+The guarded local deploy selected snapshot **XID 739358** (UUID `63E5717A-A98A-4054-BDAD-7DC52F7BD831`), with XID 733292 retained as its direct fallback. After reboot, the owner reported that System Settings opened and switched between panes smoothly. About This Hack and the other previously tested desktop features also worked. After more than two hours, System Settings was still smooth. Brave was then started and left running. At more than four hours on this candidate, the owner reported that both System Settings and About This Hack remained smooth with Brave running. A read-only check of the three live RenderBox files in the table above and the WindowServer plist matched all candidate hashes. **This was an interim result:** the later systemwide deterioration is documented above. This A/B does not identify which internal RenderBox call caused the delay or qualify another GPU.
 
 ## Reproduction boundary and rollback
 

@@ -20,6 +20,7 @@ INSTALL_NAME = '@loader_path/rbfix.dylib'
 PATCHER = 'b3367205d7244fb4289a186cb487fea3f3a40235'
 CACHE_UUID = '262fa161f25b34f2b18bc7ed4369d620'
 EXTRACTED = 'c57899e8e4f2ece8a0c40454bb7b06a7fe1789dfe6fec82c7d1987d1b0d48f7b'
+SCOPED_HELPER = '5cc11bf5a0fd3907535e42e7cd82e7e94c9041e4ae08fffcf09c0d65e63bb20f'
 RESOURCES = {
     'default.metallib': '50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230',
     'archive.metallib': 'a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3',
@@ -97,11 +98,18 @@ def prepare(args):
         image.write_bytes(patched)
         image.chmod(0o755)
         adapter = version / 'rbfix.dylib'
-        run('/usr/bin/xcrun', '--sdk', 'macosx', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=26.0',
-            '-O2', '-fobjc-arc', '-dynamiclib', '-install_name', INSTALL_NAME,
-            '-framework', 'Foundation', '-framework', 'Metal', '-framework', 'CoreFoundation',
-            SOURCE / 'AgentRenderBoxFix.m', SOURCE / 'DestinationRead.m', '-o', adapter, env=env)
-        run('/usr/bin/codesign', '--force', '--sign', '-', adapter)
+        if args.scoped_helper:
+            if sha(args.scoped_helper) != SCOPED_HELPER:
+                raise ValueError('Scoped helper differs from the physically tested X299 binary')
+            run('/usr/bin/codesign', '--verify', '--strict', args.scoped_helper)
+            shutil.copyfile(args.scoped_helper, adapter)
+            adapter.chmod(0o755)
+        else:
+            run('/usr/bin/xcrun', '--sdk', 'macosx', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=26.0',
+                '-O2', '-fobjc-arc', '-dynamiclib', '-install_name', INSTALL_NAME,
+                '-framework', 'Foundation', '-framework', 'Metal', '-framework', 'CoreFoundation',
+                SOURCE / 'AgentRenderBoxFix.m', SOURCE / 'DestinationRead.m', '-o', adapter, env=env)
+            run('/usr/bin/codesign', '--force', '--sign', '-', adapter)
         run('/usr/bin/codesign', '--force', '--sign', '-', framework)
         run('/usr/bin/codesign', '--verify', '--strict', '--deep', framework)
         run('/usr/bin/otool', '-L', image)
@@ -128,6 +136,8 @@ def main():
     cli.add_argument('cache', type=Path, help='native 26B131 OS cache directory, with its x86_64 subcaches')
     cli.add_argument('resources', type=Path, help='original 26B131 RenderBox.framework/Versions/A/Resources')
     cli.add_argument('output', type=Path, help='new local HAO overlay directory')
+    cli.add_argument('--scoped-helper', type=Path,
+                     help='locally built, exact tested X299 scoped helper; default keeps historical builder')
     args = cli.parse_args()
     try:
         prepare(args)

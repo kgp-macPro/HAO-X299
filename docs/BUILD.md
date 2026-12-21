@@ -323,6 +323,36 @@ Assemble a base 26B131 system first. Apply [the compressed-hardlink fix](../tool
 - Build the [Radeon VII OpenGL and OpenCL overlay](../tools/radeon-opencl/README.md) from the original 26B131 X299 OpenGL input and the matching 25G342 compiler and cache inputs. The archived physical qualification used XID 211445.
 - Build the [Radeon VII MPSGraph overlay](../tools/mpsgraph-heap/README.md) from the original Radeon Metal bundle used in the 26B131 X299 assembly. The archived XID 219510 hardware run carried forward the OpenGL and OpenCL overlay and used XID 211445 as the rollback point. [RadeonBoost](../efi/README.md#optional-radeonboost-comparison) is a separate EFI option.
 
+For a **fresh X299 build**, first boot the base `26B131` image. Then build
+the corrected scoped Radeon VII RenderBox helper and its four-file overlay
+from your own matching Apple inputs; apply it as a separate first post-boot
+snapshot using the dry-run commands below. The base image recipe does not
+currently embed this later desktop fix. Use paths appropriate to your
+installation and a new output directory for each build:
+
+```sh
+x299="$HOME/HAO-X299"
+patcher="$HOME/hao-patcher" # pinned commit listed above
+py=/usr/local/lib/hao/python/bin/python3.12
+clang=/path/to/Intel-capable-Xcode/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+sdk=/path/to/matching-Xcode/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+cache=/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld
+resources=/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources
+helper="$HOME/x299-scoped-renderbox-helper-1" # new directory
+overlay="$HOME/x299-scoped-renderbox-first-1" # new directory
+
+sh "$x299/tools/renderbox/profiles/build-scoped-fileprovider.sh" "$clang" "$sdk" "$helper"
+"$py" -I -B "$x299/tools/renderbox/prepare.py" \
+  "$patcher" "$cache" "$resources" "$overlay" \
+  --scoped-helper "$helper/rbfix.dylib"
+cat "$overlay/manifest.json"
+```
+
+The [source and physical trial](DECEMBER-20-SCOPED-RENDERBOX.md) also give a
+**three-file snapshot update** for an X299 installation that already has a
+signed RenderBox helper. Do not use the four-file first-install overlay as
+that update: it would replace the installed shader resource.
+
 Run the HAO live-patch command only from the backed-up Golden Gate test system. Supply the path of the locally patched HAO executable and one locally built overlay. Confirm the dry run before applying. Reboot before starting another transaction.
 
 ```sh

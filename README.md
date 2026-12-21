@@ -14,9 +14,19 @@ The [HAO Graphics Stacks card index](https://github.com/kgp-macPro/HAO-Graphics-
 
 These are **test candidates**, with card-specific PCI IDs, source, hashes and remaining gates stated in the graphics library. A matching PCI personality or a built package is not evidence that Golden Gate boots, accelerates or renders correctly on that card. Each tester still needs a board-specific EFI and image, a recoverable physical test and a report. [Choose a card and follow its status](docs/GRAPHICS-STACKS.md).
 
+**Radeon VII RenderBox trial:** after the globally activated helper coincided
+with systemwide lag that became severe after roughly 14 hours, we narrowed activation to
+the known UI hosts. The corrected X299 test snapshot restores the login
+clock, dynamic icons, widgets, iWork windows, iCloud Settings and the About
+This Hack Network graph in the immediate test. The first scoped revision
+caused FileProvider crashes; the [corrected source, failure analysis and
+post-install staging route](docs/DECEMBER-20-SCOPED-RENDERBOX.md) are recorded
+together. The owner now reports 21 hours of fluid operation on the corrected
+snapshot with those functions intact. This is one X299 observation.
+
 ## Z790 / RX 6800 XT Golden Gate milestone
 
-Dogansan reports reaching the **macOS 27.2.1 (`26B131`) desktop on physical Z790 hardware** using the HAO image built with our five-bundle Navi 21 / RX 6800 XT userspace candidate. The guarded transfer to his dedicated ADATA SU630 passed readback and EFI checks. With `agdpmod=pikera`, the DisplayPort output came online; after the Language Chooser correction and storage isolation for setup, he reached the desktop with RX 6800 XT output on a Samsung Odyssey G85SB at 3440 × 1440, wired Ethernet and working System Settings. A later post-setup boot succeeded with all three NVMe drives active. His redacted report shows Metal 3 in System Profiler, loaded X6000 kexts and the Navi 21 accelerator in IORegistry. Later snapshots restored Finder navigation and the Control Center panel. **Two physical RenderBox stages work on his RX 6800 XT:** XID `10314` plus per-user icon-cache recovery restored Finder/Dock/app icons; the broader XID `11402` profile brought back network/Wi-Fi menu bar graphics, the live Dock Calendar icon and Liquid Glass. [Reported RenderBox snapshots and hashes](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-renderbox-physical-20261219.json). Later snapshots added an OpenCL compiler overlay and MPSGraph heap adapter. The tester reports passing Metal render/compute readback and Geekbench 7 Metal, OpenCL compile/readback and Geekbench, accelerated OpenGL contexts and H.264/HEVC hardware encode probe frames. Licensed NTFS/extFS drivers mounted volumes in Finder. [Qualification and limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-qualification-20261219.md). Full widget and long-uptime testing, plus reproducible source/build records for the later OpenCL and MPSGraph changes, remain open.
+Dogansan reports reaching the **macOS 27.2.1 (`26B131`) desktop on physical Z790 hardware** using the HAO image built with our five-bundle Navi 21 / RX 6800 XT userspace candidate. The guarded transfer to his dedicated ADATA SU630 passed readback and EFI checks. With `agdpmod=pikera`, the DisplayPort output came online; after the Language Chooser correction and storage isolation for setup, he reached the desktop with RX 6800 XT output on a Samsung Odyssey G85SB at 3440 × 1440, wired Ethernet and working System Settings. A later post-setup boot succeeded with all three NVMe drives active. His redacted report shows Metal 3 in System Profiler, loaded X6000 kexts and the Navi 21 accelerator in IORegistry. Later snapshots restored Finder navigation and the Control Center panel. **Two physical RenderBox stages work on his RX 6800 XT:** XID `10314` plus per-user icon-cache recovery restored Finder/Dock/app icons; the broader XID `11402` profile brought back network/Wi-Fi menu bar graphics, the live Dock Calendar icon and Liquid Glass. [Reported RenderBox snapshots and hashes](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-renderbox-physical-20261219.json). Later snapshots added an OpenCL compiler overlay and MPSGraph heap adapter. The tester reports passing Metal render/compute readback and Geekbench 7 Metal, OpenCL compile/readback and Geekbench, accelerated OpenGL contexts and H.264/HEVC hardware encode probe frames. Licensed NTFS/extFS drivers mounted volumes in Finder. [Qualification and limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-qualification-20261219.md). Full widget and long-uptime testing on that Z790 remain open. The later OpenCL and MPSGraph source and build route is independently reproducible and has a separate [physical RX 6800 XT compute trial](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/NAVI21-COMPUTE-TRIAL.md).
 
 **Flicker correction:** dogansan subsequently reported that some Finder and Dock operations start flickering which persists until reboot. The initial smooth Liquid Glass observation and passing GPU probes do not establish a permanent flicker fix. The cause remains open in the [updated qualification report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-qualification-20261219.md).
 
@@ -126,6 +136,36 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 The dated entries below preserve their results and limits as recorded at the time. Use the summaries above for the current cumulative status.
 
 ## Breaking News
+
+### December 20, 2026 · Scoped RenderBox trial repairs the immediate X299 UI regressions
+
+The earlier global Radeon VII RenderBox helper activated GPU work in many
+unrelated processes. Lag appeared before 20 hours and became severe after
+roughly 14 hours across Mail, System Settings and other apps; a GPU-client
+census and WindowServer logs motivated a narrower activation policy, though
+they do not establish a single proven root cause. The first scoped snapshot
+restored the login clock and dynamic icons but also exposed an early
+FileProvider crash that left Pages, Keynote, Numbers and iCloud Settings
+without usable windows. We corrected the constructor's bundle inspection
+and added the exact About This Hack graph host. On the new XID `856185`, the
+owner reports that all these immediate problems are resolved and, after
+21 hours of uptime, the system is still fluid with widgets, dynamic icons
+and the first-login clock intact. The
+[source, before/after evidence and three-file post-install route](docs/DECEMBER-20-SCOPED-RENDERBOX.md)
+document the physically tested X299 scope. This is one sustained observation,
+not a guarantee for other hardware or longer runs.
+The [X299 build guide](docs/BUILD.md#desktop-overlays-and-rollback) now also
+shows how to build a four-file overlay for a new base installation. The
+three-file update preserves an existing installation's shader resource.
+
+Dogansan has separately [physically tested the complete shared Navi 21
+MPSGraph source output](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/NAVI21-COMPUTE-TRIAL.md)
+on his Z790 RX 6800 XT: all 11 generated bundle hashes matched the independent
+offline build, Metal readback passed, and Geekbench 7 Metal completed all
+11 workloads. The [source builder and snapshot route](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/NAVI21-COMPUTE-TRIAL.md)
+need no private binary from his machine. Dock, Control Center, Terminal and
+Finder rendering artifacts remain in his report, and other Navi 21 cards
+have not undergone this test.
 
 ### December 20, 2026 · More AMD graphics candidates enter the HAO test pipeline 🧪
 

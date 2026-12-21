@@ -1,6 +1,6 @@
 # Radeon VII RenderBox adapter for Golden Gate 26B131
 
-This adapter preserves the native Golden Gate RenderBox custom-blend shader. Radeon VII reports framebuffer reads as unsupported. An explicit copy of the destination or coverage texture supplies the same input for audited shader specializations. The adapter uses Metal reflection to validate texture bindings. It keeps the actual driver encoder as the message receiver, preserves attachment and encoder state, and replays supported destination-dependent draws in order. Unconfirmed draw geometry uses the original pipeline. Automatic activation is restricted to the system IconServices user agent with Radeon VII.
+This adapter preserves the native Golden Gate RenderBox custom-blend shader. Radeon VII reports framebuffer reads as unsupported. An explicit copy of the destination or coverage texture supplies the same input for audited shader specializations. The adapter uses Metal reflection to validate texture bindings. It keeps the actual driver encoder as the message receiver, preserves attachment and encoder state, and replays supported destination-dependent draws in order. Unconfirmed draw geometry uses the original pipeline. The original builder below restricts automatic activation to the system IconServices user agent with Radeon VII.
 
 Build from the pinned HAO Patcher checkout and your own matched Golden Gate installation or build inputs. Use the native x86_64 OS cache directory from the 26B131 OS Cryptex, including every x86_64 subcache. Supply the matching on-disk RenderBox `Resources` directory. The extractor checks the OS cache UUID, native image digest, shader resources and thread-local descriptors. Use Python 3.14 and an Intel-capable Xcode toolchain. The reference compile uses the macOS 26.5 SDK with a 26.0 minimum target.
 
@@ -29,6 +29,28 @@ build/desktop/renderbox-fallback
 ```
 
 The expected result is `mismatch=0/256 destination_copies=0`. Build `framebuffer-readback.m` with the same flags and encoder source to compare framebuffer input with the explicit texture path.
+
+## Scoped post-install trial
+
+The [December 20 Radeon VII source and result](../../docs/DECEMBER-20-SCOPED-RENDERBOX.md)
+record why a broader later helper was narrowed to known UI hosts. Its first
+revision caused `fileproviderd` to abort before an autorelease pool existed;
+the corrected revision passed the early-load test and restored iWork windows,
+iCloud Settings and the About This Hack Network graph on XID `856185`.
+The owner reports 21 hours of fluid operation on the corrected X299 snapshot;
+other hardware and longer runs remain untested. The [builder](profiles/build-scoped-fileprovider.sh)
+reproduces the corrected helper, and the [post-install stager](stage-scoped-live-update.py)
+copies the **currently installed** signed framework into a local three-file
+overlay so a test preserves its existing shader resource. The original
+IconServices builder above remains a separate historical stage.
+
+For a new X299 base installation, the same corrected helper is accepted by
+`prepare.py --scoped-helper` to create a four-file first-install overlay from
+matching `26B131` inputs. This complete source build was reproduced locally
+with the pinned HAO Patcher and HAO Python 3.12. The
+[X299 build guide](../../docs/BUILD.md#desktop-overlays-and-rollback)
+has the command. Existing patched installations use the three-file route
+so their current shader resource is preserved.
 
 ## Later status items and widgets
 
