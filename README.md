@@ -28,6 +28,12 @@ iCloud Settings and the ATH Network graph. The owner reports **21 hours of
 fluid operation** on the corrected snapshot. This is one machine's observed
 result; other hardware and longer runs still need testing.
 
+The same corrected host policy and FileProvider initialization fix are also
+integrated into the [RX 6800 XT, shared Navi 21, Navi 23, Polaris and Vega 10
+RenderBox source candidates](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/SCOPED-RENDERBOX-TRIAL.md),
+each with its own GPU guard. Those card-specific variants still require
+physical tests.
+
 ## Graphics candidate expansion
 
 The [HAO Graphics Stacks card index](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status) now gives testers a common path for several AMD families alongside the physically tested Radeon VII/X299 and contributor-tested RX 6800 XT/Z790 builds. It includes a **[shared Navi 21 source candidate for RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI21-SHARED-RENDERBOX.md)**: a PCI-gated RenderBox source trial with the documented X6000 donor route and separate PCI-matching checks. It also contains offline five-bundle userspace candidates for selected **Polaris RX 560/570/580**, **Vega 56/64**, and **Navi 23 RX 6600/6600 XT** IDs, plus their guarded RenderBox source candidates. The [pinned KDK PCI audit](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-KERNEL-PCI-BINDING.md) confirms stock matches for `73bf` and the selected Navi 23, Polaris and Vega IDs; it supplies optional, copied-kext personality trials for Navi 21 `73af` and `73a5`. Those Navi 21 edits are placed **after** the KDK copy and **before** BootKC linking. Only dogansan's `73bf` RX 6800 XT has the physical Z790 result; the shared source and other IDs need separate physical tests.
