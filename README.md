@@ -6,25 +6,33 @@ Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS
 
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
-[Graphics candidate expansion](#graphics-candidate-expansion) · [Z790 / RX 6800 XT milestone](#z790--rx-6800-xt-golden-gate-milestone) · [What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial X299 build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
+[Current Radeon VII RenderBox fix](#current-radeon-vii-renderbox-fix) · [Graphics candidate expansion](#graphics-candidate-expansion) · [Z790 / RX 6800 XT milestone](#z790--rx-6800-xt-golden-gate-milestone) · [What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial X299 build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
+
+## Current Radeon VII RenderBox fix
+
+For **Golden Gate `26B131` on the physical Radeon VII/X299**, use the
+[corrected scoped RenderBox source](tools/renderbox/profiles/ScopedRenderBoxFix-FileProvider-20261220.m).
+The [source builder](tools/renderbox/profiles/build-scoped-fileprovider.sh)
+reproduces the tested helper. The [X299 build guide](docs/BUILD.md#desktop-overlays-and-rollback)
+covers a four-file overlay after the first boot; the [post-install staging tool](tools/renderbox/stage-scoped-live-update.py)
+prepares a three-file snapshot update from an existing signed RenderBox
+framework. Follow the [physical result, failure analysis and exact update
+procedure](docs/DECEMBER-20-SCOPED-RENDERBOX.md) before applying either route.
+
+The owner ran this X299 for substantially longer periods before RenderBox
+without the later systemwide lag. After broad RenderBox activation, lag
+appeared and became severe after roughly 14 hours. The corrected helper limits
+GPU work to relevant UI hosts and fixes early FileProvider initialization.
+It retains widgets, dynamic icons, the first-login clock, iWork windows,
+iCloud Settings and the ATH Network graph. The owner reports **21 hours of
+fluid operation** on the corrected snapshot. This is one machine's observed
+result; other hardware and longer runs still need testing.
 
 ## Graphics candidate expansion
 
 The [HAO Graphics Stacks card index](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status) now gives testers a common path for several AMD families alongside the physically tested Radeon VII/X299 and contributor-tested RX 6800 XT/Z790 builds. It includes a **[shared Navi 21 source candidate for RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI21-SHARED-RENDERBOX.md)**: a PCI-gated RenderBox source trial with the documented X6000 donor route and separate PCI-matching checks. It also contains offline five-bundle userspace candidates for selected **Polaris RX 560/570/580**, **Vega 56/64**, and **Navi 23 RX 6600/6600 XT** IDs, plus their guarded RenderBox source candidates. The [pinned KDK PCI audit](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-KERNEL-PCI-BINDING.md) confirms stock matches for `73bf` and the selected Navi 23, Polaris and Vega IDs; it supplies optional, copied-kext personality trials for Navi 21 `73af` and `73a5`. Those Navi 21 edits are placed **after** the KDK copy and **before** BootKC linking. Only dogansan's `73bf` RX 6800 XT has the physical Z790 result; the shared source and other IDs need separate physical tests.
 
 These are **test candidates**, with card-specific PCI IDs, source, hashes and remaining gates stated in the graphics library. A matching PCI personality or a built package is not evidence that Golden Gate boots, accelerates or renders correctly on that card. Each tester still needs a board-specific EFI and image, a recoverable physical test and a report. [Choose a card and follow its status](docs/GRAPHICS-STACKS.md).
-
-**Radeon VII RenderBox trial:** the owner had run this X299 for substantially
-longer periods before RenderBox without the later systemwide lag. The lag
-began after the globally activated helper was introduced and became severe
-after roughly 14 hours. We narrowed activation to the known UI hosts. The
-corrected X299 test snapshot restores the login
-clock, dynamic icons, widgets, iWork windows, iCloud Settings and the About
-This Hack Network graph in the immediate test. The first scoped revision
-caused FileProvider crashes; the [corrected source, failure analysis and
-post-install staging route](docs/DECEMBER-20-SCOPED-RENDERBOX.md) are recorded
-together. The owner now reports 21 hours of fluid operation on the corrected
-snapshot with those functions intact. This is one X299 observation.
 
 ## Z790 / RX 6800 XT Golden Gate milestone
 
