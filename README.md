@@ -643,6 +643,10 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **Codex** implemented the X299 build and verification work with KGP, including the recipe and EFI support, Intel build diagnostics, Vega 20 donor verification, the desktop adaptations, the Radeon VII RenderBox adapter, VM and hardware test tooling, the local Xcode 27.2/CLT 27.2 adaptation, and release preparation.
 - **ChatGPT** helped interpret results and prepare the technical documentation.
 
+## Community Credits
+
+- **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT Golden Gate testing, snapshot hashes and graphics diagnostics, plus the sanitized OpenCL and MPSGraph source, builder and manifests in [HAO Graphics Stacks PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1). These results validate his RX 6800 XT setup; the separate X299 / Radeon VII results are documented above.
+
 ## Upstream Credits
 
 - **[lythka](https://github.com/lythka) and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
