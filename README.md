@@ -14,9 +14,11 @@ The [HAO Graphics Stacks card index](https://github.com/kgp-macPro/HAO-Graphics-
 
 These are **test candidates**, with card-specific PCI IDs, source, hashes and remaining gates stated in the graphics library. A matching PCI personality or a built package is not evidence that Golden Gate boots, accelerates or renders correctly on that card. Each tester still needs a board-specific EFI and image, a recoverable physical test and a report. [Choose a card and follow its status](docs/GRAPHICS-STACKS.md).
 
-**Radeon VII RenderBox trial:** after the globally activated helper coincided
-with systemwide lag that became severe after roughly 14 hours, we narrowed activation to
-the known UI hosts. The corrected X299 test snapshot restores the login
+**Radeon VII RenderBox trial:** the owner had run this X299 for substantially
+longer periods before RenderBox without the later systemwide lag. The lag
+began after the globally activated helper was introduced and became severe
+after roughly 14 hours. We narrowed activation to the known UI hosts. The
+corrected X299 test snapshot restores the login
 clock, dynamic icons, widgets, iWork windows, iCloud Settings and the About
 This Hack Network graph in the immediate test. The first scoped revision
 caused FileProvider crashes; the [corrected source, failure analysis and
@@ -139,8 +141,10 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ### December 20, 2026 · Scoped RenderBox trial repairs the immediate X299 UI regressions
 
-The earlier global Radeon VII RenderBox helper activated GPU work in many
-unrelated processes. Lag appeared before 20 hours and became severe after
+Before RenderBox was introduced, the owner ran this X299 for substantially
+longer periods without this systemwide lag. The earlier global Radeon VII
+RenderBox helper activated GPU work in many unrelated processes. Lag first
+appeared after its introduction, before 20 hours, and became severe after
 roughly 14 hours across Mail, System Settings and other apps; a GPU-client
 census and WindowServer logs motivated a narrower activation policy, though
 they do not establish a single proven root cause. The first scoped snapshot

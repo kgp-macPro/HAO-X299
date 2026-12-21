@@ -7,11 +7,17 @@ or owner-specific snapshot installer is distributed.
 
 ## Why the activation changed
 
+The owner reports that this X299 ran for substantially longer periods
+**before RenderBox was introduced**, without the later systemwide lag. The
+lag first appeared after the globally activated RenderBox helper was added.
+That before/after history makes RenderBox the leading suspect, while other
+changes between those installations prevent it from proving a single cause.
+
 On the earlier globally activated helper, Mail, System Settings, About This
 Hack and other apps became slow before the 20-hour mark; the problems became
 severe after roughly 14 hours, and the owner rebooted once after about 20
-hours. The Radeon VII
-accelerator exposed roughly 970–972 device clients from 482 distinct creator
+hours. The Radeon VII accelerator exposed roughly 970–972 device clients
+from 482 distinct creator
 processes, while a fresh Metal probe sometimes could not obtain a device or
 command queue. WindowServer recorded 1,098 detach-stall messages and 77
 CoreAnimation timeout messages in the captured interval. These observations
