@@ -74,7 +74,8 @@ Network graph working. On December 22, the owner reported continued fluid
 operation at 48 hours 15 minutes of uptime. The screenshot confirms the
 elapsed time; it does not independently retest each app or identify the
 snapshot. The sustained observation exceeds the earlier severe-lag interval
-on this machine. Other machines and longer runs remain untested.
+on this machine. The owner now uses this Golden Gate X299 as his primary
+production system. Other machines and longer runs remain untested.
 
 ## Post-install trial on an existing Radeon VII/X299 build
 

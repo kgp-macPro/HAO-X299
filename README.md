@@ -4,6 +4,11 @@
 
 Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS X299 Sage/10G with an Intel Core i9-7980XE and Radeon VII. The current physical build supports AirDrop file transfers, AirPlay video and audio, and Screen Mirroring in both directions between the X299 and MacBook Pro M1, as well as Handoff, Apple Watch Unlock and wireless Continuity Camera video from an iPhone 18 Pro in QuickTime and FaceTime. AirDrop transfers with the iPhone also work in both directions. Finder, Dock, Broadcom Wi-Fi, 10GbE Ethernet, Ethernet-to-Wi-Fi Internet Sharing, Titan Ridge Thunderbolt storage and optical onboard audio work in the documented tests. The tested results, fixes and remaining limitations are documented below.
 
+**Current use:** Golden Gate on this X299 is now my primary production system.
+The corrected scoped RenderBox snapshot reached [48 hours 15 minutes of
+uptime](docs/DECEMBER-20-SCOPED-RENDERBOX.md) on December 22 with continued
+fluid operation reported on this machine.
+
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
 [Current Radeon VII RenderBox fix](#current-radeon-vii-renderbox-fix) · [Graphics candidate expansion](#graphics-candidate-expansion) · [Z790 / RX 6800 XT milestone](#z790--rx-6800-xt-golden-gate-milestone) · [What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial X299 build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
@@ -177,7 +182,8 @@ and added the exact About This Hack graph host. On the new XID `856185`, the
 owner reports that all these immediate problems are resolved and, at
 48 hours 15 minutes of uptime on December 22, the system is still fluid. The
 previous checks of widgets, dynamic icons and the first-login clock remain
-part of this snapshot's test record. The
+part of this snapshot's test record. Golden Gate on this X299 has become the
+owner's primary production system. The
 [source, before/after evidence and three-file post-install route](docs/DECEMBER-20-SCOPED-RENDERBOX.md)
 document the physically tested X299 scope. This is one sustained observation,
 not a guarantee for other hardware or longer runs.
