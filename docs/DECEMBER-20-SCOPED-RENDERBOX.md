@@ -1,8 +1,11 @@
 # December 20 scoped RenderBox trial on Radeon VII
 
-**Status:** X299 physical boot, UI recovery and 21 hours of reported fluid
-operation on Golden Gate `26B131`. This is one machine and one observation,
-not a permanent-stability guarantee. No Apple framework binary
+**Status:** X299 physical boot, UI recovery and 48 hours 15 minutes of reported
+fluid operation on Golden Gate `26B131` as of December 22. The
+[GT Uptime screenshot](../screenshots/images/december-22-uptime/gt-uptime-48h15m.png)
+shows `2d 00:15` uptime and `2d 00:23` awake time. It records elapsed time;
+the responsiveness assessment is the owner's observation. This is one machine
+and one observation, not a permanent-stability guarantee. No Apple framework binary
 or owner-specific snapshot installer is distributed.
 
 ## Why the activation changed
@@ -64,11 +67,14 @@ patch then selected snapshot XID `856185`, keeping XID `853427` available.
 After boot, the installed helper hash matched, and the owner reported that
 the three iWork windows, iCloud Settings and ATH graph work. Six minutes
 after boot, `fileproviderd` and `bird` each had one launch and no exit.
-This verifies the immediate regression repair on one X299. The owner later
+This verifies the immediate regression repair on one X299. The owner first
 reported 21 hours of fluid operation on this corrected snapshot, with the
 login clock, dynamic icons, widgets, iWork windows, iCloud Settings and ATH
-Network graph working. This exceeds the earlier severe-lag interval on this
-machine; more machines and longer runs remain untested.
+Network graph working. On December 22, the owner reported continued fluid
+operation at 48 hours 15 minutes of uptime. The screenshot confirms the
+elapsed time; it does not independently retest each app or identify the
+snapshot. The sustained observation exceeds the earlier severe-lag interval
+on this machine. Other machines and longer runs remain untested.
 
 ## Post-install trial on an existing Radeon VII/X299 build
 

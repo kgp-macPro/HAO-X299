@@ -2,6 +2,18 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 22 48-hour X299 uptime
+
+The owner approved this unmodified GT Uptime screenshot for publication. It
+shows `2d 00:15` uptime and `2d 00:23` awake time on the physical Radeon VII
+X299. The owner reports that the corrected scoped RenderBox installation
+remained fluid at this point. The image verifies the elapsed time, not the
+running snapshot or the responsiveness of individual apps. [Trial and test
+limits](../docs/DECEMBER-20-SCOPED-RENDERBOX.md) · [SHA-256
+checksum](images/december-22-uptime/SHA256SUMS).
+
+[![GT Uptime showing 2 days and 15 minutes on the X299](images/december-22-uptime/gt-uptime-48h15m.png)](images/december-22-uptime/gt-uptime-48h15m.png)
+
 ## December 12 wireless Continuity Camera in QuickTime and FaceTime
 
 The owner approved these four screenshots for publication. They are byte-for-byte copies of the original PNGs. QuickTime was tested first: after showing the iPhone camera over USB, the owner disconnected the cable and reconnected the camera in QuickTime over Wi-Fi. The QuickTime images show that new wireless live view and camera selection. The agent trace reported `Wired:0` at 02:23:47 and dispatched video frames at the 02:24:46 screenshot. Only afterward did the owner test FaceTime; its images show the iPhone's live view and selected camera without USB. The microphone appeared in the menus but was not separately recorded. [SHA-256 checksums](images/december-12-continuity-camera/SHA256SUMS) · [Exact host-setting correction and limits](../docs/DECEMBER-12-CONTINUITY-CAMERA.md).

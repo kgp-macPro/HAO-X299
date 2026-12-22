@@ -4,7 +4,10 @@
 December 16 four-hour improvement did not persist. The subsequent
 [scoped RenderBox trial](DECEMBER-20-SCOPED-RENDERBOX.md) records the long-uptime
 evidence, the FileProvider regression in its first source revision and the
-corrected XID `856185` result. The owner subsequently reported 21 hours of fluid operation on that new snapshot.
+corrected XID `856185` result. The owner subsequently reported 21 hours of
+fluid operation on that new snapshot, extended to 48 hours 15 minutes on
+December 22; the [latest elapsed-time screenshot](../screenshots/README.md#december-22-48-hour-x299-uptime)
+does not independently measure responsiveness.
 
 This is a **physical Golden Gate 27.2.1 (`26B131`) result on the Radeon VII X299**, not a change to the published experimental.4 EFI or a general HAO release. Two separate, recoverable APFS System snapshots were tested. They address two observed symptoms and should not be treated as one proven root cause.
 

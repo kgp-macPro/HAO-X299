@@ -24,9 +24,11 @@ without the later systemwide lag. After broad RenderBox activation, lag
 appeared and became severe after roughly 14 hours. The corrected helper limits
 GPU work to relevant UI hosts and fixes early FileProvider initialization.
 It retains widgets, dynamic icons, the first-login clock, iWork windows,
-iCloud Settings and the ATH Network graph. The owner reports **21 hours of
-fluid operation** on the corrected snapshot. This is one machine's observed
-result; other hardware and longer runs still need testing.
+iCloud Settings and the ATH Network graph. On December 22, the owner reported
+continued fluid operation at **48 hours 15 minutes of uptime** on the corrected
+snapshot, with a [GT Uptime screenshot](screenshots/README.md#december-22-48-hour-x299-uptime)
+recording the elapsed time. This is one machine's observed result; it is not
+a guarantee for longer runs or other hardware.
 
 The same corrected host policy and FileProvider initialization fix are also
 integrated into the [RX 6800 XT, shared Navi 21, Navi 23, Polaris and Vega 10
@@ -172,9 +174,10 @@ restored the login clock and dynamic icons but also exposed an early
 FileProvider crash that left Pages, Keynote, Numbers and iCloud Settings
 without usable windows. We corrected the constructor's bundle inspection
 and added the exact About This Hack graph host. On the new XID `856185`, the
-owner reports that all these immediate problems are resolved and, after
-21 hours of uptime, the system is still fluid with widgets, dynamic icons
-and the first-login clock intact. The
+owner reports that all these immediate problems are resolved and, at
+48 hours 15 minutes of uptime on December 22, the system is still fluid. The
+previous checks of widgets, dynamic icons and the first-login clock remain
+part of this snapshot's test record. The
 [source, before/after evidence and three-file post-install route](docs/DECEMBER-20-SCOPED-RENDERBOX.md)
 document the physically tested X299 scope. This is one sustained observation,
 not a guarantee for other hardware or longer runs.
