@@ -1,5 +1,11 @@
 # Graphics support library
 
+For a new HAO image **or** a post-install trial, start with the
+[fresh-build and existing-snapshot route map](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md).
+It connects the AMD/Intel GPU roles, board BootKC/EFI checks, scoped
+RenderBox and ring-sync in order, and lists the distinct starting points
+for dogansan, galisrule, litemint09 and mnfesq.
+
 The [December 23 Radeon VII ring-sync trial](DECEMBER-23-RINGSYNC-TRIAL.md)
 is an additional physical X299 snapshot above the unchanged scoped
 RenderBox fix. It substantially reduced visible flicker but did not remove

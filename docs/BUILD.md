@@ -3,6 +3,9 @@
 **This guide builds the initial X299 image.** Start with [the build-path map](BUILD-PATHS.md)
 to choose between that image, an individual later fix and the current
 physical installation. The latter is not yet a verified single rebuild.
+The optional Radeon VII Metal ring-sync stage is part of the ordered
+[post-boot sequence below](#optional-radeon-vii-metal-ring-sync-after-mpsgraph-and-scoped-renderbox);
+it is not embedded in the initial image or a substitute for its BootKC/EFI build.
 
 For dogansan's ASUS Z790 Dark Hero and RX 6800 XT, use the separate
 [HAO / Navi 21 installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md)
@@ -214,6 +217,18 @@ The [X299 source patch](../patches/0001-hao-patcher-x299-local.patch) deliberate
 
 For other discrete AMD GPUs, the separate [HAO Graphics Stacks support library](GRAPHICS-STACKS.md) lists source and Apple-donor starting points. Its candidate entries do not replace this X299 recipe or establish that a different GPU boots Golden Gate. The Radeon VII package supplies HAO helper source and binaries, not the complete Apple-derived driver overlay.
 
+For an **alternative AMD card or Intel HD/UHD target**, use the
+[graphics fresh-build and snapshot map](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
+at this point in the assembly: build and verify that GPU family's HAO
+`extensions` role from its pinned Tahoe donor, register it in a *new*
+target-specific image before the final KDK merge and collection link, then
+inspect the final kexts, PCI personalities and BootKC before generating
+image-specific EFI repairs. Only after a physical accelerated boot can its
+scoped RenderBox and ring-sync userspace trials be evaluated. The X299's
+i9-7980XE has no Intel iGPU, and this Radeon VII profile cannot serve as
+an Intel GPU EFI or physical acceleration test. The family guides identify
+the available offline roles and the still-open board integration checks.
+
 ## Assemble and verify
 
 Prepare two file-backed APFS disks with the [media tool](../sources/prepare-intel-assembly-media.py). It targets newly created virtual files. The kit stays mounted until staging. Supply your validated Intel `HAOBOOT` Tahoe Recovery image, the x86_64 QEMU/HVF build with OVMF and the local VM security probes required by the [Recovery launcher](../sources/intel-recovery-console.py). The [VM input guide](INTEL-RECOVERY-VM.md) gives the build path and checks. You can also use your own QEMU frontend with the prepared kit and work images.
@@ -364,3 +379,81 @@ sudo python3.14 -I "$hao" patch --list --live
 ```
 
 HAO's live revert selects the snapshot that ran before the most recent transaction. If the test system fails to boot, use the separate maintenance system to select the previously verified test snapshot. After confirming fresh icon rendering, [recover affected caches for the signed-in user](../tools/icon-cache/README.md) if needed. [Hardware acceptance](FIRST-BOOT.md)
+
+## Optional Radeon VII Metal ring-sync after MPSGraph and scoped RenderBox
+
+This is the last, separate userspace stage for **either** a newly built X299
+that has reached an accelerated desktop **or** the existing physical X299.
+For a fresh build, complete the local Radeon VII MPSGraph overlay above and
+the corrected scoped RenderBox first; reboot and verify both. For an existing
+installation, preserve its working snapshot. The ring-sync builder requires
+the exact signed **11-file X5000 MPSGraph bundle** recorded in the
+[physical source record](../evidence/radeon-mpsgraph-26B131.json). It stops
+if any input file or the strict bundle signature differs. The existing
+scoped RenderBox framework is not part of this overlay. The older scoped
+RenderBox uptime result cannot be assigned to a new Metal snapshot.
+
+The [source, exact hash locks and physical result](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-RINGSYNC-TRIAL.md)
+describe the upstream licence and the X299's substantial, incomplete
+flicker improvement. Obtain the pinned Community Kit from its linked source
+and keep it, derived files and Apple binaries outside either Git checkout.
+Use the Golden Gate `26B131` test installation, Xcode 26.5 x86_64 clang/SDK,
+the pinned HAO Patcher source containing the checked load-command editor,
+and **new** local output directories. Replace the paths with your own:
+
+```sh
+x299=/path/to/HAO-X299
+gfx=/path/to/HAO-Graphics-Stacks
+patcher=/path/to/pinned-hao-patcher
+kit=/path/to/Golden-Gate-27.3-Community-Kit-26C62
+clang=/path/to/Xcode26.5/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+sdk=/path/to/Xcode26.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+py=/usr/local/lib/hao/python/bin/python3.12
+bundle=/System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle
+out=/path/to/new-radeonvii-ringsync-output
+
+sw_vers -buildVersion
+diskutil apfs listSnapshots /
+"$py" -I -B "$gfx/tools/stage_radeonvii_ringsync_trial.py" \
+  --kit "$kit" --bundle "$bundle" --hao "$patcher" --x299 "$x299" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which input
+cat "$out/overlay/manifest.json"
+sudo "$py" -I "$patcher/tools/hao/hao" patch "$out/overlay" \
+  --installer --live --dry-run --i-have-a-backup --show
+```
+
+The input check must say **11/11**. The dry run must name exactly the X5000
+Metal driver, new `libHAORingSync.dylib` and bundle `CodeResources`, with no
+RenderBox, shader-resource or kernel path. If the base, signature, build or
+file plan differs, stop. The full locally signed output has **12 files**;
+its `libHAOMPSGraphHeap.dylib` and all other unchanged input files retain
+their hashes. The ring-sync trial does not link a BootKC or change the EFI.
+
+Only after confirming a bootable fallback snapshot and backup, apply **the
+same inspected overlay** and reboot before judging its effect:
+
+```sh
+sudo "$py" -I "$patcher/tools/hao/hao" patch "$out/overlay" \
+  --installer --live --i-have-a-backup --show
+```
+
+Reboot into the newly selected snapshot. Then run:
+
+```sh
+diskutil apfs listSnapshots /
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which output
+```
+
+The output check must say
+**12/12** and verify the strict signature. Record the new snapshot and
+compare Spotlight, AppleMonitorCenter, Dock, System Settings > Appearance,
+Metal render/compute readback, MPSGraph, widgets, dynamic icons and uptime
+with the previous snapshot. Reapplying the older MPSGraph overlay afterward
+would overwrite the newly signed driver. If the new system cannot boot,
+select the preserved snapshot from the maintenance system; HAO's revert is
+for a still-bootable system after checking its patch record. The
+[December 23 observation](DECEMBER-23-RINGSYNC-TRIAL.md) is one Radeon VII
+hardware result, not a result for another AMD or Intel GPU.

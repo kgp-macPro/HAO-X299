@@ -14,8 +14,16 @@ of today's installed snapshot.
 | --- | --- | --- |
 | Rebuild the **initial** X299 Golden Gate image from local Apple inputs | Follow [the pinned Intel build guide](BUILD.md) in order, then [first-boot checks](FIRST-BOOT.md). | The original physical X299 installation and its input, collection, image and EFI records are documented. A second independent clean-machine rebuild has **not** completed. |
 | Rebuild a **specific later fix** on a backed-up X299 test installation | Select the row in the [fix/source index](FIX-SOURCE-INDEX.md), follow that row's source and build link, and compare its named physical evidence. For HAO Runtime source deltas, apply the [ordered patch chain](../patches/README.md) to its stated December 3 base. | Some rows are reproducible recipes; others publish source or an observation but still lack a complete source-to-binary/deployment chain. The index labels them separately. |
+| Add the **Radeon VII ring-sync** trial to a verified X299 desktop | Follow the [last stage of the X299 build guide](BUILD.md#optional-radeon-vii-metal-ring-sync-after-mpsgraph-and-scoped-renderbox) after the exact MPSGraph and scoped RenderBox checks. | One physical X299 snapshot showed substantial but incomplete flicker improvement; this is a separate three-file Metal update, not an initial-image or 48-hour result. |
 | Rebuild the **entire current** physical installation from a blank disk | There is no verified single path yet. Use the initial image guide and the source index as separate records. | The later Runtime, RenderBox, WindowServer, Control Center and System/Data snapshot changes have not been independently replayed together and signed off as one image. |
 | Port HAO to a different board or GPU | Use [HAO Graphics Stacks](GRAPHICS-STACKS.md) for a board-specific path. | The X299 EFI, Vega donor overlay and BootKC repair offsets are not a transferable Z790 or Navi 21 build. |
+
+For other GPUs, the [Graphics Stacks fresh-build and existing-snapshot
+map](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
+locates the family GPU role, BootKC/EFI gate, scoped RenderBox stage and
+optional ring-sync update. The X299's Core i9-7980XE has no Intel iGPU;
+its Radeon VII image recipe cannot install an Intel HD/UHD role by changing
+a graphics name or copying an EFI.
 
 ## Ordered path for the initial X299 image
 
