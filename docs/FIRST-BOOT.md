@@ -5,10 +5,11 @@ Use a confirmed local test image on a dedicated drive whose contents may be repl
 Before the first setup boot, check the private OpenCore config: `prev-lang:kbd`
 must be absent from `NVRAM/Add` and present once in `NVRAM/Delete` under Apple's
 `7C436110-AB2A-4BBB-A880-FE41995C9F82` GUID. The published X299 template and
-experimental.4 EFI candidate already have this setting. If a separate drive
-has FAT16, FAT32 or exFAT **data** volumes, temporarily disconnect that drive
-for the first setup boot. The initial X299 setup waited while an extra exFAT
-data volume was present; it reached Finder after the other drives were
+experimental.4 EFI candidate already have this setting. For the first setup
+boot, temporarily disconnect other Windows/Linux drives where possible and
+any additional drive with FAT16, FAT32 or exFAT **data** volumes. The initial
+X299 setup waited while an extra exFAT data volume was present; it reached
+Finder after the other drives were
 isolated. Leave the Golden Gate target and its FAT EFI connected. APFS/HFS+
 data drives may remain. Reconnect the other drives after setup. This changes
 neither the image nor the data on those drives; the later

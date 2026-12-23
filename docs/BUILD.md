@@ -7,6 +7,13 @@ The optional Radeon VII Metal ring-sync stage is part of the ordered
 [post-boot sequence below](#optional-radeon-vii-metal-ring-sync-after-mpsgraph-and-scoped-renderbox);
 it is not embedded in the initial image or a substitute for its BootKC/EFI build.
 
+**First physical setup boot:** before starting the completed image, follow
+the [first-boot preflight](FIRST-BOOT.md): check the *installed* OpenCore EFI
+for `prev-lang:kbd` absent from `NVRAM/Add` and present once in
+`NVRAM/Delete`; temporarily disconnect other Windows/Linux drives and
+additional FAT16/FAT32/exFAT **data** volumes. Keep the target and its FAT
+EFI connected. This is separate from build, BootKC and GPU verification.
+
 For dogansan's ASUS Z790 Dark Hero and RX 6800 XT, use the separate
 [HAO / Navi 21 installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md)
 and [post-boot plan](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/POST-BOOT.md).
