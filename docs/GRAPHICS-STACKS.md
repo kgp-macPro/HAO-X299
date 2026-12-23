@@ -1,5 +1,23 @@
 # Graphics support library
 
+The [December 23 Radeon VII ring-sync trial](DECEMBER-23-RINGSYNC-TRIAL.md)
+is an additional physical X299 snapshot above the unchanged scoped
+RenderBox fix. It substantially reduced visible flicker but did not remove
+the Spotlight trigger. The [Graphics Stacks build and post-install guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-RINGSYNC-TRIAL.md)
+records the exact local source, hash checks and snapshot procedure. Its
+separate RX 6800 XT variant remains an offline candidate.
+
+**Significant Intel HD/UHD and RenderBox ring-sync advance:** all six
+documented Intel graphics families and four AMD families now have
+independently rebuilt, strictly signed offline trial overlays. The Intel
+and Polaris variants use the scoped RenderBox helper as their carrier to
+solve the Metal-driver header-space limit. The [cross-family build and
+snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md)
+records exact inputs, per-file hashes, first-install and update routes, and
+the physical test gates. None of those ten family variants has yet been
+installed or hardware-tested; the Radeon VII physical result above is a
+separate, more specific branch.
+
 [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks) is a separate public repository for **graphics-specific** HAO work. HAO-X299 remains the tested whole-system recipe for the ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII and Golden Gate `26B131`. The graphics repository now also hosts dogansan's [Z790 / RX 6800 XT installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md), [post-boot results](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/POST-BOOT.md), [physical RenderBox stages](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/RENDERBOX-TRIAL.md) and a [pinned KDK PCI-binding audit with optional Navi 21 trial](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-KERNEL-PCI-BINDING.md). These complement the [X299 build](BUILD.md); each board needs its own EFI, GPU inputs and physical checks.
 
 ## What is there now

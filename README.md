@@ -9,9 +9,28 @@ The corrected scoped RenderBox snapshot reached [48 hours 15 minutes of
 uptime](docs/DECEMBER-20-SCOPED-RENDERBOX.md) on December 22 with continued
 fluid operation reported on this machine.
 
+A later [Radeon VII Metal ring-sync snapshot](docs/DECEMBER-23-RINGSYNC-TRIAL.md)
+booted as XID `925717`. It leaves the stable RenderBox files unchanged and
+has produced a strong initial reduction in Glass flicker: apps and Dock are
+steady, and System Settings > Appearance no longer triggers it. Spotlight
+still flickers, so the new Metal snapshot needs further testing and does not
+inherit the earlier snapshot's 48-hour uptime result.
+
+**Significant cross-family graphics milestone:** the companion [HAO Graphics
+Stacks repository](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/README.md#significant-intel-hduhd-and-renderbox-ring-sync-breakthrough)
+now has reproducible offline ring-sync candidates for six Intel HD/UHD/Iris
+families plus Polaris, Vega 10, shared Navi 21 and Navi 23. The Intel and
+Polaris builds resolve insufficient Metal-driver header space by carrying
+the helper through the already scoped RenderBox adapter. All ten were rebuilt
+twice and checked file by file on this Intel X299. The [family build and
+snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md)
+provides the pinned inputs, hashes and separate first-install and update
+routes. These family outputs remain **offline candidates**; they have not
+been installed or hardware-tested on the listed Intel or AMD cards.
+
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
-[Current Radeon VII RenderBox fix](#current-radeon-vii-renderbox-fix) · [Graphics candidate expansion](#graphics-candidate-expansion) · [Z790 / RX 6800 XT milestone](#z790--rx-6800-xt-golden-gate-milestone) · [What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial X299 build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
+[Current Radeon VII RenderBox fix](#current-radeon-vii-renderbox-fix) · [Metal ring-sync trial](docs/DECEMBER-23-RINGSYNC-TRIAL.md) · [Graphics candidate expansion](#graphics-candidate-expansion) · [Z790 / RX 6800 XT milestone](#z790--rx-6800-xt-golden-gate-milestone) · [What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial X299 build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
 
 ## Current Radeon VII RenderBox fix
 
@@ -389,7 +408,7 @@ This is a **tested result on one X299**, not a universal filesystem patch or a n
 
 ### December 8, 2026 · HAO Graphics Stacks support library is public
 
-We opened [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks) as a separate support repository for HAO-specific graphics work beyond our X299 build. Its first package contains the physically tested Radeon VII **helper** binaries, their source, hashes and offline build instructions; the matching Apple Vega 20 driver and full local HAO build remain necessary. The other listed AMD families are source and donor **porting candidates**, with no HAO Golden Gate hardware test yet. Contributors can propose one card/build at a time through a PR with source, a reproducible build and a redacted physical report. [How the two repositories fit together](docs/GRAPHICS-STACKS.md). This publication does not change the experimental.4 EFI or constitute a new system release.
+We opened [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks) as a separate support repository for HAO-specific graphics work beyond our X299 build. It contains the physically tested Radeon VII **helper** binaries, their source and hashes; the matching Apple Vega 20 driver and full local HAO build remain necessary. Six Intel and four AMD families now have reproducible offline GPU roles and scoped RenderBox/ring-sync candidates at the documented test depth. The AMD family roles and ring-sync overlays beyond Radeon VII still need hardware tests. Contributors can propose one card/build at a time through a PR with source, a reproducible build and a redacted physical report. [How the two repositories fit together](docs/GRAPHICS-STACKS.md). This publication does not change the experimental.4 EFI or constitute a new system release.
 
 ### December 7, 2026 · Xcode 27.2 and Intel Command Line Tools on Golden Gate
 
@@ -673,6 +692,12 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **[StefanAlMare](https://github.com/StefanAlMare)** for the GoldenGate-MBP91 desktop work. We used the tested Tahoe `25G422` Finder/IconServices agent, reproduced the Dock and Option-key SkyLight adaptations and the Foundation `DateComponents` unit, and ported the compressed-APFS-hardlink fix. His [GoldenGate-HAO R3](https://github.com/StefanAlMare/GoldenGate-HAO) also showed `xcrun`, ARM64 LTO and CLT Python on his MacBookPro9,1, and provided a useful development-tool reference. His published R3 checkpoint still lists Xcode project builds and SwiftPM as open; our native Swift Build service, launcher and X299 project/CLT tests were built and verified separately. We did not copy his adapted binaries. [GoldenGate-MBP91 at the reviewed revision](https://github.com/StefanAlMare/GoldenGate-MBP91/tree/551b6c20184b103486b51aa9af90e77a1c874e7e)
 - **[Xxz](https://github.com/tarekwasfy01)** for [Intel-Hao-Xcode27](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26). We used its patched `hao-embed` source to adapt locally obtained Xcode 27.2 and CLT 27.2 executables, and used its launcher experiment as a reference. Its Tahoe-specific installer and prebuilt HAO payload were not run on this Golden Gate X299. [Exact source revision and division of work](docs/DECEMBER-7-XCODE27-INTEL.md#origin-and-division-of-work).
 - **[nullmoth](https://github.com/nullmoth)** for [Liberator](https://github.com/nullmoth/liberator). Our comparison with its Beta 8 global RenderBox approach informed the guarded Radeon VII process activation behind the December 6 widget and dynamic-icon result. We later ported its separate shader correction into the physical XID `482918` test snapshot; it preserved the widget result but did not eliminate Spotlight or AppleMonitorCenter flicker.
+- **[proshkin2019](https://github.com/proshkin2019)** for publishing the
+  [Liberator Community Kit ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840).
+  Its separate `CoreDisplay Scanout` and `CoreDisplay Assembly` tracking
+  informed our locally adapted Radeon VII trial. The X299 physical result
+  is [documented separately](docs/DECEMBER-23-RINGSYNC-TRIAL.md); the
+  upstream PolyForm Noncommercial terms still apply to the derived helper.
 - **[Cyberdevs](https://www.insanelymac.com/forum/topic/361492-esp-mounter/)** for developing and continuing to maintain [ESP Mounter](https://www.insanelymac.com/forum/files/file/1077-esp-mounter-ultimate-espefi-mounter/). We tested the unmodified application on the physical X299; it is not distributed in this repository. [Observed result and exception](docs/DECEMBER-9-PARAGON-ESP-UPDATE.md).
 - **[Paragon Software](https://www.paragon-software.com/)** for the separately licensed proprietary NTFS for Mac and extFS for Mac applications and drivers used in the physical filesystem and GUI tests. We did not modify or redistribute their software.
 - **[sapireli](https://github.com/sapireli)** for [AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge), used with macOS Printer Sharing to make the owner's ProXpress C2680FX available to an iPhone running iOS 27. The bridge is not distributed in this repository. [Office and printing evidence](screenshots/README.md#december-10-a-day-at-the-office).
