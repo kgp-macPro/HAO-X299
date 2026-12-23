@@ -56,5 +56,7 @@ was preserved byte for byte. Its earlier long-uptime stability result belongs
 to XID `856185`; this new trial does not inherit that duration. The [Graphics
 Stacks card index](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status)
 keeps other AMD and Intel candidates at their own offline or hardware test
-depth. The separate RX 6800 XT ring-sync overlay also remains untested on
-dogansan's system.
+depth. Dogansan has separately [reported booting the RX 6800 XT ring-sync
+trial](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-ringsync-physical-26b131.json),
+with HDR active and Geekbench 7 Metal `132,877`; flicker still occurs and its
+degree of change is not yet known.

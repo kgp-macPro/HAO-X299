@@ -24,6 +24,12 @@ flicker. **Spotlight still triggers residual flicker.** The ring-sync snapshot
 has an early physical improvement result, not the earlier snapshot's
 48-hour uptime qualification.
 
+Separately, dogansan [reports a clean boot of the exact-input RX 6800 XT
+ring-sync trial](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-ringsync-physical-26b131.json)
+on his Z790, with HDR active and Geekbench 7 Metal **132,877**. Display
+flicker still occurs; a before/after improvement and installed 12/12 file
+check have not yet been reported. This does not change the Radeon VII result.
+
 **Significant reproducible offline breakthrough:** the companion
 [HAO Graphics Stacks library](https://github.com/kgp-macPro/HAO-Graphics-Stacks)
 now builds six Intel HD/UHD/Iris GPU families—**Ivy Bridge HD 4000;
@@ -230,7 +236,10 @@ longer starts the flicker. Spotlight still does, so this is a strong but
 incomplete result. The earlier scoped RenderBox snapshot's **48 hours 15
 minutes** of fluid operation remains its own stability observation. The ten
 new family overlays have **no target-GPU hardware result yet**; dogansan's
-11-file RX 6800 XT MPSGraph stack has a separate unbooted ring-sync trial.
+11-file RX 6800 XT MPSGraph stack has a separate, now booted ring-sync trial:
+HDR active and Geekbench 7 Metal `132,877` are reported, while display flicker
+continues. A visual improvement has not yet been established. [RX 6800 XT
+report and limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-ringsync-physical-26b131.json).
 
 The [source and credit record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/CREDITS.md)
 identifies lythka's HAO/HD 4000 foundation, StefanAlMare's independent
@@ -461,7 +470,7 @@ This is a **tested result on one X299**, not a universal filesystem patch or a n
 
 ### December 8, 2026 · HAO Graphics Stacks support library is public
 
-We opened [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks) as a separate support repository for HAO-specific graphics work beyond our X299 build. It contains the physically tested Radeon VII **helper** binaries, their source and hashes; the matching Apple Vega 20 driver and full local HAO build remain necessary. Six Intel and four AMD families now have reproducible offline GPU roles and scoped RenderBox/ring-sync candidates at the documented test depth. The AMD family roles and ring-sync overlays beyond Radeon VII still need hardware tests. Contributors can propose one card/build at a time through a PR with source, a reproducible build and a redacted physical report. [How the two repositories fit together](docs/GRAPHICS-STACKS.md). This publication does not change the experimental.4 EFI or constitute a new system release.
+We opened [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks) as a separate support repository for HAO-specific graphics work beyond our X299 build. It contains the physically tested Radeon VII **helper** binaries, their source and hashes; the matching Apple Vega 20 driver and full local HAO build remain necessary. Six Intel and four AMD families now have reproducible offline GPU roles and scoped RenderBox/ring-sync candidates at the documented test depth. Those ten generic family ring-sync outputs still need target-GPU hardware tests; dogansan's separately built RX 6800 XT variant now has a [reported physical boot](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-ringsync-physical-26b131.json). Contributors can propose one card/build at a time through a PR with source, a reproducible build and a redacted physical report. [How the two repositories fit together](docs/GRAPHICS-STACKS.md). This publication does not change the experimental.4 EFI or constitute a new system release.
 
 ### December 7, 2026 · Xcode 27.2 and Intel Command Line Tools on Golden Gate
 
