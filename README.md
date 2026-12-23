@@ -2,35 +2,53 @@
 
 **A Golden Build for Golden Gate — now we just need to figure out how to reach macOS 27.3 without losing it. 😉**
 
+**New graphics milestone:** [scoped RenderBox stability on Radeon VII,
+physical Metal ring-sync improvement, and reproducible Intel HD/UHD/Iris
+family builds](#december-23-graphics-breakthrough-renderbox-ring-sync-and-intel-hduhd).
+
 Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS X299 Sage/10G with an Intel Core i9-7980XE and Radeon VII. The current physical build supports AirDrop file transfers, AirPlay video and audio, and Screen Mirroring in both directions between the X299 and MacBook Pro M1, as well as Handoff, Apple Watch Unlock and wireless Continuity Camera video from an iPhone 18 Pro in QuickTime and FaceTime. AirDrop transfers with the iPhone also work in both directions. Finder, Dock, Broadcom Wi-Fi, 10GbE Ethernet, Ethernet-to-Wi-Fi Internet Sharing, Titan Ridge Thunderbolt storage and optical onboard audio work in the documented tests. The tested results, fixes and remaining limitations are documented below.
 
-**Current use:** Golden Gate on this X299 is now my primary production system.
-The corrected scoped RenderBox snapshot reached [48 hours 15 minutes of
-uptime](docs/DECEMBER-20-SCOPED-RENDERBOX.md) on December 22 with continued
-fluid operation reported on this machine.
+## December 23 graphics breakthrough: RenderBox, ring-sync and Intel HD/UHD
 
-A later [Radeon VII Metal ring-sync snapshot](docs/DECEMBER-23-RINGSYNC-TRIAL.md)
-booted as XID `925717`. It leaves the stable RenderBox files unchanged and
-has produced a strong initial reduction in Glass flicker: apps and Dock are
-steady, and System Settings > Appearance no longer triggers it. Spotlight
-still flickers, so the new Metal snapshot needs further testing and does not
-inherit the earlier snapshot's 48-hour uptime result.
+**Current use:** Golden Gate on this Radeon VII/X299 is now my primary
+production system. The corrected [scoped RenderBox snapshot](docs/DECEMBER-20-SCOPED-RENDERBOX.md)
+completed **48 hours 15 minutes** of reported fluid operation. It retains
+widgets, live Clock and Calendar icons, the first-login clock, iWork windows,
+iCloud Settings and the About This Hack Network graph. This is the physical
+X299 result; the scope and before/after evidence are in the linked record.
 
-**Significant cross-family graphics milestone:** the companion [HAO Graphics
-Stacks repository](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/README.md#significant-intel-hduhd-and-renderbox-ring-sync-breakthrough)
-now has reproducible offline ring-sync candidates for six Intel HD/UHD/Iris
-families plus Polaris, Vega 10, shared Navi 21 and Navi 23. The Intel and
-Polaris builds resolve insufficient Metal-driver header space by carrying
-the helper through the already scoped RenderBox adapter. All ten were rebuilt
-twice and checked file by file on this Intel X299. The [family build and
-snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md)
-provides the pinned inputs, hashes and separate first-install and update
-routes. These family outputs remain **offline candidates**; they have not
-been installed or hardware-tested on the listed Intel or AMD cards.
+Our later [Radeon VII Metal ring-sync snapshot](docs/DECEMBER-23-RINGSYNC-TRIAL.md)
+booted as XID `925717` without changing those RenderBox files. Apps and Dock
+are steady, and System Settings > Appearance no longer triggers the Glass
+flicker. **Spotlight still triggers residual flicker.** The ring-sync snapshot
+has an early physical improvement result, not the earlier snapshot's
+48-hour uptime qualification.
+
+**Significant reproducible offline breakthrough:** the companion
+[HAO Graphics Stacks library](https://github.com/kgp-macPro/HAO-Graphics-Stacks)
+now builds six Intel HD/UHD/Iris GPU families—**Ivy Bridge HD 4000;
+Haswell HD/Iris; Broadwell HD/Iris; Skylake HD/Iris; Kaby/Coffee/Comet
+HD/UHD/Iris Plus; and Ice Lake Iris Plus G4/G7**—with their own GPU roles,
+scoped RenderBox overlays and ring-sync trials. Selected **Polaris, Vega 10,
+shared Navi 21 and Navi 23** candidates have corresponding offline routes.
+All **10/10 family ring-sync outputs** were built twice on this Intel X299,
+matched file for file, passed strict signature checks and gave the expected
+HAO patch-scope dry runs.
+
+The Intel and Polaris Metal drivers lack room for the new load command.
+Their ring-sync helper is therefore carried by the already scoped RenderBox
+adapter, leaving the GPU Metal driver byte-identical. This build path does
+not edit EFI, BootKC or boot-policy settings. The [family build and snapshot
+guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md)
+provides pinned inputs, hashes and first-install/post-install routes; the
+[card-by-card matrix](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/STACK-PARITY-26B131.md)
+separates offline work from physical results. **These ten family ring-sync
+outputs have not been installed or hardware-tested on their target GPUs.**
+Intel board EFI, BootKC linking and Metal readback remain separate gates.
 
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
-[Current Radeon VII RenderBox fix](#current-radeon-vii-renderbox-fix) · [Metal ring-sync trial](docs/DECEMBER-23-RINGSYNC-TRIAL.md) · [Graphics candidate expansion](#graphics-candidate-expansion) · [Z790 / RX 6800 XT milestone](#z790--rx-6800-xt-golden-gate-milestone) · [What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial X299 build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
+[Graphics breakthrough](#december-23-graphics-breakthrough-renderbox-ring-sync-and-intel-hduhd) · [Six Intel family guides](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-FAMILY-BUILD.md) · [Current Radeon VII RenderBox fix](#current-radeon-vii-renderbox-fix) · [Metal ring-sync trial](docs/DECEMBER-23-RINGSYNC-TRIAL.md) · [Graphics candidate expansion](#graphics-candidate-expansion) · [Z790 / RX 6800 XT milestone](#z790--rx-6800-xt-golden-gate-milestone) · [What we added](#what-we-added-for-x299) · [Patch sources](#summary-implementation-and-source-of-all-patches-and-changes) · [Hardware summary](#hardware-summary) · [Physical results](#physical-hardware-results) · [Continuity and remaining issues](#continuity-and-remaining-issues) · [Breaking News](#breaking-news) · [Which build can I reproduce?](docs/BUILD-PATHS.md) · [Initial X299 build guide](docs/BUILD.md) · [Releases](https://github.com/kgp-macPro/HAO-X299/releases)
 
 ## Current Radeon VII RenderBox fix
 
@@ -66,7 +84,9 @@ Polaris and Vega 10 variants still need physical RenderBox tests.
 
 ## Graphics candidate expansion
 
-The [HAO Graphics Stacks card index](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status) now gives testers a common path for several AMD families alongside the physically tested Radeon VII/X299 and contributor-tested RX 6800 XT/Z790 builds. It includes a **[shared Navi 21 source candidate for RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI21-SHARED-RENDERBOX.md)**: a PCI-gated RenderBox source trial with the documented X6000 donor route and separate PCI-matching checks. It also contains offline five-bundle userspace candidates for selected **Polaris RX 560/570/580**, **Vega 56/64**, and **Navi 23 RX 6600/6600 XT** IDs, plus their guarded RenderBox source candidates. The [pinned KDK PCI audit](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-KERNEL-PCI-BINDING.md) confirms stock matches for `73bf` and the selected Navi 23, Polaris and Vega IDs; it supplies optional, copied-kext personality trials for Navi 21 `73af` and `73a5`. Those Navi 21 edits are placed **after** the KDK copy and **before** BootKC linking. Only dogansan's `73bf` RX 6800 XT has the physical Z790 result; the shared source and other IDs need separate physical tests.
+The [HAO Graphics Stacks card index](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status) now gives testers a common path for six Intel HD/UHD/Iris and several AMD families alongside the physically tested Radeon VII/X299 and contributor-tested RX 6800 XT/Z790 builds. The [Intel family guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-FAMILY-BUILD.md) links the six separate GPU/RenderBox build and test routes; the [ring-sync family guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md) adds the reproducible offline trial overlays and snapshot procedure. None of those six Intel candidates has an exact-package physical boot or Metal readback yet.
+
+For AMD, the library includes a **[shared Navi 21 source candidate for RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI21-SHARED-RENDERBOX.md)**: a PCI-gated RenderBox source trial with the documented X6000 donor route and separate PCI-matching checks. It also contains offline five-bundle userspace candidates for selected **Polaris RX 560/570/580**, **Vega 56/64**, and **Navi 23 RX 6600/6600 XT** IDs, plus their guarded RenderBox source candidates. The [pinned KDK PCI audit](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-KERNEL-PCI-BINDING.md) confirms stock matches for `73bf` and the selected Navi 23, Polaris and Vega IDs; it supplies optional, copied-kext personality trials for Navi 21 `73af` and `73a5`. Those Navi 21 edits are placed **after** the KDK copy and **before** BootKC linking. Only dogansan's `73bf` RX 6800 XT has the physical Z790 result; the shared source and other IDs need separate physical tests.
 
 These are **test candidates**, with card-specific PCI IDs, source, hashes and remaining gates stated in the graphics library. A matching PCI personality or a built package is not evidence that Golden Gate boots, accelerates or renders correctly on that card. Each tester still needs a board-specific EFI and image, a recoverable physical test and a report. [Choose a card and follow its status](docs/GRAPHICS-STACKS.md).
 
@@ -110,6 +130,8 @@ The [complete fix and source index](docs/FIX-SOURCE-INDEX.md) lists each physica
 | Intel kernel repairs and BootKC binding | [Measured source-built chain and reference-root builder](docs/KERNEL-REPAIRS-26B131.md), [SHA-256 fingerprint](evidence/kernel-repair-chain-26B131.json) | The reference files, modes and link target were reproduced except for 14 bytes of one SystemKC-only Radeon file. A second independent BootKC link and the full later installation remain open. |
 | Desktop, Control Center and System Information | [Desktop generators](tools/desktop-profile/README.md), [Control Center interface producer and 1,895-file manifest](tools/controlcenter/README.md), [System Information rebinder](tools/system-information/README.md) | Source and exact output checks are public; a generic sealed-System deployment is open. |
 | Radeon VII and apps | [Metal and graphics tools](docs/FIX-SOURCE-INDEX.md#desktop-graphics-and-applications), [Weather, menu icon, widget and Maps RenderBox profiles](tools/renderbox/profiles/README.md), [AMD VA probes](tools/video-codec-20261206/README.md) | Exact historical profile source and helper hashes are public; independent RenderBox builds need matching Apple inputs and a documented builder. |
+| Current scoped RenderBox and Metal ring-sync | [Corrected X299 RenderBox source and 48-hour physical result](docs/DECEMBER-20-SCOPED-RENDERBOX.md), [Radeon VII ring-sync snapshot](docs/DECEMBER-23-RINGSYNC-TRIAL.md), [upstream-derived local build route](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-RINGSYNC-TRIAL.md) | Two separate X299 snapshots: scoped RenderBox passed the reported 48-hour run; the later Metal snapshot substantially reduced flicker but still has a Spotlight trigger and needs its own uptime test. |
+| Six Intel HD/UHD/Iris and four AMD graphics families | [Family build guides](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-FAMILY-BUILD.md), [RenderBox/ring-sync snapshot procedure](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md), [10-family hash and hardware-status matrix](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/STACK-PARITY-26B131.md) | Offline roles and signed ring-sync outputs built twice and checked on X299; Intel target EFI, BootKC and physical GPU tests remain open. No other GPU inherits the Radeon VII result. |
 | December 16 UI stability A/B | [Settings-host RenderBox source and verified helper builder](tools/renderbox/profiles/README.md), [WindowServer queue-hook source](tools/windowserver/README.md), [physical result](docs/DECEMBER-16-UI-RESPONSIVENESS.md) | This is a later X299 System snapshot test. The complete sealed-System deployment is machine-bound, and long-uptime behavior beyond the observed period remains to be measured. |
 | Xcode 27.2 and Intel Command Line Tools 27.2 | [Launcher, guarded CLT adaptation and test sources](tools/xcode27/README.md), [physical build, input and rollback record](docs/DECEMBER-7-XCODE27-INTEL.md) | C/C++/Swift/SwiftPM and an incremental Xcode C-project build passed on this X299; LLDB, Simulator, LTO and a warning-free clean GUI build remain unverified. |
 | Freeform, AirDrop and Apple Watch Unlock | [Ordered HAO Runtime source patches](patches/README.md) | The three patches apply in order to the audited Runtime source; a fresh complete build and physical regression remain open. |
@@ -184,6 +206,37 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 The dated entries below preserve their results and limits as recorded at the time. Use the summaries above for the current cumulative status.
 
 ## Breaking News
+
+### December 23, 2026 · Breakthrough: Intel HD/UHD RenderBox and ring-sync families built on X299
+
+The graphics work now extends beyond the Radeon VII and the physical
+RX 6800 XT result. Using the Intel X299 alone, we independently rebuilt
+**six Intel HD/UHD/Iris GPU roles**, their guarded scoped RenderBox overlays
+and signed ring-sync trials for Ivy Bridge, Haswell, Broadwell, Skylake,
+Kaby/Coffee/Comet Lake and Ice Lake. Polaris, Vega 10, shared Navi 21 and
+Navi 23 bring the offline ring-sync total to **10/10 twice-matched family
+outputs**. File hashes, strict code signatures and HAO patch-scope dry runs
+passed. The Intel and Polaris route solves the Metal-driver header-space
+barrier by carrying ring-sync through the scoped RenderBox helper while
+leaving the GPU Metal driver unchanged. The [build and snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md),
+[hash evidence](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/family-ringsync-offline-26b131.json)
+and [per-family test matrix](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/STACK-PARITY-26B131.md)
+are now public.
+
+Separately, our [physical Radeon VII/X299 ring-sync snapshot](docs/DECEMBER-23-RINGSYNC-TRIAL.md)
+has markedly reduced Glass flicker while preserving the corrected scoped
+RenderBox files. Apps and Dock stay steady; System Settings > Appearance no
+longer starts the flicker. Spotlight still does, so this is a strong but
+incomplete result. The earlier scoped RenderBox snapshot's **48 hours 15
+minutes** of fluid operation remains its own stability observation. The ten
+new family overlays have **no target-GPU hardware result yet**; dogansan's
+11-file RX 6800 XT MPSGraph stack has a separate unbooted ring-sync trial.
+
+The [source and credit record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/CREDITS.md)
+identifies lythka's HAO/HD 4000 foundation, StefanAlMare's independent
+MacBookPro9,1 reference and X299 desktop/APFS adaptations, dogansan's
+RX 6800 XT contributions and proshkin2019's upstream dual-surface ring-sync
+work. The latter's separate licence is retained in local build storage.
 
 ### December 20, 2026 · Scoped RenderBox trial repairs the immediate X299 UI regressions
 
