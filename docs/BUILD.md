@@ -10,8 +10,8 @@ is superseded for the newly tested Radeon VII output.
 **This guide builds the initial X299 image.** Start with [the build-path map](BUILD-PATHS.md)
 to choose between that image, an individual later fix and the current
 physical installation. The latter is not yet a verified single rebuild.
-The optional Radeon VII Metal ring-sync stage is part of the ordered
-[post-boot sequence below](#optional-radeon-vii-metal-ring-sync-after-mpsgraph-and-scoped-renderbox);
+The current Radeon VII full-sync stage is part of the ordered
+[post-boot sequence below](#final-radeon-vii-full-synchronization-fresh-builds-and-existing-systems);
 it is not embedded in the initial image or a substitute for its BootKC/EFI build.
 
 **First physical setup boot:** before starting the completed image, follow
@@ -412,90 +412,242 @@ verified changes. After confirming fresh icon rendering,
 [recover affected caches for the signed-in user](../tools/icon-cache/README.md)
 if needed. Continue with [hardware acceptance](FIRST-BOOT.md).
 
-## Optional Radeon VII Metal ring-sync after MPSGraph and scoped RenderBox
+<a id="optional-radeon-vii-metal-ring-sync-after-mpsgraph-and-scoped-renderbox"></a>
 
-**Current final step:** use the [December 24 full-sync route](DECEMBER-24-FLICKER-FREE-METAL.md) and its complete Graphics Stacks commands. The older ring-only procedure below supplies a reproducible offline input/history, not the current final helper.
+## Final Radeon VII full synchronization: fresh builds and existing systems
 
-This is the last, separate userspace stage for **either** a newly built X299
-that has reached an accelerated desktop **or** the existing physical X299.
-For a fresh build, complete the local Radeon VII MPSGraph overlay above and
-the corrected scoped RenderBox first; reboot and verify both. For an existing
-installation, preserve its working snapshot. The ring-sync builder requires
-the exact signed **11-file X5000 MPSGraph bundle** recorded in the
-[physical source record](../evidence/radeon-mpsgraph-26B131.json). It stops
-if any input file or the strict bundle signature differs. The existing
-scoped RenderBox framework is not part of this overlay. The older scoped
-RenderBox uptime result cannot be assigned to a new Metal snapshot.
+This is the **current December 24 full-sync installation step**, using
+`--target radeonvii`. It supersedes the older ring-only installation commands.
+The final helper combines the WindowServer shared queue, SDR/HDR ring tracking,
+commit-time Managed-buffer correction and bounded completed waiting.
+[Source, pinned hashes, licence and current test status](DECEMBER-24-FLICKER-FREE-METAL.md).
 
-The [source, exact hash locks and physical result](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-RINGSYNC-TRIAL.md)
-describe the upstream licence and the X299's substantial, incomplete
-flicker improvement. Obtain the pinned Community Kit from its linked source
-and keep it, derived files and Apple binaries outside either Git checkout.
-Use the Golden Gate `26B131` test installation, Xcode 26.5 x86_64 clang/SDK,
-the pinned HAO Patcher source containing the checked load-command editor,
-and **new** local output directories. Replace the paths with your own:
+### 1. Choose the correct starting point
+
+| Starting point | What to do |
+| --- | --- |
+| Newly assembled Golden Gate image | Finish the initial board-specific image/EFI/BootKC and reach an accelerated desktop. Install and verify the exact **11-file MPSGraph output** and the corrected **scoped RenderBox** first. Then use **Route A** below. |
+| Existing accelerated installation with that exact 11-file MPSGraph bundle | Preserve the working installation and scoped RenderBox; use **Route A**. No Golden Gate reinstall is needed. |
+| Existing exact 12-file MPSGraph + earlier ring-sync bundle | Use **Route B**. It replaces the existing helper rather than stacking a second one. No Golden Gate reinstall is needed. |
+| Already running the December 24 full-sync output | Verify its complete output against your existing `source-record.json`; do not rebuild or deploy it again merely because it has twelve files. |
+| Original driver, unknown/custom bundle, wrong build, or unverified GPU/RenderBox base | Complete the appropriate base/compute/RenderBox qualification first. Do not select a route by file count alone or bypass a hash mismatch. |
+
+The initial image does **not** contain the later complete current desktop
+state. This final userspace snapshot follows the base build; it does not
+replace GPU kernel integration or relink BootKC. Existing OpenCL and the
+MPSGraph helper must remain intact. The current physical X299 XID 972053 already has this output; its owner does not need another deployment.
+
+### 2. Set paths and inspect the installed input
+
+Run on the intended **Golden Gate 26B131** installation, after its accelerated
+base is verified. For a fresh build, first finish the earlier sections and
+its MPSGraph/scoped RenderBox steps. Use Xcode **26.5** x86_64 clang/SDK.
+`basekit` is the [original Community Kit](https://github.com/user-attachments/files/36721146/Golden-Gate-27.3-Community-Kit-26C62.zip);
+`kit` is the [v20 source package](https://github.com/user-attachments/files/36805730/Golden-Gate-RX6000-Graphics-Installer-v20.zip).
+Extract both as data. Content pins are checked by the builders and listed
+in the full-sync guide; a ZIP repackage does not replace those content checks.
+Never run the upstream `install.sh`. Keep Apple/licensed outputs local.
+The `base` and `out` directories below must be **new**:
 
 ```sh
 x299=/path/to/HAO-X299
 gfx=/path/to/HAO-Graphics-Stacks
-patcher=/path/to/pinned-hao-patcher
-kit=/path/to/Golden-Gate-27.3-Community-Kit-26C62
-clang=/path/to/Xcode26.5/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
-sdk=/path/to/Xcode26.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+hao="$x299/build/intel-stage-source"
 py=/usr/local/lib/hao/python/bin/python3.12
+basekit=/path/to/Golden-Gate-27.3-Community-Kit-26C62
+kit=/path/to/Golden-Gate-RX6000-Graphics-Installer
+developer=/path/to/Xcode26.5.app/Contents/Developer
+clang="$developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+sdk="$developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
 bundle=/System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle
-out=/path/to/new-radeonvii-ringsync-output
+base="$HOME/hao-ring-input-radeonvii-1"
+out="$HOME/hao-full-sync-radeonvii-1"
 
 sw_vers -buildVersion
+/usr/bin/codesign --verify --deep --strict --verbose=2 "$bundle"
+"$py" -I - "$bundle" <<'PYCOUNT'
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+print("Installed bundle files:", sum(p.is_file() for p in root.rglob("*")))
+PYCOUNT
 diskutil apfs listSnapshots /
-"$py" -I -B "$gfx/tools/stage_radeonvii_ringsync_trial.py" \
-  --kit "$kit" --bundle "$bundle" --hao "$patcher" --x299 "$x299" \
-  --clang "$clang" --sdk "$sdk" --out "$out"
-"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
-  --record "$out/source-record.json" --bundle "$bundle" --which input
-cat "$out/overlay/manifest.json"
-snapshot="$x299/tools/snapshots/snapshot.py"
-state="${out}-snapshot"
-fallback_uuid="REPLACE_WITH_YOUR_VERIFIED_MPSGRAPH_AND_SCOPED_RENDERBOX_SNAPSHOT_UUID"
-fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
-sudo "$py" -I -B "$snapshot" --check --hao "$patcher" \
-  --overlay "$out/overlay" --state "$state" \
-  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
-If the fallback was deployed with the native helper, add its
-`--inherit-state /path/to/previous-state` to that first check, as explained
-in the [snapshot guide](SNAPSHOT-ROLLBACK.md). The input check must say
-**11/11**. The new overlay's check must name exactly the X5000
-Metal driver, new `libHAORingSync.dylib` and bundle `CodeResources`, with no
-RenderBox, shader-resource or kernel path. If the base, signature, build or
-file plan differs, stop. The full locally signed output has **12 files**;
-its `libHAOMPSGraphHeap.dylib` and all other unchanged input files retain
-their hashes. The ring-sync trial does not link a BootKC or change the EFI.
+Require `26B131`, a valid signature and the expected base. The following
+builders/checkers verify **all hash values**, not just the count. Record the
+installed scoped RenderBox hashes and preserve the current compute manifests.
+**Run one route, not both.**
 
-Only after confirming a bootable fallback snapshot and backup, apply **the
-same inspected overlay** and reboot before judging its effect:
+The documented eleven-file-to-final route was [rebuilt and checked offline](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/christmas-main-guide-routes-26b131.json) for both Radeon VII and RX 6800 XT. Its final twelve-file payload and manifest equal the published full-sync reference. This is a build validation, not another hardware boot.
+
+### 3. Route A: 11-file MPSGraph base, including a fresh build
+
+Create the ring-input container **offline**, check the installed eleven-file
+base, then build the final full-sync output from that local intermediate:
+
+```sh
+"$py" -I -B "$gfx/tools/stage_radeonvii_ringsync_trial.py" \
+  --bundle "$bundle" --kit "$basekit" --hao "$hao" --x299 "$x299" \
+  --clang "$clang" --sdk "$sdk" --out "$base"
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$base/source-record.json" --bundle "$bundle" --which input
+input="$base/complete-bundle/System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle"
+"$py" -I -B "$gfx/tools/stage_metal_sync_upgrade.py" \
+  --target radeonvii --input "$input" --kit "$kit" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+```
+
+Require the installed input check to pass **11/11** with a strict signature.
+**Do not install `"$base/overlay"`.** It is only an offline intermediate;
+the final overlay to install is **`"$out/overlay"`**. Do not compare the
+installed eleven-file bundle against the intermediate twelve-file input
+inventory in the final record: Route A's installed-input check is the
+`check_ringsync_bundle.py` command above. Continue at section 5.
+
+### 4. Route B: existing 12-file MPSGraph + earlier ring-sync installation
+
+Build directly from the installed exact twelve-file input and verify it:
+
+```sh
+"$py" -I -B "$gfx/tools/stage_metal_sync_upgrade.py" \
+  --target radeonvii --input "$bundle" --kit "$kit" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+"$py" -I -B "$gfx/tools/check_metal_sync_upgrade.py" \
+  --record "$out/source-record.json" --container "$bundle" --which input
+```
+
+Require **12/12**, matching modes/symlinks and strict signature. A different
+input must stop here. Reusing the earlier native snapshot state is not a
+new deployment: create the new state below and retain its stable fallback.
+
+### 5. Verify the final twelve-file container and exact three-file overlay
+
+Both routes now use the same commands:
+
+```sh
+candidate="$out/complete-bundle/System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle"
+"$py" -I -B "$gfx/tools/check_metal_sync_upgrade.py" \
+  --record "$out/source-record.json" --container "$candidate" --which output
+cat "$out/overlay/manifest.json"
+```
+
+Require **12/12**, modes, symlinks and strict signature. Compare the exact
+values with the published reference before proceeding:
+
+```sh
+"$py" -I - "$out/source-record.json" \
+  "$gfx/evidence/christmas-metal-sync-offline-26b131.json" \
+  "radeonvii" <<'PYLOCK'
+import json, sys
+local = json.load(open(sys.argv[1]))
+expected = json.load(open(sys.argv[2]))["results"][sys.argv[3]]
+for key in ("output_hashes", "output_inventory"):
+    if local[key] != expected[key]:
+        raise SystemExit("STOP: published reference differs: " + key)
+if local["overlay_manifest_sha256"]["overlay"] != expected["overlays"]["overlay"]["manifest_sha256"]:
+    raise SystemExit("STOP: published overlay manifest differs")
+print("PASS: published 12/12 output, modes, symlinks and manifest")
+PYLOCK
+```
+
+Rebuilding in a second new output directory must reproduce the same locks.
+`libHAOMPSGraphHeap.dylib` is unchanged. The final overlay contains exactly:
+
+```text
+System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib
+System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver
+System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources
+```
+
+No RenderBox, shader-resource, OpenCL, kernel-extension or EFI path belongs
+in this overlay. The helper is replaced at the same dependency path;
+executable `__text` and the existing dependencies are retained for Route B.
+Route A adds the checked weak dependency only in its local intermediate.
+
+### 6. Prepare a native snapshot with a fixed working fallback
+
+Use your **own actual Snapshot UUID and XID** from `diskutil`; the UUID is
+not the suffix of the `com.apple.bless.…` name. The fallback must contain
+the verified compute/scoped RenderBox base. Do not copy KGP's or another
+tester's UUID/XID. Follow the [native snapshot guide](SNAPSHOT-ROLLBACK.md).
+If this fallback is a previous native deployment, add
+`--inherit-state /path/to/previous-state` **at the first check**.
+Existing HAO security prerequisites must already be satisfied; do not relax
+settings to force the command.
+
+```sh
+snapshot="$x299/tools/snapshots/snapshot.py"
+state="${out}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_ACTUAL_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$out/overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid" \
+  --preserve-dir System/Library/Frameworks/OpenCL.framework \
+  --preserve-dir System/Library/Frameworks/OpenGL.framework \
+  --preserve-dir System/Library/LaunchAgents \
+  --preserve-dir usr/lib/windowserver_filter.dylib \
+  --preserve-dir System/Library/LaunchDaemons/com.apple.WindowServer.plist
+```
+
+Review all three manifest paths: each must be accounted for as a write,
+attribute update or already current, with no deferred/unrelated path. Re-run
+Route A's or Route B's installed-input check if anything changed during
+building. Native checking preserves scoped RenderBox and the listed compute
+components. Do not carry a diagnostic filter or activate a second queue hook.
+Only after the complete input, signature, scope and fallback checks pass:
 
 ```sh
 sudo "$py" -I -B "$snapshot" --deploy --state "$state"
+diskutil apfs listSnapshots /
 ```
 
-Reboot into the newly selected snapshot. Then run:
+Record the candidate UUID/name/XID and receipt. The helper verifies the new
+snapshot, restores the backing System and selects the candidate by native
+UUID. **Finish all assistant work before a normal reboot.**
+
+### 7. After reboot: verify activation, graphics and retained compute
 
 ```sh
-diskutil apfs listSnapshots /
 "$py" -I -B "$snapshot" --verify --state "$state"
-"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
-  --record "$out/source-record.json" --bundle "$bundle" --which output
+"$py" -I -B "$gfx/tools/check_metal_sync_upgrade.py" \
+  --record "$out/source-record.json" --container "$bundle" --which output
+log show --last 20m --style compact \
+  --predicate 'process == "WindowServer" AND eventMessage CONTAINS "hao-v20-metal"'
 ```
 
-The output check must say
-**12/12** and verify the strict signature. Record the new snapshot and
-compare Spotlight, AppleMonitorCenter, Dock, System Settings > Appearance,
-Metal render/compute readback, MPSGraph, widgets, dynamic icons and uptime
-with the previous snapshot. Reapplying the older MPSGraph overlay afterward
-would overwrite the newly signed driver. If the new system cannot boot,
-use `sudo "$py" -I -B "$snapshot" --rollback --state "$state"` from
-the compatible maintenance system to select the fixed stable UUID. The
-[December 23 observation](DECEMBER-23-RINGSYNC-TRIAL.md) is one Radeon VII
-hardware result, not a result for another AMD or Intel GPU.
+Require **12/12**, strict signature and the matching
+`GFX9_MtlDevice; queue=1 ring=1 dmfix=1` startup line,
+with completed-wait cap 25000 microseconds. The inherited upstream internal
+banner can still say `amd_onequeue_v14`; use the `hao-v20-metal` activation
+line to identify this HAO adaptation.
+
+With **System Settings → Accessibility → Display → Reduce Transparency = off**
+and **Increase Contrast = off**, repeat Spotlight, Apps, AMC/MEP, Dock,
+Finder, Control Center, menu panels and Appearance triggers. Include quiet
+and moving mouse periods. Retest Metal render/compute, MPSGraph, OpenCL,
+full Geekbench Metal/OpenCL, widgets, dynamic icons, iWork/iCloud and
+responsiveness. Keep new uptime and restart results separate.
+
+**Do not reapply the older MPSGraph overlay afterwards.** It would replace
+the new driver/signature. Instead verify its retained helper and the existing
+OpenCL manifest. Radeon VII XID 972053 has the separately documented initial flicker-free physical result; longer uptime and repeated boot remain separate.
+
+### 8. Roll back to the same recorded stable snapshot
+
+```sh
+sudo "$py" -I -B "$snapshot" --rollback --state "$state"
+```
+
+This selects the existing stable UUID, without creating a replacement
+snapshot or restoring payload files. Finish assistant work before rebooting
+back. After that boot:
+
+```sh
+"$py" -I -B "$snapshot" --verify --which fallback --state "$state"
+```
+
+Keep the state accessible from the compatible maintenance system if a test
+cannot reach the desktop. HAO live `--revert` is not used. Historical
+ring-only observations remain in the dated [December 23 records](DECEMBER-23-RINGSYNC-TRIAL.md).
