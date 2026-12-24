@@ -375,17 +375,35 @@ The [source and physical trial](DECEMBER-20-SCOPED-RENDERBOX.md) also give a
 signed RenderBox helper. Do not use the four-file first-install overlay as
 that update: it would replace the installed shader resource.
 
-Run the HAO live-patch command only from the backed-up Golden Gate test system. Supply the path of the locally patched HAO executable and one locally built overlay. Confirm the dry run before applying. Reboot before starting another transaction.
+Use the [native snapshot procedure](SNAPSHOT-ROLLBACK.md) on the backed-up
+Golden Gate test system. Select a verified stable fallback from your own
+`diskutil apfs listSnapshots /` output; the Snapshot UUID is not the suffix
+of its `com.apple.bless.…` name. Use a new local state for this overlay:
 
 ```sh
-hao=/path/to/hao-patcher/tools/hao/hao
+patcher=/path/to/pinned-hao-patcher
 overlay=/path/to/local/overlay
-sudo python3.14 -I "$hao" patch "$overlay" --live --dry-run
-sudo python3.14 -I "$hao" patch "$overlay" --live --i-have-a-backup
-sudo python3.14 -I "$hao" patch --list --live
+snapshot="$x299/tools/snapshots/snapshot.py"
+state="${overlay}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$patcher" \
+  --overlay "$overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
+# Only after checking the exact file plan:
+sudo "$py" -I -B "$snapshot" --deploy --state "$state"
+diskutil apfs listSnapshots /
+# After rebooting into the candidate:
+"$py" -I -B "$snapshot" --verify --state "$state"
 ```
 
-HAO's live revert **attempts** to select the snapshot that ran before the most recent transaction. On our X299 that selection can be refused; HAO then creates a new boot snapshot of the restored volume, with a different XID. Follow the [snapshot rollback and verification guide](SNAPSHOT-ROLLBACK.md), including the exact patch ID/state directory and the warning against `--revert --dry-run`. If the test system fails to boot, use the separate maintenance system and the previously recorded known-good snapshot. After confirming fresh icon rendering, [recover affected caches for the signed-in user](../tools/icon-cache/README.md) if needed. [Hardware acceptance](FIRST-BOOT.md)
+Rollback is `sudo "$py" -I -B "$snapshot" --rollback --state "$state"`:
+it selects the recorded stable UUID without creating a replacement snapshot.
+Keep the state accessible from the maintenance system. For a subsequent native
+deployment, follow the guide's `--inherit-state` instructions to retain earlier
+verified changes. After confirming fresh icon rendering,
+[recover affected caches for the signed-in user](../tools/icon-cache/README.md)
+if needed. Continue with [hardware acceptance](FIRST-BOOT.md).
 
 ## Optional Radeon VII Metal ring-sync after MPSGraph and scoped RenderBox
 
@@ -427,11 +445,19 @@ diskutil apfs listSnapshots /
 "$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
   --record "$out/source-record.json" --bundle "$bundle" --which input
 cat "$out/overlay/manifest.json"
-sudo "$py" -I "$patcher/tools/hao/hao" patch "$out/overlay" \
-  --installer --live --dry-run --i-have-a-backup --show
+snapshot="$x299/tools/snapshots/snapshot.py"
+state="${out}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_VERIFIED_MPSGRAPH_AND_SCOPED_RENDERBOX_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$patcher" \
+  --overlay "$out/overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
-The input check must say **11/11**. The dry run must name exactly the X5000
+If the fallback was deployed with the native helper, add its
+`--inherit-state /path/to/previous-state` to that first check, as explained
+in the [snapshot guide](SNAPSHOT-ROLLBACK.md). The input check must say
+**11/11**. The new overlay's check must name exactly the X5000
 Metal driver, new `libHAORingSync.dylib` and bundle `CodeResources`, with no
 RenderBox, shader-resource or kernel path. If the base, signature, build or
 file plan differs, stop. The full locally signed output has **12 files**;
@@ -442,14 +468,14 @@ Only after confirming a bootable fallback snapshot and backup, apply **the
 same inspected overlay** and reboot before judging its effect:
 
 ```sh
-sudo "$py" -I "$patcher/tools/hao/hao" patch "$out/overlay" \
-  --installer --live --i-have-a-backup --show
+sudo "$py" -I -B "$snapshot" --deploy --state "$state"
 ```
 
 Reboot into the newly selected snapshot. Then run:
 
 ```sh
 diskutil apfs listSnapshots /
+"$py" -I -B "$snapshot" --verify --state "$state"
 "$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
   --record "$out/source-record.json" --bundle "$bundle" --which output
 ```
@@ -460,7 +486,7 @@ compare Spotlight, AppleMonitorCenter, Dock, System Settings > Appearance,
 Metal render/compute readback, MPSGraph, widgets, dynamic icons and uptime
 with the previous snapshot. Reapplying the older MPSGraph overlay afterward
 would overwrite the newly signed driver. If the new system cannot boot,
-select the preserved snapshot from the maintenance system; HAO's revert is
-for a still-bootable system after checking its patch record. The
+use `sudo "$py" -I -B "$snapshot" --rollback --state "$state"` from
+the compatible maintenance system to select the fixed stable UUID. The
 [December 23 observation](DECEMBER-23-RINGSYNC-TRIAL.md) is one Radeon VII
 hardware result, not a result for another AMD or Intel GPU.

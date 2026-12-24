@@ -100,7 +100,13 @@ diskutil apfs listSnapshots /
 sh "$x299/tools/renderbox/profiles/build-scoped-fileprovider.sh" "$clang" "$sdk" "$helper"
 python3 "$x299/tools/renderbox/stage-scoped-live-update.py" "$helper/rbfix.dylib" "$overlay"
 cat "$overlay/manifest.json"
-sudo "$python" -I "$hao/tools/hao/hao" patch "$overlay" --live --dry-run
+snapshot="$x299/tools/snapshots/snapshot.py"
+state="${overlay}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$python" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
 The staging tool verifies `26B131`, the exact physically tested helper hash,
@@ -115,19 +121,20 @@ System by hand.
 After reviewing the plan and confirming the fallback, the live trial is:
 
 ```sh
-sudo "$python" -I "$hao/tools/hao/hao" patch "$overlay" --live --i-have-a-backup
-sudo "$python" -I "$hao/tools/hao/hao" patch --list --live
+sudo "$python" -I -B "$snapshot" --deploy --state "$state"
+diskutil apfs listSnapshots /
 ```
 
 Reboot once. Check first-login clock, dynamic Dock icons, widgets, the ATH
 Network graph, iCloud Settings, iWork file windows, Metal device/queue
 creation and `fileproviderd` launch count. Record GPU-client count and UI
 responsiveness across and beyond the earlier roughly 14-hour severe-lag point.
-For a failed test, use the recorded working fallback. A still-bootable HAO
-restore needs the exact patch ID and state directory; it may select a new
-snapshot of the restored volume rather than the old XID. Read the
-[rollback and verification guide](SNAPSHOT-ROLLBACK.md) before running it.
-Do not combine `--revert` with `--dry-run` in the inspected HAO CLI.
+After boot, run `"$python" -I -B "$snapshot" --verify --state "$state"`.
+For rollback, run `sudo "$python" -I -B "$snapshot" --rollback --state "$state"`.
+This selects the same recorded stable UUID. Follow the
+[native snapshot guide](SNAPSHOT-ROLLBACK.md), including `--inherit-state`
+when retaining a previous native deployment. The older HAO patch IDs above
+remain historical physical-test records.
 
 This route is **Radeon VII-specific**. Other AMD candidates stage distinct
 GPU-guarded helpers in [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks),
