@@ -24,6 +24,18 @@ flicker. **Spotlight still triggers residual flicker.** The ring-sync snapshot
 has an early physical improvement result, not the earlier snapshot's
 48-hour uptime qualification.
 
+**Flicker-free display setting on this X299:** Open **System Settings →
+Accessibility → Display → Reduce Transparency** and turn it **on** (German UI:
+**Systemeinstellungen → Bedienungshilfen → Anzeige → Transparenz reduzieren**).
+On the booted Radeon VII ring-sync snapshot XID `925717`, the owner repeated
+the on/off comparison three times: visible Glass flicker, including Spotlight
+and Apps, disappeared when enabled and returned when disabled. This takes
+effect without a restart or System snapshot change. It also makes the Dock,
+menu bar and affected window backgrounds dark and opaque on this installation.
+It is a reversible accessibility workaround, not a correction of the live
+transparent Glass path or a physical result for other GPUs. [Exact X299
+observation](docs/DECEMBER-23-RINGSYNC-TRIAL.md#reduce-transparency-accessibility-workaround).
+
 Separately, dogansan [reports a clean boot of the exact-input RX 6800 XT
 ring-sync trial](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-ringsync-physical-26b131.json)
 on his Z790, with HDR active and Geekbench 7 Metal **132,877**. Display
@@ -240,6 +252,13 @@ new family overlays have **no target-GPU hardware result yet**; dogansan's
 HDR active and Geekbench 7 Metal `132,877` are reported, while display flicker
 continues. A visual improvement has not yet been established. [RX 6800 XT
 report and limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-ringsync-physical-26b131.json).
+
+On the Radeon VII/X299, enabling **System Settings → Accessibility → Display →
+Reduce Transparency** removes the visible residual flicker in repeated
+same-boot tests; disabling it brings the flicker back. The resulting Dock,
+menu bar and window backgrounds are dark and opaque. This is a user setting
+and reversible workaround, not a fix to transparent Glass or evidence for the
+other GPU candidates. [Physical A/B and setting path](docs/DECEMBER-23-RINGSYNC-TRIAL.md#reduce-transparency-accessibility-workaround).
 
 The [source and credit record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/CREDITS.md)
 identifies lythka's HAO/HD 4000 foundation, StefanAlMare's independent

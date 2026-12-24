@@ -51,6 +51,26 @@ transparency three or four times after opening and then settle. All tested
 apps work. These are direct user observations after the first boot; the new
 Metal snapshot has no extended-uptime or full GPU regression result yet.
 
+## Reduce Transparency accessibility workaround
+
+For a flicker-free view in the tested UI on this **Radeon VII/X299**, open
+**System Settings → Accessibility → Display → Reduce Transparency** and turn
+the switch **on**. In a German-language interface, the path is
+**Systemeinstellungen → Bedienungshilfen → Anzeige → Transparenz reduzieren**.
+The owner toggled the switch on and off three times on the same boot of
+ring-sync XID `925717`. With it on, no visible flicker remained in the
+tested UI, including Spotlight and Apps. With it off, the flicker returned.
+The change took effect immediately without a restart or System snapshot
+change. With the switch on, the Dock, menu bar and affected window
+backgrounds appeared dark and opaque instead of transparent. To restore
+the Glass appearance, turn the same switch off.
+
+This is a **reversible display workaround**, not a repair of the live
+transparency path. On the same X299, **Increase Contrast** at that same
+Settings location reduced the intensity of the Apps background changes but
+did not eliminate them. Neither observation qualifies another GPU or
+establishes a fix for every application or future macOS build.
+
 The [December 20 scoped RenderBox correction](DECEMBER-20-SCOPED-RENDERBOX.md)
 was preserved byte for byte. Its earlier long-uptime stability result belongs
 to XID `856185`; this new trial does not inherit that duration. The [Graphics
