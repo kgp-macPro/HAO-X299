@@ -118,8 +118,13 @@ The latter two retain their exact compute inputs. Intel/Polaris use their
 scoped RenderBox carrier; their Metal drivers stay byte-identical. All ten
 family role-to-final build routes were also exercised successfully.
 
-Only the Radeon VII output has this new flicker-free physical result.
-Other variants remain source candidates pending target hardware tests.
+Radeon VII has the verified installed-output physical result. Dogansan
+now [reports flicker-free SDR on Z790/Gigabyte RX 6800 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md)
+(XID `62987`, `26B131`, Reduce Transparency off, Metal `133,000`). HDR cursor-
+following black boxes remain open. His verification artifacts are pending,
+including the installed-output match. The other eleven outputs await their
+own full-sync hardware tests; this RX 6800 XT report does not qualify the
+generic shared Navi 21 carrier or another card/ID.
 Excluded GT1/G1 Intel models, UHD 770/Core Ultra 200S research targets and
 unsupported AMD cards are not newly supported by this userspace correction.
 [Current target matrix and build locks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CHRISTMAS-METAL-SYNC.md#targets-and-carriers).

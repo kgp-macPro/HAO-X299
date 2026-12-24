@@ -3,8 +3,8 @@
 **A Golden Build for Golden Gate — now we just need to figure out how to reach macOS 27.3 without losing it. 😉**
 
 **New Christmas graphics milestone:** [flicker-free transparent Liquid Glass
-on Radeon VII/X299, with full-sync candidates for the supported AMD/Intel
-families](#december-24-christmas-breakthrough-flicker-free-transparent-glass).
+on Radeon VII/X299, reported SDR success on RX 6800 XT/Z790, and full-sync
+candidates for the supported AMD/Intel families](#december-24-christmas-breakthrough-flicker-free-transparent-glass).
 
 **Native snapshot deployment and rollback — December 24:** the supplied
 [`--check` / `--deploy` / `--rollback` helper](docs/SNAPSHOT-ROLLBACK.md)
@@ -34,12 +34,16 @@ The successful candidate contains the original filter without diagnostic
 extensions. Its new uptime is separate from the earlier 48-hour scoped
 RenderBox result. [Exact physical result, source and update route](docs/DECEMBER-24-FLICKER-FREE-METAL.md).
 
+**New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. This is a contributor-reported physical test; installed hashes, strict signature, activation log and benchmark artifacts are still pending.
+
 The companion library carries the same complete WindowServer synchronization
 combination in **13/13 independently rebuilt outputs**, covering six Intel
 families, selected Polaris, Vega 10, shared Navi 21 and Navi 23, plus the
 separate Radeon VII and RX 6800 XT/RX 6900 XT MPSGraph configurations. All ten
-family role-to-final build routes passed. **Only the Radeon VII output has
-this new hardware result.** The [current build and native snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CHRISTMAS-METAL-SYNC.md)
+family role-to-final build routes passed. **Radeon VII has the verified
+installed-output result; RX 6800 XT now has the separately reported SDR
+success above, pending verification artifacts. The other eleven outputs
+await their own hardware tests.** The [current build and native snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CHRISTMAS-METAL-SYNC.md)
 provides inputs, hashes, first-install/update scopes and fixed rollback;
 unsupported macOS GPU models remain excluded.
 
@@ -150,7 +154,7 @@ These are **test candidates**, with card-specific PCI IDs, source, hashes and re
 
 Dogansan reports reaching the **macOS 27.2.1 (`26B131`) desktop on physical Z790 hardware** using the HAO image built with our five-bundle Navi 21 / RX 6800 XT userspace candidate. The guarded transfer to his dedicated ADATA SU630 passed readback and EFI checks. With `agdpmod=pikera`, the DisplayPort output came online; after the Language Chooser correction and storage isolation for setup, he reached the desktop with RX 6800 XT output on a Samsung Odyssey G85SB at 3440 × 1440, wired Ethernet and working System Settings. A later post-setup boot succeeded with all three NVMe drives active. His redacted report shows Metal 3 in System Profiler, loaded X6000 kexts and the Navi 21 accelerator in IORegistry. Later snapshots restored Finder navigation and the Control Center panel. **Three physical RenderBox stages are now reported on his RX 6800 XT:** XID `10314` plus per-user icon-cache recovery restored Finder/Dock/app icons; the broader XID `11402` profile brought back network/Wi-Fi menu bar graphics, the live Dock Calendar icon and Liquid Glass. [Earlier RenderBox snapshots and hashes](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-renderbox-physical-20261219.json). The corrected scoped `rx6800xt` profile then booted as XID `41850`; widgets, live Clock/Calendar icons, iWork and System Settings passed the initial check. [Scoped snapshot and hashes](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-scoped-renderbox-physical-20261221.json). Earlier snapshots added an OpenCL compiler overlay and MPSGraph heap adapter. The tester reports passing Metal render/compute readback and Geekbench 7 Metal, OpenCL compile/readback and Geekbench, accelerated OpenGL contexts and H.264/HEVC hardware encode probe frames. Licensed NTFS/extFS drivers mounted volumes in Finder. [Qualification and limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-qualification-20261219.md). Long-uptime testing of scoped XID `41850` remains open; the known Glass hover/modal flicker persists with Reduce Transparency off. The later OpenCL and MPSGraph source and build route is independently reproducible and has a separate [physical RX 6800 XT compute trial](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/NAVI21-COMPUTE-TRIAL.md).
 
-**Flicker correction:** dogansan subsequently reported that some Finder and Dock operations start flickering which persists until reboot. The initial smooth Liquid Glass observation and passing GPU probes do not establish a permanent flicker fix. The cause remains open in the [updated qualification report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/navi21-z790-qualification-20261219.md).
+**Latest flicker result — December 24:** dogansan now [reports flicker-free SDR on Z790/Gigabyte RX 6800 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md), snapshot XID `62987`, with Reduce Transparency off and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. Verification artifacts are pending, so the exact installed-output match is not yet confirmed. Earlier Finder/Dock flicker remains part of the dated history; it is superseded for the newly reported SDR test.
 
 Thank you to [dogansan](https://github.com/dogansan) for the physical Z790 / RX 6800 XT tests, detailed snapshot and graphics diagnostics, and the sanitized OpenCL and MPSGraph source, builder and hash manifests submitted through the [merged HAO Graphics Stacks PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1). His RX 6800 XT compute result is recorded separately from our X299 / Radeon VII validation.
 
@@ -263,6 +267,15 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 24, 2026 · Independent RX 6800 XT/Z790 SDR success
+
+**New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. This is a contributor-reported physical test; installed hashes, strict signature, activation log and benchmark artifacts are still pending.
+
+The earlier `132,877` Metal/HDR result belongs to a different ring-only
+snapshot. This new report does not qualify other Navi 21 IDs or Intel
+candidates. Thanks to [dogansan](https://github.com/dogansan) for the
+physical test and the separate HDR finding.
+
 ### December 24, 2026 · Christmas breakthrough: flicker-free transparent Liquid Glass
 
 The HAO adaptation of **[proshkin2019's v20 synchronization package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)**
@@ -274,8 +287,9 @@ The 12-file bundle, signatures, native snapshot and GPU readback tests passed.
 
 All **13/13** full-sync candidates were built twice on Intel X299 and matched
 in hashes, modes, symlinks, signatures and overlay scope. The ten family
-role-to-final routes also reproduced their expected final outputs. Other
-GPUs still need physical testing. [Complete source/build/update guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CHRISTMAS-METAL-SYNC.md).
+role-to-final routes also reproduced their expected final outputs. The
+RX 6800 XT SDR report above is a later contributor hardware result, with
+verification pending; the other eleven outputs await physical testing. [Complete source/build/update guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CHRISTMAS-METAL-SYNC.md).
 The source is credited to proshkin2019 and the NullMoth/Liberator context;
 HAO adaptation and integration were developed with Codex and physically tested
 by KGP. The existing HAO and StefanAlMare foundation credits remain in place.
@@ -813,7 +827,7 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 
 ## Community Credits
 
-- **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT Golden Gate testing, snapshot hashes and graphics diagnostics, plus the sanitized OpenCL and MPSGraph source, builder and manifests in [HAO Graphics Stacks PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1). These results validate his RX 6800 XT setup; the separate X299 / Radeon VII results are documented above.
+- **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT Golden Gate testing, snapshot hashes and graphics diagnostics, plus the sanitized OpenCL and MPSGraph source, builder and manifests in [HAO Graphics Stacks PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1). His [December 24 full-sync SDR test report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md) records flicker-free SDR and separately open HDR artifacts; verification artifacts are pending. The separate X299 / Radeon VII results are documented above.
 
 ## Upstream Credits
 
