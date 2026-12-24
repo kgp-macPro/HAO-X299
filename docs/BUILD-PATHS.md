@@ -1,5 +1,12 @@
 # X299 Golden Gate: build paths and reproducibility
 
+**December 24 current graphics step:** the [flicker-free Radeon VII full-sync
+record and installation route](DECEMBER-24-FLICKER-FREE-METAL.md) follows
+the verified GPU/MPSGraph/scoped RenderBox base. It links the exact-input
+builder and native snapshot checks for new and existing installations.
+The earlier ring-only trial remains historical; its residual-flicker result
+is superseded for the newly tested Radeon VII output.
+
 This page is the entry point for rebuilding the **ASUS WS X299 Sage/10G,
 Core i9-7980XE, Radeon VII** configuration. It distinguishes the original
 HAO `26B131` image from the later physical System/Data installation. The

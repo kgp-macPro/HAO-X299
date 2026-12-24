@@ -1,5 +1,12 @@
 # December 23 Radeon VII Metal ring-sync trial
 
+**December 24 current graphics step:** the [flicker-free Radeon VII full-sync
+record and installation route](DECEMBER-24-FLICKER-FREE-METAL.md) follows
+the verified GPU/MPSGraph/scoped RenderBox base. It links the exact-input
+builder and native snapshot checks for new and existing installations.
+The earlier ring-only trial remains historical; its residual-flicker result
+is superseded for the newly tested Radeon VII output.
+
 **Physical result on the owner's X299, Golden Gate `26B131`, Radeon VII
 `1002:66af`: a substantial but incomplete reduction in Glass flicker.**
 The [source builder, exact offline hashes and test procedure](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-RINGSYNC-TRIAL.md)

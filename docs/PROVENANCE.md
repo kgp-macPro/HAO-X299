@@ -1,5 +1,7 @@
 # Source and credits
 
+**December 24 synchronization provenance:** [proshkin2019's v20 Metal/ring-sync work](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703) supplied the queue, dual-ring, commit-time Managed sync and completed-wait mechanisms used in the successful [Radeon VII HAO adaptation](DECEMBER-24-FLICKER-FREE-METAL.md). KGP performed the physical tests; Codex assisted source adaptation, builds and verification. The upstream PolyForm Noncommercial license remains applicable; original source, embedded shader and derived helper stay local. Earlier records below retain their dated scope.
+
 | Category | Origin and scope |
 | --- | --- |
 | Unchanged upstream sources | HAO Patcher and Runtime by lythka and contributors, pinned in the [build notes](BUILD.md). These provide the recipe engine, Intel collection and binder machinery, recovery workflow and translation runtime code. |

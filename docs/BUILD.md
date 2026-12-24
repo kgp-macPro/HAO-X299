@@ -1,5 +1,12 @@
 # Intel-only build for 26B131
 
+**December 24 current graphics step:** the [flicker-free Radeon VII full-sync
+record and installation route](DECEMBER-24-FLICKER-FREE-METAL.md) follows
+the verified GPU/MPSGraph/scoped RenderBox base. It links the exact-input
+builder and native snapshot checks for new and existing installations.
+The earlier ring-only trial remains historical; its residual-flicker result
+is superseded for the newly tested Radeon VII output.
+
 **This guide builds the initial X299 image.** Start with [the build-path map](BUILD-PATHS.md)
 to choose between that image, an individual later fix and the current
 physical installation. The latter is not yet a verified single rebuild.
@@ -406,6 +413,8 @@ verified changes. After confirming fresh icon rendering,
 if needed. Continue with [hardware acceptance](FIRST-BOOT.md).
 
 ## Optional Radeon VII Metal ring-sync after MPSGraph and scoped RenderBox
+
+**Current final step:** use the [December 24 full-sync route](DECEMBER-24-FLICKER-FREE-METAL.md) and its complete Graphics Stacks commands. The older ring-only procedure below supplies a reproducible offline input/history, not the current final helper.
 
 This is the last, separate userspace stage for **either** a newly built X299
 that has reached an accelerated desktop **or** the existing physical X299.

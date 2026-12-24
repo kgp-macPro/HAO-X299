@@ -100,14 +100,19 @@ Removing `amfi_force_policy=8` also relaxes a dyld environment rule in an isolat
 | Screen Sharing | Started without a visible error; no remote connection was tested. |
 | Siri | The owner reported it as available, but has not activated or tested voice functions. |
 
+## December 24: previously flickering interfaces
+
+| Application or feature | Current observation |
+| --- | --- |
+| Spotlight and Apps | The owner reports flicker-free transparent backgrounds on full-sync XID 972053, including repeated Spotlight checks. Reduce Transparency and Increase Contrast are off. [Result, source and video](DECEMBER-24-FLICKER-FREE-METAL.md). |
+| AppleMonitorCenter and Magic EFI Plus | Both panels are reported flicker-free on the same snapshot; inspected recording samples retain transparent backgrounds. AMC telemetry retains its previously documented sensor/EFI scope. This is an initial visual result, with longer uptime and repeated boot still open. [Full-sync record](DECEMBER-24-FLICKER-FREE-METAL.md) · [sensor results](../README.md#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry). |
+
 ## Limited or affected by artifacts
 
 | Application or feature | Current observation |
 | --- | --- |
 | Apple TV | An earlier test showed video previews but no movie playback. The December 6 owner report confirms broad app operation, but a specific new movie-playback result has not yet been recorded. |
 | Games | The owner still reports limited Games/`gamed` operation. Earlier tests showed intermittent loading, connection failures and slow content; a reliable fix is not yet confirmed. |
-| Spotlight | Search works, but the small search field can flicker after repeated openings. |
-| AppleMonitorCenter | CPU, Radeon VII GPU, memory, network, SSD temperatures and system-fan monitoring now work on the physical X299. The test EFI loaded VirtualSMC's upstream SMCProcessor and SMCSuperIO plug-ins; the Radeon VII power reading comes from SMCRadeonSensors-RadeonVII 2.5.2 source validated in a pre-release physical build. Its menu bar panel is usable, but can flicker persistently. Other menu bar panels can flicker briefly when opened. [Results and screenshots](../README.md#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry). |
 | Magnifier | Does not find a camera. |
 
 ## Desktop controls and Maps

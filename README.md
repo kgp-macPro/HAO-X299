@@ -2,9 +2,9 @@
 
 **A Golden Build for Golden Gate — now we just need to figure out how to reach macOS 27.3 without losing it. 😉**
 
-**New graphics milestone:** [scoped RenderBox stability on Radeon VII,
-physical Metal ring-sync improvement, and reproducible Intel HD/UHD/Iris
-family builds](#december-23-graphics-breakthrough-renderbox-ring-sync-and-intel-hduhd).
+**New Christmas graphics milestone:** [flicker-free transparent Liquid Glass
+on Radeon VII/X299, with full-sync candidates for the supported AMD/Intel
+families](#december-24-christmas-breakthrough-flicker-free-transparent-glass).
 
 **Native snapshot deployment and rollback — December 24:** the supplied
 [`--check` / `--deploy` / `--rollback` helper](docs/SNAPSHOT-ROLLBACK.md)
@@ -16,7 +16,37 @@ specific to each documented stack.
 
 Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS X299 Sage/10G with an Intel Core i9-7980XE and Radeon VII. The current physical build supports AirDrop file transfers, AirPlay video and audio, and Screen Mirroring in both directions between the X299 and MacBook Pro M1, as well as Handoff, Apple Watch Unlock and wireless Continuity Camera video from an iPhone 18 Pro in QuickTime and FaceTime. AirDrop transfers with the iPhone also work in both directions. Finder, Dock, Broadcom Wi-Fi, 10GbE Ethernet, Ethernet-to-Wi-Fi Internet Sharing, Titan Ridge Thunderbolt storage and optical onboard audio work in the documented tests. The tested results, fixes and remaining limitations are documented below.
 
+## December 24 Christmas breakthrough: flicker-free transparent Glass
+
+**A Christmas present from [proshkin2019](https://github.com/proshkin2019) to
+all of us:** the HAO adaptation of his
+[v20 Metal/ring-sync package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)
+has produced the first owner-reported **flicker-free Spotlight, Apps,
+AppleMonitorCenter and Magic EFI Plus** result on this physical Radeon VII/X299.
+**Reduce Transparency and Increase Contrast are both off.** Transparent panels,
+widgets and Dock remain; scoped RenderBox and the MPSGraph helper are unchanged.
+[Watch the demonstration](https://youtu.be/85fCpgX5zas).
+
+New native snapshot **XID 972053** passed the full inventory/signature checks
+and **12/12 Metal files**. Metal render/compute, private heap, MPSGraph and
+OpenCL readback passed. The stable **925717** fallback remains intact.
+The successful candidate contains the original filter without diagnostic
+extensions. Its new uptime is separate from the earlier 48-hour scoped
+RenderBox result. [Exact physical result, source and update route](docs/DECEMBER-24-FLICKER-FREE-METAL.md).
+
+The companion library carries the same complete WindowServer synchronization
+combination in **13/13 independently rebuilt outputs**, covering six Intel
+families, selected Polaris, Vega 10, shared Navi 21 and Navi 23, plus the
+separate Radeon VII and RX 6800 XT/RX 6900 XT MPSGraph configurations. All ten
+family role-to-final build routes passed. **Only the Radeon VII output has
+this new hardware result.** The [current build and native snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CHRISTMAS-METAL-SYNC.md)
+provides inputs, hashes, first-install/update scopes and fixed rollback;
+unsupported macOS GPU models remain excluded.
+
 ## December 23 graphics breakthrough: RenderBox, ring-sync and Intel HD/UHD
+
+This dated checkpoint records the earlier ring-only result. The December 24
+section above supersedes its residual-flicker status for the Radeon VII/X299.
 
 **Current use:** Golden Gate on this Radeon VII/X299 is now my primary
 production system. The corrected [scoped RenderBox snapshot](docs/DECEMBER-20-SCOPED-RENDERBOX.md)
@@ -213,7 +243,7 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 
 ## Continuity and remaining issues
 
-*Updated December 16, 2026.*
+*Continuity observations: December 16; graphics status updated December 24, 2026.*
 
 - **Handoff:** Handoff works between the iPhone, MacBook Pro M1 and X299. When compatible apps are in use on the iPhone or MacBook Pro, their Handoff icons appear in the X299 Dock.
 - **AirDrop:** Sending and receiving work on this physical X299. Incoming files arrived and opened in 4/4 iPhone → X299 and 5/5 MacBook Pro M1 → X299 tests. X299 → iPhone and X299 → MacBook Pro also completed; the files arrived and opened on both recipients. Two HAO runtime ABI corrections restored Finder Share and outgoing transfer. [Technical report and screenshots](docs/DECEMBER-11-AIRDROP-HAO.md).
@@ -223,15 +253,32 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 - **Ethernet-to-Wi-Fi Internet Sharing:** macOS shared the X550 `Ethernet 1` connection over the Broadcom Wi-Fi interface as a WPA2-Personal network named “Mac Pro.” The iPhone 18 Pro joined it and loaded the public HAO-X299 GitHub page in Safari with cellular data disabled. This confirms one physical client and browsing test; throughput, additional clients and behavior across reboots remain unmeasured. [Configuration, evidence and limits](docs/DECEMBER-12-ETHERNET-WIFI-INTERNET-SHARING.md).
 - **Apple Watch Unlock:** After the first password login following reboot, a paired, unlocked Watch unlocked the physical X299. The Watch displayed “Mac Pro – Mit dieser Apple Watch entsperrt.” A third, narrowly scoped HAO ABI correction translated the legacy AppleKeyStore selector-57 scalar count from two to one. One physical unlock is confirmed; repeated reliability tests remain open. [Fix, test boundary and photo](docs/DECEMBER-11-APPLE-WATCH-UNLOCK.md).
 - **Continuity Camera:** The iPhone 18 Pro now provides **wireless live video in QuickTime and FaceTime** on the physical X299. QuickTime also offered its camera and microphone over USB. A disabled macOS host preference was identified in the agent trace and enabled without changing the HAO runtime, EFI or System snapshot. The iPhone microphone is listed but its capture, reboot persistence and longer sessions remain untested. [Exact correction, four screenshots and test boundaries](docs/DECEMBER-12-CONTINUITY-CAMERA.md).
-- **Liquid Glass:** The intermittent flicker is now greatly reduced, but remains most noticeable in Spotlight and the AppleMonitorCenter menu panel. The underlying live WindowServer cause has not been isolated. The separate Liberator Beta 8 shader variant was a negative physical test and is not included in the documented successful snapshot.
+- **Liquid Glass:** On the [December 24 full-sync snapshot XID 972053](docs/DECEMBER-24-FLICKER-FREE-METAL.md), the owner reports Spotlight, Apps, AppleMonitorCenter and Magic EFI Plus flicker-free with transparent backgrounds retained and both accessibility switches off. The complete 12-file bundle and GPU readback checks pass. Longer uptime and repeated boot remain separate validation. The older Beta 8 shader-only trial remains a historical negative; the successful change combines proshkin2019's v20-compatible WindowServer synchronization mechanisms.
 - **System Settings, About This Hack and Dock:** The [December 16 two-snapshot A/B](docs/DECEMBER-16-UI-RESPONSIVENESS.md) restored smooth Settings navigation and About This Hack use in the current physical observation, including with Brave running. The Dock background remained normal in one Handoff removal test. The internal cause and behavior beyond the observed uptime are still under study.
 - **Apps and desktop features:** Weather works. Freeform passed a physical board launch and a one-minute regression test, and the owner reports regular use; long-term stability of its experimental HAO fix remains to be qualified. All widgets available under “Widgets” rendered and worked in the observed gallery and desktop tests. Dynamic Dock icons, including Calendar's current date and Clock's live hands, worked. Games/`gamed` remains limited. Local Apple TV movie playback failed in an earlier test and has not been separately retested; the successful two-way AirPlay movie tests above are a different workflow.
 
-**Remaining validation:** Repeat Apple Watch Unlock over more lock/wake cycles; check Continuity Camera microphone capture and persistence after reboot; isolate the remaining Liquid Glass flicker and Games issue; directly test hardware video decoding and longer exports; qualify display startup, System Information and About This Mac across further boots; boot-check the combined experimental.4 EFI and its packaged sensor binary. The exact current physical System/Data installation is beyond that pre-release. A method to reach macOS 27.3 while preserving this known-good 27.2.1 installation has not yet been validated.
+**Remaining validation:** Repeat Apple Watch Unlock over more lock/wake cycles; check Continuity Camera microphone capture and persistence after reboot; qualify the new transparent-Glass result across longer uptime and repeated boots, and investigate the Games issue; directly test hardware video decoding and longer exports; qualify display startup, System Information and About This Mac across further boots; boot-check the combined experimental.4 EFI and its packaged sensor binary. The exact current physical System/Data installation is beyond that pre-release. A method to reach macOS 27.3 while preserving this known-good 27.2.1 installation has not yet been validated.
 
 The dated entries below preserve their results and limits as recorded at the time. Use the summaries above for the current cumulative status.
 
 ## Breaking News
+
+### December 24, 2026 · Christmas breakthrough: flicker-free transparent Liquid Glass
+
+The HAO adaptation of **[proshkin2019's v20 synchronization package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)**
+has eliminated the owner-observed flicker in Spotlight, Apps, AMC and Magic
+EFI Plus on our physical Radeon VII/X299, with transparency enabled and both
+accessibility workarounds off. Scoped RenderBox and MPSGraph are unchanged.
+The 12-file bundle, signatures, native snapshot and GPU readback tests passed.
+[Video](https://youtu.be/85fCpgX5zas) · [physical result and exact scope](docs/DECEMBER-24-FLICKER-FREE-METAL.md).
+
+All **13/13** full-sync candidates were built twice on Intel X299 and matched
+in hashes, modes, symlinks, signatures and overlay scope. The ten family
+role-to-final routes also reproduced their expected final outputs. Other
+GPUs still need physical testing. [Complete source/build/update guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CHRISTMAS-METAL-SYNC.md).
+The source is credited to proshkin2019 and the NullMoth/Liberator context;
+HAO adaptation and integration were developed with Codex and physically tested
+by KGP. The existing HAO and StefanAlMare foundation credits remain in place.
 
 ### December 23, 2026 · Breakthrough: Intel HD/UHD RenderBox and ring-sync families built on X299
 
@@ -787,6 +834,12 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
   informed our locally adapted Radeon VII trial. The X299 physical result
   is [documented separately](docs/DECEMBER-23-RINGSYNC-TRIAL.md); the
   upstream PolyForm Noncommercial terms still apply to the derived helper.
+  The HAO adaptation of his [v20 Metal/ring-sync package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)
+  brought the [December 24 flicker-free transparent-Glass result](docs/DECEMBER-24-FLICKER-FREE-METAL.md)
+  on Radeon VII/X299. Its queue, dual-ring, commit-time Managed synchronization
+  and completed-wait mechanisms are credited to that upstream work; the
+  HAO adaptation, build integration and verification were developed with Codex
+  and physically tested by KGP. [Video demonstration](https://youtu.be/85fCpgX5zas).
 - **[Cyberdevs](https://www.insanelymac.com/forum/topic/361492-esp-mounter/)** for developing and continuing to maintain [ESP Mounter](https://www.insanelymac.com/forum/files/file/1077-esp-mounter-ultimate-espefi-mounter/). We tested the unmodified application on the physical X299; it is not distributed in this repository. [Observed result and exception](docs/DECEMBER-9-PARAGON-ESP-UPDATE.md).
 - **[Paragon Software](https://www.paragon-software.com/)** for the separately licensed proprietary NTFS for Mac and extFS for Mac applications and drivers used in the physical filesystem and GUI tests. We did not modify or redistribute their software.
 - **[sapireli](https://github.com/sapireli)** for [AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge), used with macOS Printer Sharing to make the owner's ProXpress C2680FX available to an iPhone running iOS 27. The bridge is not distributed in this repository. [Office and printing evidence](screenshots/README.md#december-10-a-day-at-the-office).
