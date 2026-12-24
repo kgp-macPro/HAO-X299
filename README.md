@@ -6,6 +6,12 @@
 physical Metal ring-sync improvement, and reproducible Intel HD/UHD/Iris
 family builds](#december-23-graphics-breakthrough-renderbox-ring-sync-and-intel-hduhd).
 
+**Snapshot rollback correction — December 24:** HAO's live revert may create
+a new snapshot of the restored volume when selecting the previous snapshot
+is refused. Verify the actual UUID/XID, patch state and restored hashes;
+do not use `--revert --dry-run` with the inspected CLI. See the
+[rollback procedure and earlier native UUID-selection mechanism](docs/SNAPSHOT-ROLLBACK.md).
+
 Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS X299 Sage/10G with an Intel Core i9-7980XE and Radeon VII. The current physical build supports AirDrop file transfers, AirPlay video and audio, and Screen Mirroring in both directions between the X299 and MacBook Pro M1, as well as Handoff, Apple Watch Unlock and wireless Continuity Camera video from an iPhone 18 Pro in QuickTime and FaceTime. AirDrop transfers with the iPhone also work in both directions. Finder, Dock, Broadcom Wi-Fi, 10GbE Ethernet, Ethernet-to-Wi-Fi Internet Sharing, Titan Ridge Thunderbolt storage and optical onboard audio work in the documented tests. The tested results, fixes and remaining limitations are documented below.
 
 ## December 23 graphics breakthrough: RenderBox, ring-sync and Intel HD/UHD

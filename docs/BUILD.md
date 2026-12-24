@@ -385,7 +385,7 @@ sudo python3.14 -I "$hao" patch "$overlay" --live --i-have-a-backup
 sudo python3.14 -I "$hao" patch --list --live
 ```
 
-HAO's live revert selects the snapshot that ran before the most recent transaction. If the test system fails to boot, use the separate maintenance system to select the previously verified test snapshot. After confirming fresh icon rendering, [recover affected caches for the signed-in user](../tools/icon-cache/README.md) if needed. [Hardware acceptance](FIRST-BOOT.md)
+HAO's live revert **attempts** to select the snapshot that ran before the most recent transaction. On our X299 that selection can be refused; HAO then creates a new boot snapshot of the restored volume, with a different XID. Follow the [snapshot rollback and verification guide](SNAPSHOT-ROLLBACK.md), including the exact patch ID/state directory and the warning against `--revert --dry-run`. If the test system fails to boot, use the separate maintenance system and the previously recorded known-good snapshot. After confirming fresh icon rendering, [recover affected caches for the signed-in user](../tools/icon-cache/README.md) if needed. [Hardware acceptance](FIRST-BOOT.md)
 
 ## Optional Radeon VII Metal ring-sync after MPSGraph and scoped RenderBox
 

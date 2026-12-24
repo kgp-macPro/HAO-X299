@@ -123,8 +123,11 @@ Reboot once. Check first-login clock, dynamic Dock icons, widgets, the ATH
 Network graph, iCloud Settings, iWork file windows, Metal device/queue
 creation and `fileproviderd` launch count. Record GPU-client count and UI
 responsiveness across and beyond the earlier roughly 14-hour severe-lag point.
-For a failed test, boot the preserved earlier snapshot; HAO also reports its
-`patch --revert --live --i-have-a-backup` route for a still-bootable system.
+For a failed test, use the recorded working fallback. A still-bootable HAO
+restore needs the exact patch ID and state directory; it may select a new
+snapshot of the restored volume rather than the old XID. Read the
+[rollback and verification guide](SNAPSHOT-ROLLBACK.md) before running it.
+Do not combine `--revert` with `--dry-run` in the inspected HAO CLI.
 
 This route is **Radeon VII-specific**. Other AMD candidates stage distinct
 GPU-guarded helpers in [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks),
