@@ -1,10 +1,10 @@
 # macOS 27 Golden Gate on Intel X299 with HAO
 
-**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
-<a href="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+<a href="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII with LG 34WK95U-W: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
 
-*Physical X299/Radeon VII: LG HDR 5K, 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+*Physical X299/Radeon VII: LG 34WK95U-W (LG HDR 5K in macOS), 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
 
 **A Golden Build for Golden Gate — now we just need to figure out how to reach macOS 27.3 without losing it. 😉**
 
@@ -237,7 +237,7 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 
 *Updated December 13, 2026. Results below refer to the physical X299 installation, not an unbooted release candidate.*
 
-- **Display and GPU:** Radeon VII drives the LG HDR 5K display. The earlier capture reported 5120 × 2160 at 60 Hz with HDR enabled. In the [December 25 controlled EFI test](docs/DECEMBER-25-NATIVE-HDR.md), disabling the legacy LG EDID override restored HDR/SDR switching without owner-observed artifacts, with original RadeonBoost retained. Native HDR capability was read independently; the scaled framebuffer is not the panel resolution. The Vega 20 accelerator is present; About This Hack reports Metal 3. Accelerated OpenGL contexts and OpenCL kernel execution were also verified.
+- **Display and GPU:** Radeon VII drives the LG 34WK95U-W display (shown as LG HDR 5K in macOS). The earlier capture reported 5120 × 2160 at 60 Hz with HDR enabled. In the [December 25 controlled EFI test](docs/DECEMBER-25-NATIVE-HDR.md), disabling the legacy LG EDID override restored HDR/SDR switching without owner-observed artifacts, with original RadeonBoost retained. Native HDR capability was read independently; the scaled framebuffer is not the panel resolution. The Vega 20 accelerator is present; About This Hack reports Metal 3. Accelerated OpenGL contexts and OpenCL kernel execution were also verified.
 - **Metal:** A physical Radeon VII probe matched the CPU reference for all 256 rendered RGBA pixels and all 64 compute words. Geekbench 7 Metal/OpenCL and Cinebench 2024.1 Redshift completed on this X299. [Benchmark record](#november-26-2026--radeon-vii-benchmarks-and-final-cut-pro) · [readback excerpt](evidence/physical-x299-metal-readback.txt).
 - **Video codecs:** With the AMD VA correction, VideoToolbox hardware-encoded one 1280 × 720 frame in H.264 and one in HEVC. VideoProc reports both codecs available. Longer exports, direct hardware decoding and persistence after reboot have not yet been verified. [Codec test](docs/DECEMBER-6-VIDEO-CODEC.md).
 - **Ethernet:** IntelLucy drives both onboard Intel X550-AT2 ports. The connected `en0` negotiated 10GBASE-T and completed an HTTPS request with TLS verification.
@@ -277,7 +277,7 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ### December 25, 2026 · Native LG HDR restored with RadeonBoost retained
 
-**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
 ### RX 6900 XT / Z370 verification follow-up: SDR flicker-free, Metal and OpenCL passed
 

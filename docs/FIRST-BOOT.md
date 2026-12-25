@@ -1,6 +1,6 @@
 # First boot on X299
 
-**For the tested LG HDR 5K / Radeon VII:** apply the
+**For the tested LG 34WK95U-W (macOS display name: LG HDR 5K) / Radeon VII:** apply the
 [native EDID/HDR configuration](DECEMBER-25-NATIVE-HDR.md) to the private EFI
 before its final validation/registration. The old LGUltraWide override is
 disabled for this monitor. This is separate from the language chooser and

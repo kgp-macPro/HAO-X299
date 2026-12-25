@@ -1,6 +1,6 @@
 # X299 OpenCore configuration template
 
-**Current LG display correction — December 25:** the tested LG HDR 5K uses
+**Current LG display correction — December 25:** the tested LG 34WK95U-W (macOS display name: LG HDR 5K) uses
 native EDID with `LGUltraWide.kext` disabled and original RadeonBoost retained.
 The historical template/archive identities below are unchanged. Apply the
 [one-flag private-EFI delta](lg-native-hdr.patch) before registering a new

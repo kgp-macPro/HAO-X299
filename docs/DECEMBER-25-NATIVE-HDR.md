@@ -1,8 +1,8 @@
 # December 25: native LG HDR with original RadeonBoost on X299/Radeon VII
 
-<a href="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+<a href="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII with LG 34WK95U-W: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
 
-*Physical X299/Radeon VII: LG HDR 5K, 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+*Physical X299/Radeon VII: LG 34WK95U-W (LG HDR 5K in macOS), 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
 
 **The owner reports artifact-free HDR/SDR switching on Golden Gate 27.2.1
 (`26B131`), with the original RadeonBoost enabled.** The successful change is
@@ -11,7 +11,8 @@
 RenderBox and full-sync are unchanged. The system remains on **XID 972053**;
 no new System snapshot was created.
 
-This procedure applies to the tested **LG HDR 5K / X299 / Radeon VII** setup.
+This procedure applies to the tested **LG 34WK95U-W / X299 / Radeon VII** (macOS display name: **LG HDR 5K**) setup.
+The exact retail model was confirmed by the owner.
 It is not a general instruction to disable display injectors on every GPU
 or monitor. [Machine-readable evidence](../evidence/radeonvii-lg-native-hdr-26b131.json).
 
@@ -51,7 +52,7 @@ uptime and repeated boots remain separate checks.
 ## Fresh X299 build: apply before EFI registration
 
 Build your complete private board EFI at `efi/test/EFI`, using the pinned
-OpenCore 1.0.5 tools and your own platform identifiers. For this tested LG
+OpenCore 1.0.5 tools and your own platform identifiers. For this tested LG 34WK95U-W
 display, disable the legacy override **before** the EFI is registered and
 hashed by `configure-intel-x299-kit.py`:
 
