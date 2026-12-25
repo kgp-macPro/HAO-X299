@@ -1,5 +1,11 @@
 # First boot on X299
 
+**For the tested LG HDR 5K / Radeon VII:** apply the
+[native EDID/HDR configuration](DECEMBER-25-NATIVE-HDR.md) to the private EFI
+before its final validation/registration. The old LGUltraWide override is
+disabled for this monitor. This is separate from the language chooser and
+first-setup storage preflight below; RadeonBoost can remain original.
+
 Use a confirmed local test image on a dedicated drive whose contents may be replaced. Match the physical model, serial and current partitions before imaging. Verify the source hash and the full written image prefix before adjusting the backup GPT. Verify the two GPT tables, then the APFS volume group and ESP, keeping the matched target identity throughout. If resizing APFS, check the group and both GPT copies again. For this experiment the owner reserved a Samsung 970 PRO. A separate Tahoe drive and its Broadcom production EFI are the rollback path.
 
 Before the first setup boot, check the private OpenCore config: `prev-lang:kbd`

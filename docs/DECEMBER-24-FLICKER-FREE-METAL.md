@@ -1,5 +1,7 @@
 # December 24: flicker-free transparent Glass on the physical Radeon VII/X299
 
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+
 **A Christmas present from [proshkin2019](https://github.com/proshkin2019) to
 all of us:** our HAO adaptation of his
 [v20 Metal/ring-sync package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)

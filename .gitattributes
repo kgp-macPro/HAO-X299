@@ -1,0 +1,2 @@
+# Unified-diff context prefixes precede the XML's literal indentation tabs.
+efi/lg-native-hdr.patch whitespace=-space-before-tab

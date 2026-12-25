@@ -1,5 +1,13 @@
 # X299 OpenCore configuration template
 
+**Current LG display correction — December 25:** the tested LG HDR 5K uses
+native EDID with `LGUltraWide.kext` disabled and original RadeonBoost retained.
+The historical template/archive identities below are unchanged. Apply the
+[one-flag private-EFI delta](lg-native-hdr.patch) before registering a new
+build, or follow the [existing-EFI procedure](../docs/DECEMBER-25-NATIVE-HDR.md).
+This restores owner-tested artifact-free HDR/SDR switching on XID 972053;
+it is not a blanket setting for other monitors.
+
 **experimental.4 update:** A separate [credential-free combined EFI
 candidate](experimental4/README.md) is available with FeatureUnlock-Tahoe
 1.4.0 and SMCRadeonSensors-RadeonVII 2.5.2. The template below remains the
@@ -45,3 +53,8 @@ The template leaves SimpleBCM disabled. The hardware test used laobamac's Simple
 The sanitised template carries the disabled `RadeonBoost.kext` entry. For the tested Radeon VII comparison, supply the original RadeonBoost 1.3 bundle credited to CMMChris (ChinaMobileMag) as a local input and apply the [single-flag delta](radeonboost.patch) to a separate copy of the source kit. Alternatively, set `Enabled = true` on the RadeonBoost entry in a private configuration. Validate the resulting EFI with OpenCore 1.0.5 `ocvalidate`.
 
 The only EFI change between the two observed Geekbench 7.1.0 Metal runs was the RadeonBoost enable flag. Both runs used 26B131 on XID 219510 with the same kernel collections. Metal rose from 54,600 to 66,929 (+22.6%). The OpenCL comparison against an earlier system build is a separate historical result. [Benchmark and hardware evidence](../evidence/november-26-radeon-results.json)
+
+For the later [December 25 HDR result](../docs/DECEMBER-25-NATIVE-HDR.md),
+RadeonBoost remains original and enabled; the successful change is disabling
+the legacy LG EDID override. Removing its workload-policy property alone did
+not restore HDR and was reverted. No new benchmark result is implied.

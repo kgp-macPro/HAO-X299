@@ -1,5 +1,7 @@
 # Intel-only build for 26B131
 
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+
 **December 24 current graphics step:** the [flicker-free Radeon VII full-sync
 record and installation route](DECEMBER-24-FLICKER-FREE-METAL.md) follows
 the verified GPU/MPSGraph/scoped RenderBox base. It links the exact-input
@@ -85,6 +87,15 @@ The retained OpenCore 1.0.5 archives also have exact pins: `OpenCore-1.0.5-RELEA
 4. Build the private board EFI with the files in the [EFI dependency list](../evidence/efi-template-dependencies.json). Use the [configuration template](../efi/README.md) and fill in your local values in the private copy. Place the completed tree in `efi/test/EFI`. Register it from the repository root with:
 
    For the X299 OS cryptex path, include the pinned **CryptexFixup 1.0.5** bundle in `EFI/OC/Kexts`, enable its `Kernel/Add` entry, and include `-crypt_force_avx` in `boot-args` on the AVX2 i9-7980XE. The pinned OCLP payload has SHA-256 `e386c05d7b41fefe2c9f9c6da2042ad1c95561adc1439b7f1c8a6ea0f987dc37` for `Contents/Info.plist` and `7d746c6a07f3afdd53235d7a7d5bb3a1f2ed94e8dd99eeeabb0e54c04e8444f7` for its executable. Check all three before registration: `ocvalidate` checks the config schema but cannot prove that the configured kext file exists or that the activation argument is present. The [experimental.4 EFI candidate](../efi/experimental4/README.md) includes the enabled bundle and argument; it is a credential-free template, not a physical boot regression result.
+
+   **Current LG HDR step:** for the tested LG HDR 5K / Radeon VII, follow
+   [native EDID and HDR setup](DECEMBER-25-NATIVE-HDR.md#fresh-x299-build-apply-before-efi-registration)
+   in this completed private `efi/test/EFI` **before the registration command
+   below**. Set only `Kernel/Add[LGUltraWide.kext]/Enabled = false`, validate
+   with the matching OpenCore tool and then register/hash the final tree.
+   Keep original RadeonBoost if using the tested optional configuration.
+   This is an EFI display correction, not a new System snapshot; other
+   monitors need their own EDID assessment.
 
    ```sh
    python3.14 -B sources/configure-intel-x299-kit.py efi/test \

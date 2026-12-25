@@ -25,6 +25,8 @@ This index maps the **changes used or tested on the physical ASUS WS X299 Sage/1
 
 ## Desktop, graphics and applications
 
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+
 | Change and observed role | Public source or input | Reproduction and physical evidence | Status |
 | --- | --- | --- | --- |
 | Native System Information and About This Mac: signing and HAO Intel/ARM binding | [Guarded source-only rebinder and exact executable hashes](../tools/system-information/README.md) | [Physical progress](EXPERIMENTAL-4-PROGRESS.md), [system gallery](../screenshots/README.md#december-3-system-information-and-titan-ridge) | **Source**. The signed candidate was reproduced byte for byte from the retained first-signature probe; the original APFS deploy was machine-specific. About This Mac's precise dependency was not isolated. |

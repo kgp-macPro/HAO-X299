@@ -1,0 +1,13 @@
+--- a/efi/test/EFI/OC/config.plist
++++ b/efi/test/EFI/OC/config.plist
+@@ -3264,9 +3264,9 @@
+ 				<string>LGUltraWide.kext</string>
+ 				<key>Comment</key>
+ 				<string>v1.1.3 @AnV Software</string>
+ 				<key>Enabled</key>
+-				<true/>
++				<false/>
+ 				<key>ExecutablePath</key>
+ 				<string></string>
+ 				<key>MaxKernel</key>
+ 				<string></string>
