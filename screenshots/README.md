@@ -2,6 +2,22 @@
 
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
+## December 25 native LG HDR enabled
+
+The owner-provided, unmodified screenshot shows **LG HDR 5K**, **60 Hertz**
+and the **High Dynamic Range switch on**. The tested host is the physical
+X299/Radeon VII on Golden Gate `26B131`, System XID `972053`, with original
+RadeonBoost active and the legacy LG EDID injector disabled in EFI.
+Those configuration checks are recorded separately; the owner reports
+artifact-free HDR/SDR switching. A still image records the UI state,
+not the behavior throughout switching or extended uptime.
+[Exact test and build instructions](../docs/DECEMBER-25-NATIVE-HDR.md) ·
+[SHA-256 checksum](images/december-25-native-hdr/SHA256SUMS).
+
+<a href="images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+
+*Physical X299/Radeon VII: LG HDR 5K, 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+
 ## December 22 48-hour X299 uptime
 
 The owner approved this unmodified GT Uptime screenshot for publication. It

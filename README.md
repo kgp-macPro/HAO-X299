@@ -2,6 +2,10 @@
 
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
+<a href="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+
+*Physical X299/Radeon VII: LG HDR 5K, 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+
 **A Golden Build for Golden Gate — now we just need to figure out how to reach macOS 27.3 without losing it. 😉**
 
 **New Christmas graphics milestone:** [flicker-free transparent Liquid Glass

@@ -1,5 +1,9 @@
 # December 25: native LG HDR with original RadeonBoost on X299/Radeon VII
 
+<a href="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+
+*Physical X299/Radeon VII: LG HDR 5K, 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+
 **The owner reports artifact-free HDR/SDR switching on Golden Gate 27.2.1
 (`26B131`), with the original RadeonBoost enabled.** The successful change is
 **EFI-only**: disable the `Kernel/Add` entry whose `BundlePath` is
@@ -36,7 +40,10 @@ display path, without reconstructing the historical moment HDR disappeared.
 System snapshot are independently read. HDR/SDR switching and absence of
 artifacts are the owner's visual observations. The API capture reported
 potential EDR about 3.018 and current EDR 1.0; neither that capture nor 30-bit
-color alone proves active HDR output at that exact instant. The scaled UI
+color alone proves active HDR output at that exact instant. The later
+**owner-provided screenshot visibly shows High Dynamic Range switched on**
+for LG HDR 5K at 60 Hz. It supplies explicit UI-state evidence; the
+artifact-free switching remains a separate owner observation. The scaled UI
 was 3360 x 1417 at 60 Hz with a 6720 x 2834 render framebuffer; that framebuffer
 is not a claim about the panel's native resolution. New benchmarks, longer
 uptime and repeated boots remain separate checks.
