@@ -129,6 +129,15 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 26, 2026 · Intel signing reproducibility follow-up
+
+The companion library has exactly reproduced the Kaby/UHD 630 report's **18
+content differences**, including scoped RenderBox, using an extra 18,000-byte
+signature reservation. Its [fixed build and guarded recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
+recovers separate offline copies to the **unchanged published reference hashes**.
+The tester's Tahoe-host rerun and physical ZBook test are still pending. This
+does not change the Radeon VII installation or qualify an Intel GPU boot.
+
 ### December 26, 2026 · Camera and audio permissions restored
 
 On the physical Intel X299/Radeon VII running Golden Gate `26B131`, app-specific TCC grants restored **Logi Tune MX Brio video, OBS camera/microphone use and Loopback/ARK audio routing**, with the existing AMFI configuration retained. All **six** intended grants were stored and the owner confirmed all three apps working. [Cause, exact source, Intel build, explicit app consent, verification and revocation](docs/DECEMBER-26-DEVICE-PERMISSIONS.md) · [Physical evidence](evidence/device-permissions-x299-26b131.json). This is a scoped permission repair, not a new GPU driver or a global repair of permission dialogs.
@@ -896,6 +905,8 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **ChatGPT** helped interpret results and prepare the technical documentation.
 
 ## Community Credits
+
+- **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630 reproducibility reports and the signature-allocation observation that enabled [exact offline reproduction and recovery](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant). His Tahoe-host recovery rerun and physical ZBook test of the candidate remain pending.
 
 - **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/):** Physical RX 6900 XT / Z370 testing of the shared MPSGraph/OpenCL fixes and [full-sync SDR result](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RX6900XT-FULL-SYNC-RESULT.md), with passing readbacks and benchmarks, retained scoped RenderBox and an explicit open responsiveness finding; HDR remains untested.
 

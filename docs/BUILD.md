@@ -2,11 +2,13 @@
 
 **Intel GPU build reproducibility:** the companion [Xcode/SDK selection,
 stock staging-permission and Kaby hash-recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md)
-now provides explicit toolchain checks, read-only per-file comparisons,
-guarded mode corrections in new copies and a GPU-role/final-full-sync resume
-route. It leaves the existing reference hashes unchanged. The reported
-ZBook/UHD 630 scoped RenderBox mismatch remains open pending its original
-manifests; no target EFI, BootKC or hardware success is inferred. Use that
+now provides explicit toolchain/signing checks, read-only per-file comparisons,
+guarded mode corrections, recovery of the exactly reproduced 18-path signing
+reservation variant, and a GPU-role/final-full-sync resume route. All recovery
+uses new offline copies and leaves existing reference hashes unchanged.
+The GPU/scoped RenderBox signing mismatch was recovered locally; the tester's
+Tahoe-host rerun and physical ZBook test remain pending. No target EFI, BootKC
+or hardware success is inferred. Use that
 GPU-specific route when adapting the workflow; this guide remains the X299
 board recipe.
 

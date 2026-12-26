@@ -5,8 +5,10 @@ checks the exact Xcode/SDK selection and stock-role staging modes, compares
 Kaby GPU/scoped RenderBox files against the unchanged references, and resumes
 the offline role/full-sync build without re-extracting the installer.
 Corrections are confined to new offline copies and retain strict signature
-and hash checks. The reported ZBook RenderBox difference is still unresolved;
-this maintenance update is not a new Intel hardware result or System overlay.
+and hash checks. The reported 18-path signature-reservation variant, including
+scoped RenderBox, was reproduced and recovered locally to the original hashes.
+The tester's Tahoe-host rerun and physical ZBook test remain pending; this
+maintenance update is not a new Intel hardware result or System overlay.
 
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
