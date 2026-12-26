@@ -1,5 +1,15 @@
 # Intel-only build for 26B131
 
+**Intel GPU build reproducibility:** the companion [Xcode/SDK selection,
+stock staging-permission and Kaby hash-recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md)
+now provides explicit toolchain checks, read-only per-file comparisons,
+guarded mode corrections in new copies and a GPU-role/final-full-sync resume
+route. It leaves the existing reference hashes unchanged. The reported
+ZBook/UHD 630 scoped RenderBox mismatch remains open pending its original
+manifests; no target EFI, BootKC or hardware success is inferred. Use that
+GPU-specific route when adapting the workflow; this guide remains the X299
+board recipe.
+
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
 **December 24 current graphics step:** the [flicker-free Radeon VII full-sync
