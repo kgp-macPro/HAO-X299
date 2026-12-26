@@ -24,11 +24,12 @@ of today's installed snapshot.
 | Add the **Radeon VII ring-sync** trial to a verified X299 desktop | Follow the [last stage of the X299 build guide](BUILD.md#optional-radeon-vii-metal-ring-sync-after-mpsgraph-and-scoped-renderbox) after the exact MPSGraph and scoped RenderBox checks. | One physical X299 snapshot showed substantial but incomplete flicker improvement; this is a separate three-file Metal update, not an initial-image or 48-hour result. |
 | Rebuild the **entire current** physical installation from a blank disk | There is no verified single path yet. Use the initial image guide and the source index as separate records. | The later Runtime, RenderBox, WindowServer, Control Center and System/Data snapshot changes have not been independently replayed together and signed off as one image. |
 | Port HAO to a different board or GPU | Use [HAO Graphics Stacks](GRAPHICS-STACKS.md) for a board-specific path. | The X299 EFI, Vega donor overlay and BootKC repair offsets are not a transferable Z790 or Navi 21 build. |
+| Continue mnfesq's **ZBook Fury 17 G7 / UHD 630** graphics build | Use the [public ZBook handoff](ZBOOK-UHD630-BUILD.md) and its two local source helpers. | Exact GPU-role registration and installed-file checks, plus the final scoped RenderBox/Full-Sync native snapshot route. The real ZBook recipe/KC review, tester-host rerun and physical target test remain pending; retain the working EFI. |
 
 For other GPUs, the [Graphics Stacks fresh-build and existing-snapshot
 map](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
-locates the family GPU role, BootKC/EFI gate, scoped RenderBox stage and
-optional ring-sync update. The X299's Core i9-7980XE has no Intel iGPU;
+locates the family GPU role, BootKC/EFI gate and current final scoped
+RenderBox/Full-Sync stage. The X299's Core i9-7980XE has no Intel iGPU;
 its Radeon VII image recipe cannot install an Intel HD/UHD role by changing
 a graphics name or copying an EFI.
 

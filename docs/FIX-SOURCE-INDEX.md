@@ -3,6 +3,13 @@
 **December 26 addition:** [Logi Tune, OBS and Loopback/ARK camera/audio permission repair](DECEMBER-26-DEVICE-PERMISSIONS.md), with exact executed source, public build/consent guards and six-grant physical verification.
 
 For an ordered entry point, see [X299 build paths and reproducibility](BUILD-PATHS.md).
+
+For mnfesq's separate UHD 630 board adaptation, the
+[public ZBook continuation](ZBOOK-UHD630-BUILD.md) now includes the assembly
+preparer and installed-GPU checker sources, role registration and final
+scoped RenderBox/Full-Sync native snapshot steps. It retains the working EFI
+and reference hashes. Its actual board recipe/KC and hardware qualification
+remain pending; this is build tooling, not a physical X299 or Intel fix result.
 This index records individual changes; it is not an installation sequence.
 
 This index maps the **changes used or tested on the physical ASUS WS X299 Sage/10G** running Golden Gate 27.2.1 (`26B131`) to their source, build instructions and evidence. It is an index of this installation, not a claim that every change is portable or that the published experimental.4 EFI reproduces the later System/Data state. The [build guide](BUILD.md) pins HAO Patcher and HAO Runtime and explains the locally supplied Apple inputs. The [provenance record](PROVENANCE.md) credits upstream work.

@@ -1,0 +1,187 @@
+{
+  "checks": [
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "real-ocvalidate-on-controlled-config"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "board-reference-preparation-positive"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "generic-target-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "wrong-donor-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "model-mismatch-retains-efi"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "output-inside-efi-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "output-inside-hao-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "existing-output-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "role-metadata-without-locked-content-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "validator-failure-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "whole-efi-change-detected"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "exact-guide-registration-positive"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "actual-hao-row-lock-pass"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "registration-overwrite-refused"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "prepare_assembly.py-help"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "check_installed_gpu.py-help"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "installed-gpu-positive-real-reference"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "unlocked-manifest-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "installed-wrong-build-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "installed-gpu-tamper-refused"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "native-snapshot-transaction-tests"
+    }
+  ],
+  "controlled_board_fixture": {
+    "actual_mike_recipe_or_efi": false,
+    "changed_assembly_fields": [
+      "inputs.extensions",
+      "repo"
+    ],
+    "efi_inventory_before_after_equal": true,
+    "original_assembly_target_set_retained": true,
+    "target_kind": "board_reference",
+    "target_model": "iMac20,2",
+    "validator": "real ocvalidate 1.0.6 against a controlled public-derived config; not Mikes validator qualification",
+    "validator_sha256": "bb2be1660a286e23262c7b0bd3b517b305cdf7133715db60f47516d2c62bca43",
+    "whole_efi_change_fault_injection": "deliberately modified only an owned fixture through a test validator; preparation refused; fixture restored"
+  },
+  "donor_build": "25G342",
+  "format": 1,
+  "guide": {
+    "bash_and_zsh_syntax": "PASS for every shell block",
+    "embedded_registration_python": "parsed and executed exactly as published; actual HAO row lock passed",
+    "existing_registration_overwrite": "refused; prior registration unchanged",
+    "shell_blocks": 14
+  },
+  "hao_source_pin": "b3367205d7244fb4289a186cb487fea3f3a40235",
+  "host": {
+    "architecture": "Intel x86_64",
+    "build": "26B131"
+  },
+  "installed_gpu_fixture": {
+    "gpu_execution": "not run; file checks on the Radeon VII host only",
+    "locked_role_manifest_sha256": "7fa7ae1f2b62f287c2842e84fa028a53f364b4df0c606d00c53b63c60c10a250",
+    "selected_gpu_entries": 132,
+    "strict_bundle_signatures": "PASS"
+  },
+  "limits": {
+    "actual_zbook_assembly_target_patch_set": "not supplied",
+    "actual_zbook_efi": "not supplied or modified",
+    "apple_binaries_or_private_efi_distributed": false,
+    "image_build_kernel_collection_link_or_transfer": "not run; requires actual board recipe and unchanged-EFI compatibility review",
+    "new_intel_hardware_success_claimed": false,
+    "physical_uhd630_renderbox_full_sync_test": "pending",
+    "tester_tahoe_recovery_rerun": "pending"
+  },
+  "mirrored_files_sha256": {
+    "docs/ZBOOK-UHD630-BUILD.md": "656162e00cf0a5043f26930ca13d0953716ba35f264f0f2e11c7371d37780ada",
+    "tools/zbook/README.md": "79e806efb0aaf3ecb58f8b01d4c8cbf9457df1b2faa1447d0e1d7411921816d7",
+    "tools/zbook/check_installed_gpu.py": "60296de84e7ac79c1f8bcf9a7e1a58c95ef5d941a7ea23b99cfca653c1e8b590",
+    "tools/zbook/prepare_assembly.py": "fea867f005292ea35d84f8160a58b0b5fdbb79c5251b606d5cc32ecc5012f433"
+  },
+  "native_snapshot_checks": {
+    "live_deploy_or_rollback": "not run",
+    "result": "PASS; existing transaction/failure/inheritance tests with mocks; native source unchanged",
+    "tests": 14
+  },
+  "private_handoff_source_basis_sha256": {
+    "check_installed_gpu.py": "36d724dd19f2722a9d56c8b9acc9caa71e783b2d5c3bab49f39c0355106a80e5",
+    "prepare_assembly.py": "6ab67f0b4c2136446cc942db298a8cc5864d940755b62663440c0815037464be"
+  },
+  "public_source_changes": [
+    "prepare: disjoint-output guards, complete EFI before/after content/mode/link inventory, validator/tool hashes",
+    "installed checker: controlled STOP for file, metadata and signature failures"
+  ],
+  "scope": "source helper and documentation publication; controlled offline fixtures only; no live image, disk, EFI or snapshot operation",
+  "source_basis": {
+    "graphics": "1dfff1224eb6b8de7b78a5538bf81e1361479ff5",
+    "x299": "5eb4e8923d113e458c318255f4b334846dd3ffe1"
+  },
+  "target_build": "26B131",
+  "unchanged_native_snapshot_helper_sha256": "600e200dfbf1097dc91ac9f71688e8450d02ff4624a928a4d2e1d12e79a39d22",
+  "unchanged_reference_files_sha256": {
+    "evidence/christmas-metal-sync-offline-26b131.json": "8524d04d9e99d90dbc4d6549fa2aa3b6f1d9ae179ebdb8eef34be56916a4a60f",
+    "evidence/family-ringsync-offline-26b131.json": "4ddbbd440c39edee61f70b886f0e8a6600036ffaf1b414c022421ba4f1d6e7ca",
+    "evidence/offline-extensions-roles-26b131.json": "4e0ed347858dc3a64c1de956ef65e8bc0cbafbb63c5ae82ec731c0d19dc9e9af",
+    "tools/intel-reference/kaby-gpu-manifest.json": "d061919117924d36e78b88a8238c95923e4f4d512df99e760eb592f3812161eb",
+    "tools/intel-reference/kaby-scoped-renderbox-manifest.json": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da",
+    "tools/intel_build_reference.json": "b41164188136488e74365f245e06278b83fa6446a7de1aa2c14375882b766315",
+    "tools/intel_reproduced_rows.json": "7dde58691c8bb8e5bebb5b6080af1f237d970126b1076c33343a3304db8ec669",
+    "tools/metal_sync_inputs.json": "689c558942c186ffcc24b0b7fbdfb5c3f6a6f30d1bb70166f3a00127a64fbee5"
+  }
+}

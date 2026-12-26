@@ -129,6 +129,16 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 27, 2026 · Public ZBook UHD 630 integration handoff
+
+The [complete ZBook continuation](docs/ZBOOK-UHD630-BUILD.md) and both
+[source helpers](tools/zbook/README.md) are now available in both repositories.
+They cover GPU-role registration, read-only review against the unchanged
+working EFI, installed GPU verification, and the final combined five-file
+scoped RenderBox/Full-Sync trial using native `--deploy`/`--rollback`.
+Reference hashes are unchanged. The actual ZBook recipe/image/KC review,
+tester-host rerun and physical target test remain pending.
+
 ### December 26, 2026 · Intel signing reproducibility follow-up
 
 The companion library has exactly reproduced the Kaby/UHD 630 report's **18

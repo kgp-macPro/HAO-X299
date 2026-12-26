@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Prepare a GPU-role-only derivative of Mike's existing ZBook assembly.
+
+Writes a new review folder only. Never edits the HAO checkout, EFI, image,
+collections, boot configuration or security settings. A generic/QEMU or
+another machine's target is deliberately not accepted as a ZBook recipe.
+"""
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import stat
+import subprocess
+import sys
+
+PIN = 'b3367205d7244fb4289a186cb487fea3f3a40235'
+ROLE_HASH = '0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653'
+ROW = 'zbook_uhd630_extensions'
+
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def efi_inventory(root):
+    result = {}
+    for path in sorted([root, *root.rglob('*')]):
+        relative = str(path.relative_to(root))
+        mode = format(stat.S_IMODE(path.lstat().st_mode), '04o')
+        if path.is_symlink():
+            item = {'kind': 'symlink', 'mode': mode, 'target': os.readlink(path)}
+        elif path.is_file():
+            item = {'kind': 'file', 'mode': mode, 'sha256': sha(path)}
+        elif path.is_dir():
+            item = {'kind': 'directory', 'mode': mode}
+        else:
+            raise RuntimeError('unsupported EFI entry: ' + relative)
+        result[relative] = item
+    return result
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def prepare(a):
+    require(not a.out.exists() and not a.out.is_symlink(), 'review output must be new')
+    output = a.out.resolve()
+    for original in (a.hao, a.base_assembly, a.gpu_role, a.efi, a.ocvalidate):
+        original = original.resolve()
+        require(not output.is_relative_to(original) and not original.is_relative_to(output),
+                'review output must be separate from HAO, assembly, GPU role, EFI and validator inputs')
+    actual = subprocess.check_output(['git', '-C', str(a.hao), 'rev-parse', 'HEAD'], text=True).strip()
+    require(actual == PIN, 'HAO source revision differs')
+    base = json.loads(a.base_assembly.read_text())
+    require(base.get('golden_build') == '26B131' and base.get('donor_build') == '25G342',
+            'base must select Golden Gate 26B131 and Tahoe 25G342')
+    target_name = base.get('target', '')
+    require(re.fullmatch(r'[A-Za-z0-9_-]+', target_name) is not None, 'invalid target name')
+    require(target_name.lower() not in ('generic', 'mbp92', 'x299', 'z790', 'z790_navi21'),
+            'supply the existing ZBook-specific target, not a generic or another board target')
+    target_path = a.hao / 'pipeline/targets' / (target_name + '.json')
+    target = json.loads(target_path.read_text())
+    require(target.get('efi_build', {}).get('base') == 'board_reference',
+            'a ZBook board-reference EFI target is required; this helper does not invent one')
+    require(base.get('inputs', {}).get('extensions'), 'base has no extensions input')
+    patch_set = base.get('patch_set', '')
+    require(re.fullmatch(r'[A-Za-z0-9_-]+', patch_set) is not None, 'invalid patch-set name')
+    set_path = a.hao / 'pipeline/sets' / (patch_set + '.txt')
+    require(set_path.is_file(), 'base patch-set file is missing')
+    cfg_path = a.efi / 'OC/config.plist'
+    before_efi = efi_inventory(a.efi.resolve())
+    cfg = plistlib.loads(cfg_path.read_bytes())
+    model = cfg.get('PlatformInfo', {}).get('Generic', {}).get('SystemProductName')
+    require(model and model == target.get('model'),
+            'EFI SMBIOS and target model differ; retain the working EFI and review the target')
+    subprocess.run([str(a.ocvalidate), str(cfg_path)], check=True, capture_output=True)
+    spec = importlib.util.spec_from_file_location('zbook_role_lock', a.hao / 'pipeline/lock.py')
+    lock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lock)
+    role = json.loads((a.gpu_role / 'build.json').read_text())
+    require(role.get('family') == 'kaby' and role.get('hao_role_sha256') == ROLE_HASH,
+            'expected the pinned kaby extensions role')
+    require(lock.row_sha256(str(a.gpu_role), without=('build.json',)) == ROLE_HASH,
+            'GPU role content hash differs')
+    derived = copy.deepcopy(base)
+    derived['inputs']['extensions'] = ROW
+    derived['repo'] = 'store/images/' + target_name + '-uhd630-26B131'
+    restored = copy.deepcopy(derived)
+    restored['inputs']['extensions'] = base['inputs']['extensions']
+    if 'repo' in base:
+        restored['repo'] = base['repo']
+    else:
+        restored.pop('repo')
+    require(restored == base, 'unexpected assembly change')
+    after_efi = efi_inventory(a.efi.resolve())
+    require(after_efi == before_efi, 'EFI contents, modes or links changed during the read-only review')
+    a.out.mkdir(parents=True)
+    assembly_name = target_name + '-uhd630-26B131.json'
+    (a.out / assembly_name).write_text(json.dumps(derived, indent=2) + '\n')
+    row_text = ('# Offline UHD 630 kaby role; original ZBook target, set and EFI retained.\n'
+                '# hash: without build.json\n' + ROLE_HASH +
+                ' store/artifacts/zbook-uhd630-extensions\n')
+    (a.out / ROW).write_text(row_text)
+    report = {
+        'status': 'prepared for review; no BootKC link, image build or physical boot performed',
+        'base_assembly_sha256': sha(a.base_assembly),
+        'target_name': target_name, 'target_sha256': sha(target_path),
+        'patch_set': patch_set, 'patch_set_sha256': sha(set_path),
+        'efi_config_sha256': sha(cfg_path), 'smbios_model': model,
+        'efi_inventory_sha256_before': digest(before_efi),
+        'efi_inventory_sha256_after': digest(after_efi),
+        'efi_inventory_entries': len(before_efi),
+        'tool_sha256': sha(__file__), 'ocvalidate_sha256': sha(a.ocvalidate),
+        'new_assembly': assembly_name, 'role_row': ROW, 'role_hash': ROLE_HASH,
+        'changed_assembly_fields': ['inputs.extensions', 'repo'],
+        'target_efi_patch_set_modified': False,
+        'boot_or_security_settings_modified': False,
+        'efi_policy': 'Use Mikes already working Golden Gate EFI unchanged; read-only reference, no EFI deployment',
+        'remaining': ['review ZBook CPU/EFI and final kernel-collection binding',
+                      'confirm internal panel uses Intel GPU and Quadro state',
+                      'validate final image inventory after KDK merge',
+                      'physical accelerated boot and family full-sync tests'],
+    }
+    (a.out / 'review.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ('hao', 'base-assembly', 'gpu-role', 'efi', 'ocvalidate', 'out'):
+        p.add_argument('--' + key, type=Path, required=True)
+    a = p.parse_args()
+    try:
+        prepare(a)
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        raise SystemExit('STOP: ' + str(error))
