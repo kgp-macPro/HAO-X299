@@ -1,0 +1,79 @@
+{
+  "host": "Intel X299 26B131",
+  "read_only_app_checks": [
+    "logitune",
+    "obs",
+    "loopback"
+  ],
+  "checks_pass": 3,
+  "grants_reexecuted": false,
+  "guard_tests": [
+    {
+      "arguments": [
+        "--grant-logitune"
+      ],
+      "refused": true,
+      "exit_code": 2,
+      "error": "explicit --owner-consent is required for a grant"
+    },
+    {
+      "arguments": [
+        "--grant-logitune",
+        "--owner-consent"
+      ],
+      "refused": true,
+      "exit_code": 1,
+      "error": "grant mode requires the reviewed API and explicitly approved manager-signed helper"
+    },
+    {
+      "arguments": [
+        "--grant-obs",
+        "--owner-consent"
+      ],
+      "refused": true,
+      "exit_code": 1,
+      "error": "grant mode requires the reviewed API and explicitly approved manager-signed helper"
+    },
+    {
+      "arguments": [
+        "--grant-ark",
+        "--owner-consent"
+      ],
+      "refused": true,
+      "exit_code": 1,
+      "error": "grant mode requires the reviewed API and explicitly approved manager-signed helper"
+    },
+    {
+      "arguments": [
+        "--grant-all",
+        "--owner-consent"
+      ],
+      "refused": true,
+      "exit_code": 2,
+      "error": "usage: app-device-consent --check|--grant-logitune|--grant-obs|--grant-ark"
+    },
+    {
+      "test": "runner without explicit owner consent",
+      "refused_before_build": true
+    }
+  ],
+  "helper_manager_entitlement_after_tests": false,
+  "repeat_build_hashes": {
+    "fixed-logitune": "f7c7aa05a3833add2316a361ade2e320141e66ac77cac6c398c437e30de94d02",
+    "fixed-obs": "f7c7aa05a3833add2316a361ade2e320141e66ac77cac6c398c437e30de94d02",
+    "fixed-loopback": "f7c7aa05a3833add2316a361ade2e320141e66ac77cac6c398c437e30de94d02",
+    "fixed-logitune-repeat": "f7c7aa05a3833add2316a361ade2e320141e66ac77cac6c398c437e30de94d02"
+  },
+  "binary_match": true,
+  "toolchain": {
+    "sdk_version": "26.5",
+    "clang_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "clang_sha256": "bd27e506760168f19f1c82d80a6c9cdafd5fa7226f08c77b347c9d3e7cdb1028",
+    "sdk_settings_sha256": "e5c7c40b8c5dc1a9f99f8b9fa51870f8fe180421225b8201d0c4c826aad11bdc"
+  },
+  "public_source_sha256": "6531aad936837ee13ee984129aac849cbfd8b3a66d7ddef29f59cd9639b1b356",
+  "final_runner_provenance_check": "PASS: same helper hash, SDK/clang hashes recorded, read-only",
+  "public_runner_sha256": "e76009047ca00a935b5d535259d4636635dbfc254f904d3458131a5f703c9e84",
+  "strict_signature": "PASS: valid on disk and satisfies Designated Requirement",
+  "binary_architecture": "x86_64"
+}

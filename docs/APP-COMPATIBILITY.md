@@ -1,6 +1,6 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 10, 2026. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). At the original December 6 checkpoint, the working snapshot was XID 493596; XID 490063 was its direct fallback, while XID 465063 was the verified widget baseline. A later XID 553329 snapshot is documented in the [December 9 filesystem report](DECEMBER-9-FILESYSTEMS.md). This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
+**Last updated:** December 26, 2026. Earlier dated inventory and tests retain their original scope. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). At the original December 6 checkpoint, the working snapshot was XID 493596; XID 490063 was its direct fallback, while XID 465063 was the verified widget baseline. A later XID 553329 snapshot is documented in the [December 9 filesystem report](DECEMBER-9-FILESYSTEMS.md). This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -9,6 +9,16 @@
 | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png" alt="Golden Gate Apps view showing the main application grid on the physical X299" width="380"></a> | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png" alt="Golden Gate Apps view showing the Other utilities section on the physical X299" width="380"></a> |
 
 *The original Apps-view captures show installed icons, including apps with known failures. The tables below describe what has actually been tested. [Screenshot gallery](../screenshots/README.md#december-3-application-status).*
+
+## December 26 camera and audio workflows
+
+**Logi Tune 3.16.46, OBS 33.0.3 and Loopback 2.5.1 / ARK 13.5.6 now work**
+on the physical X299 after the [six app-specific TCC grants](DECEMBER-26-DEVICE-PERMISSIONS.md).
+TCC had refused the Tune/OBS permission prompts; the MX Brio already worked
+in QuickTime. The repair retained AMFI, EFI, scoped RenderBox and full-sync.
+Camera/microphone/system-audio switches and stored grant rows were checked;
+the owner confirmed all three applications working. [Exact source and tests](../tools/tcc/README.md)
+· [Six original screenshots](../screenshots/README.md#december-26-camera-and-audio-permissions).
 
 ## December 10 office workflows
 
@@ -68,12 +78,16 @@ preserve the narrower individually tested workflows and feature limits.
 | Desktop and system tools | Activity Monitor, AirPort Utility, App Store, Audio MIDI Setup, Automator, Calculator, Clock, Console, Dictionary, Digital Color Meter, Disk Utility, Finder, Font Book, Grapher, Hackintool, Image Capture, Mission Control, Preview, Print Center, Screenshot, Script Editor, Shortcuts, Stickies, System Settings, Terminal, TextEdit, Tips and VoiceOver Utility. The owner describes System Settings as fully functional. |
 | Personal and productivity | Calendar, Contacts, Find My, Home, Journal, Keynote, Mail with Microsoft, Google and iCloud accounts, Maps, Notes, Numbers, Pages, Passwords, Photos, Podcasts, Reminders, Stocks and Voice Memos. |
 | Media and web | Music, Chess, Photo Booth, QuickTime Player, Safari and Cinebench. |
+| Camera and audio applications | Logi Tune, OBS and Loopback/ARK work in the [December 26 scoped permission test](DECEMBER-26-DEVICE-PERMISSIONS.md); this is app/device access qualification, not a test of every feature. |
 | Communication and hardware reporting | Phone, Messages/iMessage and FaceTime run; after the December 10 USB host patch, FaceTime displayed live MX Brio video. The Intel ChatGPT app with Codex runs. [About This Hack 5.5.5](../screenshots/README.md#about-this-hack-555-hardware-report) reports the X299 hardware, including Network, Bluetooth and the connected LaCie Thunderbolt drive in its own Thunderbolt pane. |
 
 ## Works with a local fix or dedicated launcher
 
 | Application | Observed result and limit |
 | --- | --- |
+| Logi Tune 3.16.46 | Moving MX Brio preview restored after the scoped Camera/Microphone grants; owner-confirmed use and supplied preview screenshot. The earlier GPU-disabled launch did not fix the picture. [Source and test scope](DECEMBER-26-DEVICE-PERMISSIONS.md). |
+| OBS 33.0.3 | Camera/microphone use works after the scoped grants; screenshot shows MX Brio video and active Mic/Aux meter. Streaming, long sessions and every OBS feature were not separately qualified. [Source and evidence](DECEMBER-26-DEVICE-PERMISSIONS.md). |
+| Loopback 2.5.1 / ARK 13.5.6 | Owner-confirmed audio routing after ARK Microphone/System Audio grants. Screenshot shows active Pass-Thru/output meters, with the two hardware microphone sources off in that still. [Source and evidence](DECEMBER-26-DEVICE-PERMISSIONS.md). |
 | Brave | Opens and loads pages through the dedicated Dock launcher. |
 | YouTube Dock app | Opens and loads YouTube through its corrected launch path. |
 | WhatsApp | The original app now opens directly after removal of EFI boot argument `amfi_force_policy=8`; the owner confirmed that chats loaded. The earlier launcher remains a fallback. An app update has not been checked. |

@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-26",
+  "system": {
+    "board": "ASUS WS X299 Sage/10G",
+    "cpu": "Intel Core i9-7980XE",
+    "gpu": "AMD Radeon VII",
+    "macos": "27.2.1",
+    "build": "26B131",
+    "host_architecture": "x86_64",
+    "build_host": "physical Intel X299; no M1"
+  },
+  "app_versions": {
+    "Logi Tune": "3.16.46",
+    "OBS": "33.0.3",
+    "Loopback": "2.5.1",
+    "Audio Routing Kit": "13.5.6"
+  },
+  "device": {
+    "camera": "Logitech MX Brio",
+    "usb_id": "046d:0944",
+    "other_audio_input": "HyperX QuadCast 2"
+  },
+  "before": {
+    "quicktime_video": "owner-confirmed working",
+    "logitune_preview": "black; no camera capture activity reported",
+    "disable_gpu_test": "no picture; normal launch restored",
+    "logitune_tcc": "Policy disallows prompt; Camera denied",
+    "obs_tcc": "Policy disallows prompt; Camera and Microphone denied",
+    "ark_pre_grant_denial_log": "not captured separately"
+  },
+  "intervention": {
+    "method": "TCCAccessSetForBundle(service, bundle, true)",
+    "scope": [
+      {
+        "service": "kTCCServiceCamera",
+        "app": "com.logitech.logitune",
+        "auth_value": 2,
+        "auth_reason": 4
+      },
+      {
+        "service": "kTCCServiceMicrophone",
+        "app": "com.logitech.logitune",
+        "auth_value": 2,
+        "auth_reason": 4
+      },
+      {
+        "service": "kTCCServiceCamera",
+        "app": "com.obsproject.obs-studio",
+        "auth_value": 2,
+        "auth_reason": 4
+      },
+      {
+        "service": "kTCCServiceMicrophone",
+        "app": "com.obsproject.obs-studio",
+        "auth_value": 2,
+        "auth_reason": 4
+      },
+      {
+        "service": "kTCCServiceMicrophone",
+        "app": "com.rogueamoeba.arkaudiod",
+        "auth_value": 2,
+        "auth_reason": 4
+      },
+      {
+        "service": "kTCCServiceAudioCapture",
+        "app": "com.rogueamoeba.arkaudiod",
+        "auth_value": 2,
+        "auth_reason": 4
+      }
+    ],
+    "grant_count": 6,
+    "screen_capture_granted": false,
+    "manager_entitlement": "temporary on local helper only; removed and verified",
+    "direct_database_writes": false,
+    "app_bundles_changed": false,
+    "driver_changes": false,
+    "efi_or_boot_arguments_changed": false,
+    "system_snapshot_changed": false,
+    "active_amfi_argument": "amfi_get_out_of_my_way=1"
+  },
+  "verification": {
+    "stored_allow_rows": 6,
+    "database_discovery": "open-file inventory of running tccd",
+    "active_database_location": "protected-system container; instance UUID omitted",
+    "legacy_database_lookup": "not the active store for these grants",
+    "settings": "Camera 2 target apps; Microphone 3 target apps; System Audio Only ARK on",
+    "owner_functional_result": "Logi Tune, OBS and Loopback all work",
+    "camera_and_audio_recording_started_by_helper": false,
+    "automatic_capture_readback": "not performed",
+    "screenshots": "six owner-provided originals, authorized for public Breaking News previews",
+    "post_reboot_recheck": {
+      "checked_at": "2026-12-26T15:33:07.393856+01:00",
+      "current_boot_started": "2026-12-26T14:39:19+01:00",
+      "saved_allow_rows": 6,
+      "amfi_argument": "amfi_get_out_of_my_way=1",
+      "original_helper_manager_entitlement": false,
+      "permissions_changed_during_recheck": false
+    }
+  },
+  "reference_source": {
+    "path": "tools/tcc/reference/app-device-consent-physical.m",
+    "sha256": "dfd1aa9cba038a2135c8838ab661e93e70ecb6694a09d66dfc926077419b9554",
+    "physical_grant_executed": true,
+    "restrictions": "UID 501; all three bundles installed"
+  },
+  "public_source": {
+    "path": "tools/tcc/consent.m",
+    "grant_reexecuted_for_publication": false,
+    "changes": "selected-app validation, console-user check, explicit consent and exact 26B131 guard",
+    "offline_validation": "PASS: 3/3 role checks, consent/privilege refusal paths, identical repeated builds; see device-permissions-public-validation.json"
+  },
+  "limits": {
+    "amfi_boot_ab_comparison": false,
+    "per_permission_isolated_ab": false,
+    "app_signature_errors": "reported read-only; cause not isolated; apps not re-signed",
+    "global_permission_dialog_fix": false,
+    "other_os_builds_or_hardware": "not qualified",
+    "loopback_image": "Pass-Thru active; physical microphone sources off in the still image",
+    "obs_image": "live camera image and Mic/Aux meter; still alone does not establish source identity or duration"
+  },
+  "credits": {
+    "technique": "Jeremy Legendre / tccplus (MIT)",
+    "documented_configuration": "Dortania permission troubleshooting",
+    "reviewed_api_reference": "NullMoth / Liberator RuntimeCheck",
+    "implementation_and_test": "KGP with Codex assistance"
+  },
+  "screenshot_sha256": {
+    "screen-and-system-audio.png": "c3117263e3627b89e16549d7b2a94b838c3f0a2fb3ceb09201399e01de792761",
+    "microphone.png": "37f9ff6acaabef0b35b5ae8ffce636bdab5b6d55a3cb3604b986fa8106a7c929",
+    "camera.png": "fc2ed3b9d98f1983421aaa9be9b1c9ec76f2bde5fec18aef09384abb657eaa7c",
+    "loopback-routing.png": "1adc59605441e9d964aaee51a9b1a19b926ed2a10af87819cb380117a86ce5be",
+    "obs-mx-brio.png": "e0f83d1cdc84c3d4bc731d5378f9fdfede209929d49321b39f75b70325ab308f",
+    "logi-tune-mx-brio.png": "eeddcbf3029747cff22cb9409c143f8db860faa0fe7f027d62257829963ecd33"
+  }
+}

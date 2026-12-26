@@ -672,3 +672,13 @@ back. After that boot:
 Keep the state accessible from the compatible maintenance system if a test
 cannot reach the desktop. HAO live `--revert` is not used. Historical
 ring-only observations remain in the dated [December 23 records](DECEMBER-23-RINGSYNC-TRIAL.md).
+
+## Post-login camera and audio permissions
+
+After the first desktop login and normal app installation, use the
+[December 26 app-specific permission guide](DECEMBER-26-DEVICE-PERMISSIONS.md)
+if matching `26B131` apps fail with TCC's missing-prompt denial. It includes
+local Intel source builds, explicit owner consent, exact Logi Tune/OBS/ARK
+scopes, verification and revocation. These are per-user Data permissions,
+not an image, GPU-role, BootKC or System-snapshot payload. Existing AMFI/EFI
+settings remain the reference; the recipe does not relax policy further.

@@ -1,5 +1,29 @@
 # X299 evidence gallery
 
+## December 26 camera and audio permissions
+
+Six unchanged owner-provided screenshots are published at the owner's
+explicit request. [Complete source and test record](../docs/DECEMBER-26-DEVICE-PERMISSIONS.md)
+· [SHA-256 checksums](images/december-26-device-permissions/SHA256SUMS).
+
+| Camera access | Microphone access |
+| --- | --- |
+| <a href="images/december-26-device-permissions/camera.png"><img src="images/december-26-device-permissions/camera.png" alt="Camera permissions: Logi Tune and OBS on" width="360"></a> | <a href="images/december-26-device-permissions/microphone.png"><img src="images/december-26-device-permissions/microphone.png" alt="Microphone permissions: ARK, Logi Tune and OBS on" width="360"></a> |
+
+| System-audio access | Loopback routing |
+| --- | --- |
+| <a href="images/december-26-device-permissions/screen-and-system-audio.png"><img src="images/december-26-device-permissions/screen-and-system-audio.png" alt="Screen and system audio settings; ARK system-audio-only grant" width="360"></a> | <a href="images/december-26-device-permissions/loopback-routing.png"><img src="images/december-26-device-permissions/loopback-routing.png" alt="Loopback with active Pass-Thru routing and output meters" width="360"></a> |
+
+| OBS camera preview | Logi Tune camera preview |
+| --- | --- |
+| <a href="images/december-26-device-permissions/obs-mx-brio.png"><img src="images/december-26-device-permissions/obs-mx-brio.png" alt="OBS 33.0.3 showing MX Brio video and an active Mic/Aux meter" width="360"></a> | <a href="images/december-26-device-permissions/logi-tune-mx-brio.png"><img src="images/december-26-device-permissions/logi-tune-mx-brio.png" alt="Logi Tune showing MX Brio camera preview" width="360"></a> |
+
+*The six new grants are Camera/Microphone for Logi Tune and OBS and
+Microphone/System Audio Only for ARK. Other existing switches in these
+images were not added by this operation. Loopback's still shows active
+Pass-Thru while its hardware microphone sources are off; actual app use
+was separately confirmed by the owner.*
+
 Open a section to see the evidence and its test conditions. Each image links to its full-resolution public copy.
 
 ## December 25 native LG HDR enabled
