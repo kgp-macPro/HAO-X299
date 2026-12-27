@@ -175,10 +175,13 @@ The companion library has exactly reproduced the Kaby/UHD 630 report's **18
 content differences**, including scoped RenderBox, using an extra 18,000-byte
 signature reservation. Its [fixed build and guarded recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
 was verified locally against the **unchanged published reference hashes**.
-**December 27 follow-up:** the tester's Tahoe-host input checks pass, but the
-post-sign comparison remains open. The central recovery tool now selects
-the allocator/Xcode from the original input JSON and records detailed
-failure differences. Physical ZBook testing remains pending.
+**December 27 correction:** the tester selected our exact compiler, SDK and
+allocator; zero still retained the old signature allocation. The companion
+library now uses an explicit **8-byte CMS estimate** throughout GPU recovery,
+Intel role merge and final Full-Sync, preserving the original hashes. The
+[single completion command](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#finish-the-preserved-kaby-build-in-one-command)
+reuses existing inputs. Actual Tahoe-host confirmation and physical ZBook
+testing remain pending.
 
 ### December 26, 2026 · Camera and audio permissions restored
 
