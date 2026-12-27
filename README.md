@@ -183,6 +183,13 @@ Intel role merge and final Full-Sync, preserving the original hashes. The
 reuses existing inputs. Actual Tahoe-host confirmation and physical ZBook
 testing remain pending.
 
+**ZBook continuation audit:** the
+[updated preparation and registration](docs/ZBOOK-UHD630-BUILD.md#2-prepare-a-derivative-of-the-original-zbook-assembly)
+retain the original recipe and working EFI. Historical target/SMBIOS
+differences are review notes; identical existing results are reused and
+different content is preserved. The additional EFI comparison is read-only.
+Actual ZBook image/KC compatibility and hardware testing remain open.
+
 ### December 26, 2026 · Camera and audio permissions restored
 
 On the physical Intel X299/Radeon VII running Golden Gate `26B131`, app-specific TCC grants restored **Logi Tune MX Brio video, OBS camera/microphone use and Loopback/ARK audio routing**, with the existing AMFI configuration retained. All **six** intended grants were stored and the owner confirmed all three apps working. [Cause, exact source, Intel build, explicit app consent, verification and revocation](docs/DECEMBER-26-DEVICE-PERMISSIONS.md) · [Physical evidence](evidence/device-permissions-x299-26b131.json). This is a scoped permission repair, not a new GPU driver or a global repair of permission dialogs.
