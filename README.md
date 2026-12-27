@@ -130,6 +130,30 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 27: bliss95 reports an accelerated Navi 23 desktop on B360
+
+**Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!**
+He reports building the image and applying the patch stack with our GitHub
+tools on **ASUS TUF B360 Pro Gaming / Intel Core i5-8400 / 32 GB DDR4 /
+Radeon RX 6600 XT 8 GB (`1002:73ff`)**, running Golden Gate **27.2.1 /
+`26B131`**. His user report describes Metal 3 acceleration and shader
+compilation, scoped RenderBox with working desktop/menu icons, active
+synchronization and MPSGraph helpers, video encode/decode, OpenGL/OpenCL,
+and the X299 TCP PRR/filesystem stability fixes.
+
+This is the project's **first contributor-reported accelerated Navi 23
+desktop**, with a screenshot and validation summary. It is not a maintainer
+hardware rerun; complete installed hashes, exact generic Full-Sync package
+correspondence, HDR and extended stability are not established. The separate
+Ryzen/RX 6600 Setup Assistant issue remains open.
+[Detailed configuration and evidence limits in HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+· [Original forum report](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385).
+
+<a href="screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg"><img src="screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg" alt="bliss95's user-reported ASUS B360, i5-8400 and RX 6600 XT Golden Gate 26B131 desktop" width="760"></a>
+
+*Original screenshot supplied with bliss95's user report.
+[Screenshot checksum](screenshots/images/december-27-bliss95-navi23/SHA256SUMS).*
+
 ### December 27: four additional Tiger Lake and UHD 770 offline candidates
 
 Our X299 development host has built and checked four further experimental
@@ -957,6 +981,12 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **ChatGPT** helped interpret results and prepare the technical documentation.
 
 ## Community Credits
+
+- **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
+  The first [user-reported accelerated Navi 23 desktop](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+  on ASUS B360 / Core i5-8400 / RX 6600 XT / `26B131`, with a detailed working
+  configuration, validation summary and screenshot. Thank you for sharing
+  the result; exact package correspondence and extended qualification remain separate.
 
 - **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630 reproducibility reports and the signature-allocation observation that enabled [exact offline reproduction and recovery](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant). His Tahoe-host recovery rerun and physical ZBook test of the candidate remain pending.
 

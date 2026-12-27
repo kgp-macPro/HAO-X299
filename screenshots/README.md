@@ -1,5 +1,20 @@
 # X299 evidence gallery
 
+## December 27 community report: bliss95's B360 / RX 6600 XT
+
+**Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/),
+for the first user-reported accelerated Navi 23 desktop in this project.**
+This is his ASUS TUF B360 Pro Gaming / Core i5-8400 / RX 6600 XT 8 GB
+(`1002:73ff`) on Golden Gate 27.2.1 / `26B131`, not the X299 reference host.
+The original unmodified screenshot accompanies his validation summary.
+[Full report and evidence boundaries](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+· [SHA-256 checksum](images/december-27-bliss95-navi23/SHA256SUMS).
+
+<a href="images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg"><img src="images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg" alt="bliss95's user-reported ASUS B360, i5-8400 and RX 6600 XT Golden Gate 26B131 desktop" width="760"></a>
+
+*User report and screenshot; complete installed hashes, exact reference-package
+correspondence, HDR and sustained-uptime qualification remain unestablished.*
+
 ## December 26 camera and audio permissions
 
 Six unchanged owner-provided screenshots are published at the owner's
