@@ -52,6 +52,7 @@ The [complete fix and source index](docs/FIX-SOURCE-INDEX.md) lists each physica
 | Radeon VII and apps | [Metal and graphics tools](docs/FIX-SOURCE-INDEX.md#desktop-graphics-and-applications), [Weather, menu icon, widget and Maps RenderBox profiles](tools/renderbox/profiles/README.md), [AMD VA probes](tools/video-codec-20261206/README.md) | Exact historical profile source and helper hashes are public; independent RenderBox builds need matching Apple inputs and a documented builder. |
 | Current scoped RenderBox and Metal ring-sync | [Corrected X299 RenderBox source and 48-hour physical result](docs/DECEMBER-20-SCOPED-RENDERBOX.md), [Radeon VII ring-sync snapshot](docs/DECEMBER-23-RINGSYNC-TRIAL.md), [upstream-derived local build route](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-RINGSYNC-TRIAL.md) | Two separate X299 snapshots: scoped RenderBox passed the reported 48-hour run; the later Metal snapshot substantially reduced flicker but still has a Spotlight trigger and needs its own uptime test. |
 | Six Intel HD/UHD/Iris and four AMD graphics families | [Family build guides](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-FAMILY-BUILD.md), [RenderBox/ring-sync snapshot procedure](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md), [10-family hash and hardware-status matrix](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/STACK-PARITY-26B131.md) | Offline roles and signed ring-sync outputs built twice and checked on X299; Intel target EFI, BootKC and physical GPU tests remain open. No other GPU inherits the Radeon VII result. |
+| Additional Tiger Lake and UHD 770 Xe-LP candidates | [Central source/build/assembly/native snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md), [offline validation record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/xe-lp-family-26b131.json) | `8086:9a40`, `9a59`, `4680` and `a780`: matching independent builds, scoped RenderBox/Full-Sync and exact-UUID offline collection links pass. All physical GPU/board tests remain open. |
 | December 16 UI stability A/B | [Settings-host RenderBox source and verified helper builder](tools/renderbox/profiles/README.md), [WindowServer queue-hook source](tools/windowserver/README.md), [physical result](docs/DECEMBER-16-UI-RESPONSIVENESS.md) | This is a later X299 System snapshot test. The complete sealed-System deployment is machine-bound, and long-uptime behavior beyond the observed period remains to be measured. |
 | Xcode 27.2 and Intel Command Line Tools 27.2 | [Launcher, guarded CLT adaptation and test sources](tools/xcode27/README.md), [physical build, input and rollback record](docs/DECEMBER-7-XCODE27-INTEL.md) | C/C++/Swift/SwiftPM and an incremental Xcode C-project build passed on this X299; LLDB, Simulator, LTO and a warning-free clean GUI build remain unverified. |
 | Freeform, AirDrop and Apple Watch Unlock | [Ordered HAO Runtime source patches](patches/README.md) | The three patches apply in order to the audited Runtime source; a fresh complete build and physical regression remain open. |
@@ -128,6 +129,24 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 The dated entries below preserve their results and limits as recorded at the time. Use the summaries above for the current cumulative status.
 
 ## Breaking News
+
+### December 27: four additional Tiger Lake and UHD 770 offline candidates
+
+Our X299 development host has built and checked four further experimental
+Golden Gate **27.2.1 / 26B131** Xe-LP candidates: Tiger Lake **`8086:9a40` /
+`9a59`**, Alder Lake-S UHD 770 **`8086:4680`** and Raptor Lake-S UHD 770
+**`8086:a780`**. Each includes its GPU role, corrected scoped RenderBox and
+final Full-Sync. Independent builds match, strict signatures and CPU/source
+checks pass, and all four offline kernel collections contain the three exact
+Xe UUIDs. **No physical accelerated boot, display or workload result is
+claimed.** Each machine still needs its own board/image integration.
+
+The [central build/assembly/snapshot guide and sources](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md)
+and [offline validation record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/xe-lp-family-26b131.json)
+are maintained in HAO Graphics Stacks. The source foundation is
+b00t0x/WhateverXe and WhateverXe Graphics, with Acidanthera dependencies,
+lythka/HAO, NullMoth/RenderBox and proshkin2019/Full-Sync retained in the
+credits. Existing 9a49 and AMD/Intel reference packages remain unchanged.
 
 ### December 27: experimental Iris Xe 8086:9a49 source port
 
@@ -935,7 +954,7 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 
 ## Upstream Credits
 
-- **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe)** for WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6), the foundation of the separate [experimental Iris Xe 9a49 HAO port](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md). Its inherited vit9696/WhateverGreen/Lilu/MacKernelSDK attribution and licenses are retained. KGP/Codex implemented the HAO kernel/userspace adaptation, scoped integration, tests and guide; physical Xe qualification remains open.
+- **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe)** for WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6), the foundation of the separate [experimental Iris Xe 9a49 HAO port](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md) and [four additional Tiger Lake/UHD 770 GG2 candidates](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md). Its inherited vit9696/WhateverGreen/Lilu/MacKernelSDK attribution and licenses are retained. KGP/Codex implemented the HAO kernel/userspace adaptation, exact owner/driver-start guards, scoped integration, tests and guide; physical Xe qualification remains open.
 
 - **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus)** for the TCC.framework permission-management technique; **Dortania** for the missing-prompt configuration reference; and **[NullMoth / Liberator](https://github.com/nullmoth/liberator)** for the reviewed RuntimeCheck API reference. Our [app-scoped TCC source, exact physical reference and credits](tools/tcc/NOTICE.md) document the separate December 26 camera/audio permission repair.
 - **[lythka](https://github.com/lythka) and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)
