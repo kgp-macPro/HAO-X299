@@ -40,6 +40,9 @@ a graphics name or copying an EFI.
    and Tahoe `25G342`. Fetch the historical Git commits by their full hashes
    before checkout, as the guide now shows. Verify the IPSW, installer, KDK,
    OpenCore and recovery inputs against the recorded pins.
+   **Before `make -j8`, run the [Runtime pin check](BUILD.md#check-the-runtime-pin-before-compiling).**
+   Cloning the Runtime or opening its pinned README does not select the
+   required local checkout.
 2. **Produce board-specific inputs.** Follow [input production and EFI
    staging](BUILD.md#produce-and-register-the-x299-inputs). Keep the Tahoe
    Vega 20 donors, locally built HAO helpers and private X299 EFI together
