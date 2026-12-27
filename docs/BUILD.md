@@ -1,5 +1,10 @@
 # Intel-only build for 26B131
 
+For the **separate experimental Iris Xe 8086:9a49 port**, use the
+[central Graphics Stacks build/trial guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md).
+It derives an owner-specific trial EFI/assembly; this X299 board recipe is
+not a Surface recipe. Physical Xe qualification remains open.
+
 **Intel GPU build reproducibility:** the companion [Xcode/SDK selection,
 stock staging-permission and Kaby hash-recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md)
 now provides explicit toolchain/signing checks, read-only per-file comparisons,

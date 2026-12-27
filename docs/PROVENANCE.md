@@ -39,3 +39,11 @@ Co-authored-by: Codex <noreply@openai.com>
 ```
 
 The reference EFI activates CpuTscSync and RTCMemoryFixup, IntelLucy for the Intel X550, a board-specific USBMap, and board-specific AGPMEnabler, X299SageSATA, ASMedia and LGUltraWide profiles. RadeonBoost was disabled in the confirmed desktop baseline. These are local-input dependencies; their bundle names and filters are in the EFI inventory. Board-local archive provenance varies. Preserve the original notices when supplying your own builds. Credits extend to these maintainers and the USBMap tooling, and to CPython, LLVM and the supporting projects pinned by HAO.
+
+## Experimental Iris Xe 9a49 port — December 27
+
+b00t0x/WhateverXe/Graphics supply the Xe foundation; inherited vit9696 and
+Acidanthera attribution is retained. The separate KGP/Codex HAO port and its
+HAO, NullMoth/RenderBox and proshkin2019/Full-Sync source boundaries are
+[documented centrally in Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/iris_xe/NOTICE.md).
+The candidate is offline verified; physical Xe qualification remains open.

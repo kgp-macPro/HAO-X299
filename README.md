@@ -129,6 +129,17 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 27: experimental Iris Xe 8086:9a49 source port
+
+A separate **Tiger Lake Iris Xe 9a49** candidate now includes a Golden Gate
+kernel adaptation, complete Xe GPU userspace, corrected scoped RenderBox and
+final Full-Sync. Two complete builds match; CPU/native-input checks and the
+three exact final Xe UUIDs in an offline BootKC pass. **No accelerated
+physical Xe boot or Xe flicker-free result is claimed.** The target is
+macOS **27.2.1 / 26B131**, native Darwin **27.2.0**.
+[Implementation, sources, tests and complete build/trial guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md).
+Existing X299/Radeon VII and other family references remain unchanged.
+
 ### December 27, 2026 · Public ZBook UHD 630 integration handoff
 
 The [complete ZBook continuation](docs/ZBOOK-UHD630-BUILD.md) and both
@@ -923,6 +934,8 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT Golden Gate testing, snapshot hashes and graphics diagnostics, plus the sanitized OpenCL and MPSGraph source, builder and manifests in [HAO Graphics Stacks PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1). His [December 24 full-sync SDR test report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md) records flicker-free SDR with matching supplied 12/12 hashes, native/signature and activation output; HDR artifacts remain open. The separate X299 / Radeon VII results are documented above.
 
 ## Upstream Credits
+
+- **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe)** for WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6), the foundation of the separate [experimental Iris Xe 9a49 HAO port](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md). Its inherited vit9696/WhateverGreen/Lilu/MacKernelSDK attribution and licenses are retained. KGP/Codex implemented the HAO kernel/userspace adaptation, scoped integration, tests and guide; physical Xe qualification remains open.
 
 - **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus)** for the TCC.framework permission-management technique; **Dortania** for the missing-prompt configuration reference; and **[NullMoth / Liberator](https://github.com/nullmoth/liberator)** for the reviewed RuntimeCheck API reference. Our [app-scoped TCC source, exact physical reference and credits](tools/tcc/NOTICE.md) document the separate December 26 camera/audio permission repair.
 - **[lythka](https://github.com/lythka) and the HAO contributors** for HAO Patcher and HAO Runtime, the foundation of this project. The HAO source patch retains its [MIT license](patches/HAO-Patcher.LICENSE) and [upstream notices](LICENSES/HAO-Patcher.NOTICE.md). [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime)

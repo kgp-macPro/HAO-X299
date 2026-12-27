@@ -1,5 +1,10 @@
 # Graphics support library
 
+**Experimental Iris Xe 9a49:** the [central implementation/build guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md)
+covers its kernel, GPU, scoped RenderBox and Full-Sync source candidate.
+Offline builds and exact-UUID linking pass; physical Xe/Surface tests remain
+open. Existing six-family Intel and AMD references are unchanged.
+
 **Intel build maintenance:** the [reproducibility and recovery procedure](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md)
 checks the exact Xcode/SDK selection and stock-role staging modes, compares
 Kaby GPU/scoped RenderBox files against the unchanged references, and resumes
