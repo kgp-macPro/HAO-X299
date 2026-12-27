@@ -85,6 +85,15 @@
     "legacy_database_lookup": "not the active store for these grants",
     "settings": "Camera 2 target apps; Microphone 3 target apps; System Audio Only ARK on",
     "owner_functional_result": "Logi Tune, OBS and Loopback all work",
+    "live_call_follow_up": {
+      "date": "2026-12-27",
+      "evidence_type": "owner-confirmed live use on the physical X299, Golden Gate 27.2.1 / 26B131",
+      "telephone_call": "successful; clear audio",
+      "facetime_video_call": "successful; clear video and audio",
+      "audio_routing": "Loopback",
+      "audible_audio_distortion": "none reported",
+      "scope": "Call duration and exact camera/microphone selection were not recorded; this is separate from the December 26 screenshots."
+    },
     "camera_and_audio_recording_started_by_helper": false,
     "automatic_capture_readback": "not performed",
     "screenshots": "six owner-provided originals, authorized for public Breaking News previews",

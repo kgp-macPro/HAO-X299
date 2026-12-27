@@ -10,7 +10,22 @@ Settings switches were on. All six saved grants were checked again after a
 subsequent regular reboot and remained allowed. [Structured physical record](../evidence/device-permissions-x299-26b131.json)
 and [six original screenshots](../screenshots/README.md#december-26-camera-and-audio-permissions).
 
-## What failed, and what the evidence establishes
+## December 27 follow-up: telephone and FaceTime calls with Loopback
+
+The owner completed a **successful telephone call and a FaceTime video call**
+on the same physical X299 running Golden Gate **27.2.1 / `26B131`**. He
+reports clear video and audio through **Loopback**, with **no audible audio
+distortion**. This extends the earlier permission and routing checks to
+actual calls. The earlier capture failures below are resolved in the tested
+workflows.
+
+This is an owner-confirmed live-use result. Call duration and the exact
+camera/microphone selection were not recorded; the December 26 screenshots
+remain evidence of that earlier test, rather than recordings of these calls.
+The follow-up is included in the [physical record](../evidence/device-permissions-x299-26b131.json)
+and [application compatibility list](APP-COMPATIBILITY.md).
+
+## Historical permission failure and diagnosis — resolved in the tested workflows
 
 The MX Brio already showed video in **QuickTime**, while Logi Tune showed a
 black preview and did not activate camera capture. Starting Tune with
