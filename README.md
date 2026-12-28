@@ -133,6 +133,26 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 28, 2026 · Core Ultra 8086:7d67 offline candidate, bound to 26B131
+
+A separate **WTLIntelGfx/XeGfx-based Core Ultra source candidate** now combines
+native kernel components, the namespaced **HAOWTLMetal** carrier and Intel ANV
+runtime with **Scoped RenderBox and Full-Sync**. The
+[exact source/build and private-link guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CORE-ULTRA-200S-7D67-BUILD.md),
+[component/status table](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/CORE-ULTRA-200S.md) and
+[offline evidence](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/core-ultra-7d67-26b131.json) separate successful
+offline checks from **all still-open hardware tests**.
+
+This candidate is intentionally bound to **Golden Gate 27.2.1 / 26B131, native
+Darwin 27.2.0** in its kernel and Metal/UI activation code. It does not claim
+27.3/27.3.1 compatibility or support for every Core Ultra 200S/200S Plus model.
+No physical accelerated desktop, display/modeset, HDR or sleep/wake result is
+claimed. Existing GPU packages and reference hashes remain unchanged.
+Primary credit to **watchthelight/WTLIntelGfx, FreeBSD/i915, Intel, NullMoth,
+Metal2Vulkan, Mesa, Khronos, LLVM, HAO and proshkin2019**; full attribution and
+[license boundaries](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/core_ultra/NOTICE.md) are retained.
+
+
 ### December 28, 2026 · Common RDNA3 candidate with Scoped RenderBox and Full-Sync
 
 One RX4Darwin-derived **Navi31/32/33 source build** now combines the experimental
@@ -1061,6 +1081,17 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **ChatGPT** helped interpret results and prepare the technical documentation.
 
 ## Community Credits
+
+- **[watchthelight / WTLIntelGfx/XeGfx](https://github.com/watchthelight-labs/WTLIntelGfx):**
+  primary driver foundation for the separate [Core Ultra 8086:7d67 / 26B131 candidate](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CORE-ULTRA-200S-7D67-BUILD.md).
+  FreeBSD/LinuxKPI/i915, Intel, NullMoth's inherited carrier/display work,
+  steelbrain/Metal2Vulkan, Mesa/ANV/libdrm, Khronos, LLVM/Rust/MacPorts and NVIDIA
+  header authors retain their component credits and licenses. lythka/HAO,
+  vit9696/Acidanthera, NullMoth/RenderBox and proshkin2019/Full-Sync retain their
+  existing attribution. KGP/Codex implemented this HAO integration, namespaced
+  carrier, scoped UI and offline checks. **Exact 26B131 binding retained; all
+  hardware tests OPEN.** [License boundaries and source notices](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/core_ultra/NOTICE.md).
+
 
 - **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
   The first [user-reported accelerated Navi 23 desktop](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
