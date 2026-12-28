@@ -148,6 +148,7 @@ Scoped RenderBox and Full-Sync where implemented, and the exact test boundaries.
 | --- | --- |
 | AMD Polaris RX 560/570/580 and Vega 56/64 | [Polaris](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/POLARIS.md) · [Vega 10](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/VEGA10.md); offline HAO roles, physical qualification open. |
 | AMD Radeon VII / Vega 20 | [X299 build and physical result](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/RADEON-VII.md); flicker-free transparent Glass and the separate tested LG HDR result are documented. |
+| AMD Navi 10 RX 5700 / RX 5700 XT (`1002:731f`) | [Complete test candidate with Scoped RenderBox and Full-Sync](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/NAVI10-731F-BUILD.md); two matching offline builds. **All hardware tests OPEN.** |
 | AMD Navi 21 and Navi 23 | [RX 6800/6800 XT/6900 XT/6950 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI21.md) · [RX 6600/6600 XT, exact 1002:73ff](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI23.md); specific contributor results below do not qualify every shared output or mapping. |
 | AMD RDNA3 / RX 7000 | [Common family build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA3-FAMILY-BUILD.md), with Scoped RenderBox and Full-Sync; exact desktop PCI/revision mappings apply. **All GG hardware tests OPEN.** |
 | AMD RDNA4 / RX 9000 | [Common family build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA4-FAMILY-BUILD.md), with Scoped RenderBox and Full-Sync; exact PCI/revision exclusions apply. **All GG hardware tests OPEN.** |
@@ -156,9 +157,7 @@ Scoped RenderBox and Full-Sync where implemented, and the exact test boundaries.
 | Intel UHD 770 on an appropriate Z690/Z790 CPU/board | [8086:4680/a780 GG2 build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md), including Scoped RenderBox and Full-Sync. **All hardware tests OPEN.** |
 | Intel Core Ultra 200S / 200S Plus | [Exact 8086:7d67 source candidate](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CORE-ULTRA-200S-7D67-BUILD.md), including Scoped RenderBox and Full-Sync. **26B131 activation binding retained; all hardware tests OPEN.** No family-wide qualification. |
 
-The separate [RX 5700/5700 XT entry](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/APPLE-DONOR.md)
-is an inspected Apple donor route; it does not have the same completed HAO
-candidate qualification as the source builds above. Use the
+Use the
 **[full PCI/revision and test-status table](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status)**
 for exact identities, excluded models and component-specific evidence.
 
