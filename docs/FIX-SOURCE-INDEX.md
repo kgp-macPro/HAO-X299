@@ -13,9 +13,13 @@ For mnfesq's separate UHD 630 board adaptation, the
 [public ZBook continuation](ZBOOK-UHD630-BUILD.md) now includes the assembly
 preparer and installed-GPU checker sources, role registration and final
 scoped RenderBox/Full-Sync native snapshot steps. It retains the working EFI
-and reference hashes. Mike's Tahoe-host build is now confirmed, and the guide
-uses the reviewed original X299 assembly. New-image/KC and hardware qualification
-remain pending; this is build tooling, not a physical X299 or Intel fix result.
+and reference hashes. Mike's Tahoe-host graphics build and subsequent
+X299-origin UHD 630 image assembly are now confirmed (`rc=0`). The
+[assembly review](../evidence/zbook-x299-assembly-20261228.json) and
+[read-only binding-record/ZIP collection](ZBOOK-UHD630-BUILD.md#read-only-work-image-collection-and-zip)
+preserve that successful image without rebuilding. Final image/working-EFI
+review, physical transfer and hardware qualification remain open; this is
+build tooling, not a physical X299 or Intel GPU result.
 This index records individual changes; it is not an installation sequence.
 
 This index maps the **changes used or tested on the physical ASUS WS X299 Sage/10G** running Golden Gate 27.2.1 (`26B131`) to their source, build instructions and evidence. It is an index of this installation, not a claim that every change is portable or that the published experimental.4 EFI reproduces the later System/Data state. The [build guide](BUILD.md) pins HAO Patcher and HAO Runtime and explains the locally supplied Apple inputs. The [provenance record](PROVENANCE.md) credits upstream work.
@@ -26,7 +30,7 @@ This index maps the **changes used or tested on the physical ASUS WS X299 Sage/1
 
 | Change and observed role | Public source or input | Reproduction and physical evidence | Status |
 | --- | --- | --- | --- |
-| X299 target, assembly, input locks, paths with spaces, CoreWiFi inspection fallback and EFI staging | [X299 Patcher patch](../patches/0001-hao-patcher-x299-local.patch), [staging source](../sources/stage-and-boot.sh), [EFI template](../efi/README.md) | [Build](BUILD.md), [first boot](FIRST-BOOT.md), [input variants](../evidence/input-variants.json) | **Recipe** for the measured `26B131` input set; the EFI and BootKC binding are machine-specific. |
+| X299 target, assembly, input locks, paths with spaces, CoreWiFi inspection fallback and EFI staging | [X299 Patcher patch](../patches/0001-hao-patcher-x299-local.patch), [staging source](../sources/stage-and-boot.sh), [EFI template](../efi/README.md) | [Build](BUILD.md), [first boot](FIRST-BOOT.md), [input variants](../evidence/input-variants.json), [language-policy reason metadata](BUILD.md#existing-x299-source-trees-language-reason-metadata) | **Recipe** for the measured `26B131` input set; the EFI and BootKC binding are machine-specific. The current source patch explains the known `NVRAM/Delete/prev-lang:kbd` policy; the metadata correction requires no rebuild of an already successful image. |
 | Intel kernel repair, IntelCommpage and final BootKC binding | [Pinned HAO producer source](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/tools/kernel-fixes/README.md), [X299 collection probe](../sources/probe-intel-kc-owners.py), [reference-root builder](../sources/rebuild-x299-reference-root.py) | [Measured chain and exact checksums](KERNEL-REPAIRS-26B131.md), [fingerprint](../evidence/kernel-repair-chain-26B131.json) | **Source/record**. Reference files, modes and link target reproduced except for one 14-byte SystemKC-only difference. A second BootKC link and complete later System/Data rebuild remain unverified. |
 | Intel Recovery VM and APFS test-disk assembly | [VM and media source](../sources/prepare-intel-recovery-vm.py), [assembly source](../sources/assemble-x299-recovery.sh) | [Recovery VM recipe](INTEL-RECOVERY-VM.md), [build](BUILD.md) | **Recipe**, dependent on local Apple and toolchain inputs. |
 | Tahoe Vega 20 donor selection, Radeon VII Metal readback and GPU compatibility | [HAO Patcher pin](BUILD.md#set-up-the-source), [Metal probe](../tools/metal-readback.swift), [donor inventory](../evidence/vega20-overlay-sha256.json) | [Build](BUILD.md), [physical Metal output](../evidence/physical-x299-metal-readback.txt) | **Recipe** for donor selection and probe; Apple driver files are local inputs. |
