@@ -13,7 +13,8 @@ For mnfesq's separate UHD 630 board adaptation, the
 [public ZBook continuation](ZBOOK-UHD630-BUILD.md) now includes the assembly
 preparer and installed-GPU checker sources, role registration and final
 scoped RenderBox/Full-Sync native snapshot steps. It retains the working EFI
-and reference hashes. Its actual board recipe/KC and hardware qualification
+and reference hashes. Mike's Tahoe-host build is now confirmed, and the guide
+uses the reviewed original X299 assembly. New-image/KC and hardware qualification
 remain pending; this is build tooling, not a physical X299 or Intel fix result.
 This index records individual changes; it is not an installation sequence.
 

@@ -11,16 +11,19 @@ now provides explicit toolchain/signing checks, read-only per-file comparisons,
 guarded mode corrections, recovery of the exactly reproduced 18-path signing
 reservation variant, and a GPU-role/final-full-sync resume route. All recovery
 uses new offline copies and leaves existing reference hashes unchanged.
-The GPU/scoped RenderBox signing mismatch was recovered locally; the tester's
-Tahoe-host rerun and physical ZBook test remain pending. No target EFI, BootKC
-or hardware success is inferred. Use that
+The GPU/scoped RenderBox signing mismatch was recovered locally; Mike's
+Tahoe `25G5511c` completion report now confirms all four offline stages with
+unchanged final role/Full-Sync hashes. New-image/KC compatibility and physical
+ZBook testing remain pending. No target EFI or hardware success is inferred. Use that
 GPU-specific route when adapting the workflow; this guide remains the X299
 board recipe.
 
 The [public ZBook UHD 630 continuation](ZBOOK-UHD630-BUILD.md) now includes
 both source helpers locally, GPU-role registration and the complete native
-scoped RenderBox/Full-Sync trial. It retains the working ZBook EFI; the real
-ZBook recipe, final collection compatibility and hardware test remain pending.
+scoped RenderBox/Full-Sync trial. It now selects the reviewed original X299
+assembly that supplied Mike's working image, with the UHD 630 role and working
+ZBook EFI retained. The unused custom target's `provided` EFI base is unsupported.
+The new image, final collection compatibility and hardware test remain pending.
 
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
