@@ -52,6 +52,7 @@ The [complete fix and source index](docs/FIX-SOURCE-INDEX.md) lists each physica
 | Radeon VII and apps | [Metal and graphics tools](docs/FIX-SOURCE-INDEX.md#desktop-graphics-and-applications), [Weather, menu icon, widget and Maps RenderBox profiles](tools/renderbox/profiles/README.md), [AMD VA probes](tools/video-codec-20261206/README.md) | Exact historical profile source and helper hashes are public; independent RenderBox builds need matching Apple inputs and a documented builder. |
 | Current scoped RenderBox and Metal ring-sync | [Corrected X299 RenderBox source and 48-hour physical result](docs/DECEMBER-20-SCOPED-RENDERBOX.md), [Radeon VII ring-sync snapshot](docs/DECEMBER-23-RINGSYNC-TRIAL.md), [upstream-derived local build route](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/AMD-RINGSYNC-TRIAL.md) | Two separate X299 snapshots: scoped RenderBox passed the reported 48-hour run; the later Metal snapshot substantially reduced flicker but still has a Spotlight trigger and needs its own uptime test. |
 | Six Intel HD/UHD/Iris and four AMD graphics families | [Family build guides](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-FAMILY-BUILD.md), [RenderBox/ring-sync snapshot procedure](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RINGSYNC-FAMILY-BUILD.md), [10-family hash and hardware-status matrix](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/STACK-PARITY-26B131.md) | Offline roles and signed ring-sync outputs built twice and checked on X299; Intel target EFI, BootKC and physical GPU tests remain open. No other GPU inherits the Radeon VII result. |
+| Common RDNA3 Navi31/32/33 candidate | [Central build, qualification and credits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA3-FAMILY-BUILD.md), [model/status table](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/RDNA3.md) | Offline checked native boot-trial source with Scoped RenderBox and Full-Sync; nine PCI/revision candidates; all RDNA3 hardware tests OPEN. |
 | Common RDNA4 Navi 44/Navi 48 candidate | [Central source/build and qualification guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA4-FAMILY-BUILD.md), [model and test-status table](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/RDNA4.md) | Offline native-kernel UUID link, shared GPU build, Scoped RenderBox and Full-Sync checked. All RX 9000 physical tests remain open; Data/EFI restoration is separate from System snapshots. |
 | Additional Tiger Lake and UHD 770 Xe-LP candidates | [Central source/build/assembly/native snapshot guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md), [offline validation record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/xe-lp-family-26b131.json) | `8086:9a40`, `9a59`, `4680` and `a780`: matching independent builds, scoped RenderBox/Full-Sync and exact-UUID offline collection links pass. All physical GPU/board tests remain open. |
 | December 16 UI stability A/B | [Settings-host RenderBox source and verified helper builder](tools/renderbox/profiles/README.md), [WindowServer queue-hook source](tools/windowserver/README.md), [physical result](docs/DECEMBER-16-UI-RESPONSIVENESS.md) | This is a later X299 System snapshot test. The complete sealed-System deployment is machine-bound, and long-uptime behavior beyond the observed period remains to be measured. |
@@ -131,6 +132,29 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 The dated entries below preserve their results and limits as recorded at the time. Use the summaries above for the current cumulative status.
 
 ## Breaking News
+
+### December 28, 2026 · Common RDNA3 candidate with Scoped RenderBox and Full-Sync
+
+One RX4Darwin-derived **Navi31/32/33 source build** now combines the experimental
+RX-7000 native kernel/Metal path with **Scoped RenderBox and Full-Sync** for
+Golden Gate **27.2.1 / 26B131**. Nine desktop PCI/revision mappings cover RX 7900
+XTX/XT, RX 7800 XT/7700 XT, RX 7600 XT/7650 GRE/7600 and RX 7400/7300.
+
+**Offline checked, all hardware tests OPEN.** The reviewed kernel has an exact
+native 26B131/Lilu UUID link; the public source route rebuilds all components
+and verifies the 95-entry payload, 13 Mach-O signatures and three strict bundles.
+Actual GPU boot proofs must pass before Metal and the UI helpers can activate.
+This is an experimental **existing boot-display SDR trial**; accelerated boot,
+visible flicker fix, HDR, complete modesetting and sleep/wake are not established.
+
+[Exact source, build and qualification guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA3-FAMILY-BUILD.md)
+· [Model/status table](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/RDNA3.md)
+· [Offline evidence](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/rdna3-family-26b131.json)
+
+Credit to **Sunneva N. Mariu/RX4Darwin, NullMoth, Helemen7/RedNavi,
+leolivm/Vermilion, AMD/Linux, Mesa/AddrLib, LLVM, vit9696/Acidanthera,
+lythka/HAO and proshkin2019**; KGP/Codex implemented this common HAO integration
+and its offline checks. [Retained source notices](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/rdna3/NOTICE.md).
 
 ### December 28, 2026 · Common RDNA4 candidate with Scoped RenderBox and Full-Sync
 
@@ -1052,6 +1076,8 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 
 ## Upstream Credits
 
+- **Common RDNA3 source and targeted ports:** **[Sunneva N. Mariu/RX4Darwin](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)** and **[NullMoth](https://github.com/nullmoth/nvidia-macos-driver)** provide the v0.5.0/GEN=3 foundation; **[Helemen7/RedNavi](https://github.com/Helemen7/RedNavi)** supplies selected BSD GC11 clear-state logic and **[leolivm/Vermilion](https://github.com/leolivm/vermilion)** selected canonical queue-address handling. AMD/Linux, Mesa/AddrLib, LLVM, vit9696/Acidanthera, lythka/HAO, NullMoth/RenderBox and proshkin2019/Full-Sync retain their component credits. KGP/Codex implemented the [common HAO source candidate, proof-gated UI integration and offline checks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA3-FAMILY-BUILD.md). Original [notices and licenses](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/rdna3/NOTICE.md) are retained; all Golden Gate RDNA3 hardware tests remain open.
+
 - **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe)** for WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6), the foundation of the separate [experimental Iris Xe 9a49 HAO port](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md) and [four additional Tiger Lake/UHD 770 GG2 candidates](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md). Its inherited vit9696/WhateverGreen/Lilu/MacKernelSDK attribution and licenses are retained. KGP/Codex implemented the HAO kernel/userspace adaptation, exact owner/driver-start guards, scoped integration, tests and guide; physical Xe qualification remains open.
 
 - **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus)** for the TCC.framework permission-management technique; **Dortania** for the missing-prompt configuration reference; and **[NullMoth / Liberator](https://github.com/nullmoth/liberator)** for the reviewed RuntimeCheck API reference. Our [app-scoped TCC source, exact physical reference and credits](tools/tcc/NOTICE.md) document the separate December 26 camera/audio permission repair.
@@ -1083,7 +1109,7 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **[sapireli](https://github.com/sapireli)** for [AirPrint Bridge](https://github.com/sapireli/AirPrint_Bridge), used with macOS Printer Sharing to make the owner's ProXpress C2680FX available to an iPhone running iOS 27. The bridge is not distributed in this repository. [Office and printing evidence](screenshots/README.md#december-10-a-day-at-the-office).
 - **[Hamrick Software](https://www.hamrick.com/)** for VueScan, used for the owner's network and duplex scan test with the ProXpress C2680FX. VueScan is not distributed in this repository.
 - **[Sunneva N. Mariu / RX4Darwin contributors](https://github.com/RX4Darwin/AMDRadeonRDNA4)** for the v0.6.0 kernel, native Metal/runtime/display, firmware integration and compiler foundation of the [common RDNA4 HAO candidate](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA4-FAMILY-BUILD.md). KGP/Codex implemented the HAO native PCI/KPI repairs, guards, Scoped RenderBox and Full-Sync integration and offline verification. Original component notices are retained; all Golden Gate RDNA4 hardware tests remain open.
-- **[NullMoth Systems](https://github.com/nullmoth/nvidia-macos-driver)** for the separate Navi 22/24 and RDNA 3 research linked in [HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks). Those research entries remain distinct from the new offline RDNA4 candidate and have no inherited HAO hardware result.
+- **[NullMoth Systems](https://github.com/nullmoth/nvidia-macos-driver)** for the separate Navi 22/24 research and the RDNA3 generation/IP/firmware groundwork used in the [common RDNA3 source candidate](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA3-FAMILY-BUILD.md). All Golden Gate RDNA3 hardware tests remain open; the RDNA4 candidate is separate.
 - **[laobamac (laobamac_yyds)](https://github.com/laobamac)** for SimpleHDA and SimpleBCM, the drivers used in the optical audio and Broadcom Wi-Fi hardware tests. [SimpleHDA](https://github.com/laobamac/SimpleHDA) · [SimpleBCM](https://github.com/laobamac/SimpleBCM)
 - **[LorysMay](https://github.com/LorysMay)** for [AppleMonitorCenter](https://github.com/LorysMay/AppleMonitorCenter), the monitoring app used on this Golden Gate X299, and for his contributions to the Radeon VII SMU investigation and AMC telemetry support. [December 5 AMC results](#december-5-2026--breakthrough-applemonitorcenter-and-radeon-vii-power-telemetry)
 - **[ChefKissInc](https://github.com/ChefKissInc)** and the SMCRadeonSensors contributors for the upstream sensor code from which [SMCRadeonSensors-RadeonVII](https://github.com/kgp-macPro/SMCRadeonSensors-RadeonVII) is derived.
