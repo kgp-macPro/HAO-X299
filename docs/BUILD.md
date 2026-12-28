@@ -110,6 +110,25 @@ git -C build/intel-stage-source apply "$kit/patches/0001-hao-patcher-x299-local.
 
 Both historical pins are still available on GitHub, but a fresh clone of the current default branch no longer includes either commit. On 17 December 2026, we reproduced the resulting `fatal: unable to read tree` error for both repositories and verified that fetching each commit by its full hash before checkout resolves it. The two explicit `fetch` commands above are therefore required for a fresh clone; they do not change a system installation or EFI.
 
+### Existing X299 source trees: language reason metadata
+
+The current source patch explains the known `prev-lang:kbd` entry in
+`NVRAM/Delete`. Earlier patched trees retained only the old `NVRAM/Add`
+reason and could fail hao-opencore's config-reasons check despite the
+intentional language fix. **Keep the language fix and the validator enabled.**
+For an earlier source tree, before staging a future build, run from this kit:
+
+```sh
+python3.14 -I -B tools/zbook/fix_language_reason.py \
+  --target build/intel-stage-source/pipeline/targets/x299.json --apply
+```
+
+Only one source JSON reason is added; no EFI, runtime, GPU role or image is
+modified. Current fresh source preparation already includes it. **A completed
+successful image, including Mike's December 28 X299-origin UHD 630 build,
+does not need restaging or rebuilding for this metadata correction.**
+[Assembly review](../evidence/zbook-x299-assembly-20261228.json).
+
 ### Check the Runtime pin before compiling
 
 For a manual Runtime build, run this block **from the X299 kit root** after

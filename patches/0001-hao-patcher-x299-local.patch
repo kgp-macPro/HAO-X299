@@ -462,10 +462,10 @@ index 0000000..fa0c045
 +hao-command
 diff --git a/pipeline/targets/x299.json b/pipeline/targets/x299.json
 new file mode 100644
-index 0000000..c89edd3
+index 0000000..d747f09
 --- /dev/null
 +++ b/pipeline/targets/x299.json
-@@ -0,0 +1,235 @@
+@@ -0,0 +1,236 @@
 +{
 +  "model": "MacPro7,1",
 +  "generic": true,
@@ -615,6 +615,7 @@ index 0000000..c89edd3
 +      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothExternalDongleFailed": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
 +      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothinternalControllerinfo": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
 +      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:prev-lang:kbd": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
++      "nvram-delete:7C436110-AB2A-4BBB-A880-FE41995C9F82:prev-lang:kbd": "Clear the retained keyboard-language value for first setup, matching the X299 reference EFI; leave prev-lang:kbd absent from NVRAM/Add.",
 +      "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:run-efi-updater": "Identischer Wert wie in der Broadcom-Referenz, beim Test ohne WriteFlash.",
 +      "nvram-delete:4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14:UIScale": "Vorhandene Broadcom-Bereinigung f\u00fcr die jeweilige Anzeige- oder RTC-Variable.",
 +      "nvram-delete:4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:rtc-blacklist": "Vorhandene Broadcom-Bereinigung f\u00fcr die jeweilige Anzeige- oder RTC-Variable."

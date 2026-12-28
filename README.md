@@ -287,9 +287,12 @@ the three reported final hashes match our **unchanged references**.
 The [updated ZBook guide](docs/ZBOOK-UHD630-BUILD.md) uses the reviewed
 **original X299 assembly** with the completed UHD 630 role. It retains the
 working ZBook EFI and includes the known first-boot language policy and
-additional-drive isolation. **The new image, collection/EFI compatibility and
-physical ZBook tests remain open.** No new hardware acceleration or boot
-result is claimed.
+additional-drive isolation. **Mike's X299-origin image assembly is now
+complete (`rc=0`); keep it, no rebuild required.** Final image/working-EFI
+review, physical transfer and ZBook hardware tests remain open. The
+[language-reason metadata correction](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/zbook-x299-assembly-20261228.json)
+keeps the existing validator and working EFI unchanged. No physical boot
+or new hardware acceleration result is claimed.
 
 ### December 27: bliss95 reports an accelerated Navi 23 desktop on B360
 
@@ -1171,7 +1174,7 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
   Also supplied the [LuLu 4.6.0 Tahoe-migration activation report](docs/DECEMBER-28-LULU-USER-REPORT.md) and its screenshot; thank you.
 
 
-- **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630 reproducibility reports and the signature-allocation observation that enabled [exact offline reproduction and recovery](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant). His Tahoe `25G5511c` completion report now confirms all four offline stages with unchanged final role/Full-Sync hashes, and his workflow reconstruction established the original X299 image baseline. New-image/KC and physical ZBook tests remain pending.
+- **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630 reproducibility reports and the signature-allocation observation that enabled [exact offline reproduction and recovery](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant). His Tahoe `25G5511c` completion report now confirms all four offline stages with unchanged final role/Full-Sync hashes, and his workflow reconstruction established the original X299 image baseline. His X299-origin image assembly now reports rc=0; final image/working-EFI review and physical ZBook tests remain pending.
 
 - **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/):** Physical RX 6900 XT / Z370 testing of the shared MPSGraph/OpenCL fixes and [full-sync SDR result](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RX6900XT-FULL-SYNC-RESULT.md), with passing readbacks and benchmarks, retained scoped RenderBox and an explicit open responsiveness finding; HDR remains untested.
 

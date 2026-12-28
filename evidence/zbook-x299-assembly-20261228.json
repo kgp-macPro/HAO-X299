@@ -1,0 +1,47 @@
+{
+  "cause": "X299 reference EFI uses NVRAM/Delete/prev-lang:kbd, but old target-data opencore_reasons explained only the legacy Add entry",
+  "completed_image_rebuild_required": false,
+  "correction": "one explicit nvram-delete reason added in the X299 source patch; optional metadata-only helper for earlier source trees; config-reasons and all provenance checks retained",
+  "donor_build": "25G342",
+  "format": 1,
+  "machine": "HP ZBook Fury 17 G7, i9-10885H, UHD 630, effective 8086:9bc4",
+  "privacy": "No private EFI sections, disk UUIDs, owner paths, identities or Apple binaries published",
+  "remaining": [
+    "final generated-image Kernel/Booter and original binder-record comparison with working EFI",
+    "review physical transfer destination",
+    "physical ZBook boot and GPU/RenderBox/Full-Sync tests"
+  ],
+  "reported_assembly": {
+    "config_reasons_checks": 2,
+    "identity_helpers": "HaoExec and IntelCommpage program/Info hashes match supplied working EFI inventory exactly",
+    "return_code": 0,
+    "scope": "supplied logs and file-hash records reviewed; no maintainer rerun of image assembly",
+    "status": "assembled",
+    "untraced": 0,
+    "work_bootkc_sha256": "cc4642e90e7c823e1795990cd3161072443fc427589bdaec9adf66c9983eb2d9",
+    "work_systemkc_sha256": "32cca57574a029e270bfb09470804e47114a481913e61bbe4b8dccd7796608b9",
+    "working_efi_inventory_entries": 1993,
+    "working_efi_unchanged": true
+  },
+  "role_sha256": "0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653",
+  "source_basis": "experimental.3 X299-origin assembly, verified Kaby role",
+  "target_build": "26B131",
+  "tester": "mnfesq / Mike",
+  "tests": {
+    "checks": [
+      "original missing reason reproduced and detected",
+      "one ledger entry added; all other semantic data unchanged",
+      "original reason checker accepts language-delete entry",
+      "repeat repair preserves bytes and mtime",
+      "read-only check passes",
+      "unrelated unexplained entries still refused",
+      "corrected source patch applies to exact pinned HAO and contains matching reason"
+    ],
+    "completed_image_rebuild_required": false,
+    "efi_modified": false,
+    "physical_boot_status": "not attempted; final image/working EFI binding review remains open",
+    "status": "PASS",
+    "uploaded_checksum_entries_verified": 115
+  },
+  "working_efi_change_required_for_metadata_fix": false
+}
