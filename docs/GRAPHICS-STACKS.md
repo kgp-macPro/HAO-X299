@@ -1,5 +1,11 @@
 # Graphics support library
 
+**December 28 overview:** the [current AMD/Intel candidate summary and hardware-tester call](../README.md#december-28-2026--amd-and-intel-graphics-overview--hardware-testers-welcome)
+now includes RDNA3/RDNA4, all documented Xe-LP/UHD 770 IDs and the exact Core Ultra
+8086:7d67 candidate. The [central card/status table](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status)
+and family guides remain authoritative for current mappings and qualification;
+the dated entries below preserve their individual test scopes.
+
 **December 27 Navi 23 user report:** [bliss95 reports an accelerated desktop
 on ASUS B360 / Core i5-8400 / RX 6600 XT / `26B131`](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md),
 with scoped RenderBox, active synchronization/MPSGraph helpers and reported

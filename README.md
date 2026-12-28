@@ -15,10 +15,13 @@ own hardware.
 Using HAO, we built and booted macOS 27.2.1 Golden Gate (`26B131`) on my ASUS WS X299 Sage/10G with an Intel Core i9-7980XE and Radeon VII. The current physical build supports AirDrop file transfers, AirPlay video and audio, and Screen Mirroring in both directions between the X299 and MacBook Pro M1, as well as Handoff, Apple Watch Unlock and wireless Continuity Camera video from an iPhone 18 Pro in QuickTime and FaceTime. AirDrop transfers with the iPhone also work in both directions. Finder, Dock, Broadcom Wi-Fi, 10GbE Ethernet, Ethernet-to-Wi-Fi Internet Sharing, Titan Ridge Thunderbolt storage and optical onboard audio work in the documented tests. The tested results, fixes and remaining limitations are documented below.
 
 The companion [HAO Graphics Stacks library](https://github.com/kgp-macPro/HAO-Graphics-Stacks)
-provides reproducible candidates for selected AMD GPUs and six Intel
-HD/UHD/Iris families. Each card and board retains its own compatibility and
-hardware-test boundary. This repository's physical X299 results do not turn
-those candidates into universally tested installations.
+provides reproducible candidates for selected AMD families from Polaris/Vega
+through RDNA3/RDNA4, six Intel HD/UHD/Iris families, and separate Xe-LP/UHD 770
+and exact Core Ultra 8086:7d67 source routes. Each card and board retains its
+own compatibility and hardware-test boundary. The
+[current candidate overview and hardware-tester call](#december-28-2026--amd-and-intel-graphics-overview--hardware-testers-welcome)
+links the central build guides and distinguishes offline candidates from
+physical results.
 
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
@@ -132,6 +135,56 @@ The documented boot configuration uses OpenCore 1.0.5 and a `MacPro7,1` profile 
 The dated entries below preserve their results and limits as recorded at the time. Use the summaries above for the current cumulative status.
 
 ## Breaking News
+
+### December 28, 2026 · AMD and Intel graphics overview — hardware testers welcome
+
+The companion **[HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks)** library now covers selected AMD
+and Intel candidates from **Polaris/Vega and HD 4000 through RDNA3/RDNA4,
+Xe-LP/UHD 770 and Core Ultra 8086:7d67**, for **Golden Gate 27.2.1 / 26B131**.
+The guides connect pinned sources and build inputs, graphics roles, corrected
+Scoped RenderBox and Full-Sync where implemented, and the exact test boundaries.
+
+| Candidate family or route | Central source/build and status |
+| --- | --- |
+| AMD Polaris RX 560/570/580 and Vega 56/64 | [Polaris](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/POLARIS.md) · [Vega 10](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/VEGA10.md); offline HAO roles, physical qualification open. |
+| AMD Radeon VII / Vega 20 | [X299 build and physical result](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/RADEON-VII.md); flicker-free transparent Glass and the separate tested LG HDR result are documented. |
+| AMD Navi 21 and Navi 23 | [RX 6800/6800 XT/6900 XT/6950 XT](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI21.md) · [RX 6600/6600 XT, exact 1002:73ff](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/NAVI23.md); specific contributor results below do not qualify every shared output or mapping. |
+| AMD RDNA3 / RX 7000 | [Common family build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA3-FAMILY-BUILD.md), with Scoped RenderBox and Full-Sync; exact desktop PCI/revision mappings apply. **All GG hardware tests OPEN.** |
+| AMD RDNA4 / RX 9000 | [Common family build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA4-FAMILY-BUILD.md), with Scoped RenderBox and Full-Sync; exact PCI/revision exclusions apply. **All GG hardware tests OPEN.** |
+| Intel Ivy Bridge, Haswell, Broadwell, Skylake, Kaby/Coffee/Comet and Ice Lake G4/G7 | [Six donor-based family guides](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-FAMILY-BUILD.md); exact-package board/BootKC and hardware qualification remain open. |
+| Intel Tiger Lake Iris Xe / Xe-LP | [8086:9a49 GG1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/IRIS-XE-9A49-BUILD.md) · [8086:9a40/9a59 GG2](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md); kernel/userspace, Scoped RenderBox and Full-Sync candidates. **All hardware tests OPEN.** |
+| Intel UHD 770 on an appropriate Z690/Z790 CPU/board | [8086:4680/a780 GG2 build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/XE-LP-FAMILY-BUILD.md), including Scoped RenderBox and Full-Sync. **All hardware tests OPEN.** |
+| Intel Core Ultra 200S / 200S Plus | [Exact 8086:7d67 source candidate](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CORE-ULTRA-200S-7D67-BUILD.md), including Scoped RenderBox and Full-Sync. **26B131 activation binding retained; all hardware tests OPEN.** No family-wide qualification. |
+
+The separate [RX 5700/5700 XT entry](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/stacks/APPLE-DONOR.md)
+is an inspected Apple donor route; it does not have the same completed HAO
+candidate qualification as the source builds above. Use the
+**[full PCI/revision and test-status table](https://github.com/kgp-macPro/HAO-Graphics-Stacks#graphics-cards-and-test-status)**
+for exact identities, excluded models and component-specific evidence.
+
+**Physical progress:** beyond the tested X299/Radeon VII,
+[dogansan reports RX 6800 XT/Z790 SDR success](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md)
+(HDR artifacts open), [galisrule reports RX 6900 XT/Z370 SDR and Metal/OpenCL success](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RX6900XT-FULL-SYNC-RESULT.md)
+(HDR untested; responsiveness open), and [bliss95 reports an accelerated B360/RX 6600 XT desktop](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+(exact generic Full-Sync correspondence unverified). These results belong to
+the documented machines and components. Offline builds/signatures, CPU models
+and collection links establish their stated checks; physical GPU/display and
+workload results are separate. Later macOS builds are not qualified by this overview.
+
+**Hardware testers are warmly welcome.** Start with your exact PCI ID/revision
+and the matching guide, using a recoverable test installation. Some component
+candidates still need board-specific image/EFI integration before a physical
+boot. A report can start with board/CPU/GPU, OS build, exact source/package
+and hashes, and a clear description of what worked or where it stopped.
+Successful results, partial successes and reproducible failures are all useful.
+[Reporting guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/CONTRIBUTING.md) · [Graphics issues](https://github.com/kgp-macPro/HAO-Graphics-Stacks/issues).
+
+Thank you to **dogansan, galisrule and bliss95** for hardware reports and
+**mnfesq** for reproducibility work. **lythka/HAO, Acidanthera, NullMoth/RenderBox,
+proshkin2019, WhateverXe, WTLIntelGfx, RX4Darwin, RedNavi, Vermilion and the
+other component authors** retain their attribution and licences.
+[Full credits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/CREDITS.md). Existing packages and reference hashes
+are unchanged; the detailed build documentation remains in Graphics Stacks.
 
 ### December 28, 2026 · LuLu 4.6.0: bliss95's Tahoe-migration user report
 
