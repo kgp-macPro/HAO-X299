@@ -133,6 +133,24 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 28, 2026 · LuLu 4.6.0: bliss95's Tahoe-migration user report
+
+**Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!** He reports
+**LuLu 4.6.0 working on Golden Gate 27.2.1 / 26B131** after migrating an
+installation already approved under **Tahoe 26.x**. His screenshot shows
+`com.objective-see.lulu.extension` at `[activated enabled]` and LuLu enabled.
+
+Recorded as **user-reported success after Tahoe migration**, with activation
+visible in the supplied image. Independent connection allow/block testing and
+repeated-reboot qualification remain open. Credit to
+**[Objective-See / LuLu](https://github.com/objective-see/LuLu)**.
+
+[Full report and scope](docs/DECEMBER-28-LULU-USER-REPORT.md) · [Application-list entry](docs/APP-COMPATIBILITY.md#december-28-community-report-lulu-460-after-tahoe-migration)
+
+<a href="screenshots/images/december-28-bliss95-lulu/lulu-4.6.0-activated-26b131.jpg"><img src="screenshots/images/december-28-bliss95-lulu/lulu-4.6.0-activated-26b131.jpg" alt="bliss95's LuLu 4.6.0 activated and enabled on Golden Gate 27.2.1 build 26B131 after Tahoe migration" width="760"></a>
+
+*Original unmodified contributor screenshot. [SHA-256 checksum](screenshots/images/december-28-bliss95-lulu/SHA256SUMS).*
+
 ### December 28, 2026 · Core Ultra 8086:7d67 offline candidate, bound to 26B131
 
 A separate **WTLIntelGfx/XeGfx-based Core Ultra source candidate** now combines
@@ -1098,6 +1116,8 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
   on ASUS B360 / Core i5-8400 / RX 6600 XT / `26B131`, with a detailed working
   configuration, validation summary and screenshot. Thank you for sharing
   the result; exact package correspondence and extended qualification remain separate.
+  Also supplied the [LuLu 4.6.0 Tahoe-migration activation report](docs/DECEMBER-28-LULU-USER-REPORT.md) and its screenshot; thank you.
+
 
 - **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630 reproducibility reports and the signature-allocation observation that enabled [exact offline reproduction and recovery](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant). His Tahoe `25G5511c` completion report now confirms all four offline stages with unchanged final role/Full-Sync hashes, and his workflow reconstruction established the original X299 image baseline. New-image/KC and physical ZBook tests remain pending.
 

@@ -1,6 +1,8 @@
 # Application compatibility on the physical X299
 
-**Last updated:** December 27, 2026. Earlier dated inventory and tests retain their original scope. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). At the original December 6 checkpoint, the working snapshot was XID 493596; XID 490063 was its direct fallback, while XID 465063 was the verified widget baseline. A later XID 553329 snapshot is documented in the [December 9 filesystem report](DECEMBER-9-FILESYSTEMS.md). This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
+**Last updated:** December 28, 2026. Earlier dated inventory and tests retain their original scope. **System:** ASUS WS X299 Sage/10G, Core i9-7980XE, Radeon VII, macOS 27.2.1 Golden Gate (`26B131`). At the original December 6 checkpoint, the working snapshot was XID 493596; XID 490063 was its direct fallback, while XID 465063 was the verified widget baseline. A later XID 553329 snapshot is documented in the [December 9 filesystem report](DECEMBER-9-FILESYSTEMS.md). This is a report from one physical system, not a general compatibility guarantee. “Works” means that the owner used the app successfully; it does not mean every feature was exercised. Earlier targeted results are identified separately below. [Complete progress toward experimental.4](EXPERIMENTAL-4-PROGRESS.md).
+
+Separate contributor results are explicitly labeled below and do not extend the X299 owner's physical test claims.
 
 [Project overview](../README.md) · [Hardware results](../README.md#physical-hardware-results)
 
@@ -9,6 +11,17 @@
 | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-main.png" alt="Golden Gate Apps view showing the main application grid on the physical X299" width="380"></a> | <a href="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png"><img src="../screenshots/images/december-3-app-compatibility/golden-gate-apps-utilities.png" alt="Golden Gate Apps view showing the Other utilities section on the physical X299" width="380"></a> |
 
 *The original Apps-view captures show installed icons, including apps with known failures. The tables below describe what has actually been tested. [Screenshot gallery](../screenshots/README.md#december-3-application-status).*
+
+## December 28 community report: LuLu 4.6.0 after Tahoe migration
+
+| Application | Contributor result and evidence boundary |
+| --- | --- |
+| [LuLu 4.6.0](https://github.com/objective-see/LuLu) | **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/) reports success on Golden Gate 27.2.1 / 26B131 after migrating a Tahoe-approved installation.** His screenshot shows the LuLu extension `[activated enabled]` and the app enabled. Activation is documented; a controlled allow/block test, repeated reboot persistence and maintainer/X299 reproduction remain unqualified. [Full report and screenshot](DECEMBER-28-LULU-USER-REPORT.md). |
+
+This is a **user-reported migration result**, not a universal System Extension
+approval fix. The supplied broad SystemExtensions/NetworkExtension copy commands
+are not adopted as a general installation recipe. Thank you, bliss95, and
+credit to Objective-See for LuLu.
 
 ## December 26 camera and audio workflows
 

@@ -1,5 +1,19 @@
 # X299 evidence gallery
 
+## December 28 community report: LuLu 4.6.0 after Tahoe migration
+
+**Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/), for the activation report and screenshot.**
+The terminal shows Golden Gate `27.2.1 / 26B131` and LuLu `4.6.0` at
+`[activated enabled]`; the app menu reports enabled. This is his contributor
+result after migration of a Tahoe-approved installation, not an X299 rerun or
+a documented connection-blocking test.
+
+<a href="images/december-28-bliss95-lulu/lulu-4.6.0-activated-26b131.jpg"><img src="images/december-28-bliss95-lulu/lulu-4.6.0-activated-26b131.jpg" alt="LuLu 4.6.0 activated enabled on bliss95's Golden Gate 26B131 installation" width="760"></a>
+
+[Full report](../docs/DECEMBER-28-LULU-USER-REPORT.md) · [App-list entry](../docs/APP-COMPATIBILITY.md#december-28-community-report-lulu-460-after-tahoe-migration)
+· [Original-image SHA-256](images/december-28-bliss95-lulu/SHA256SUMS).
+
+
 ## December 27 community report: bliss95's B360 / RX 6600 XT
 
 **Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/),
