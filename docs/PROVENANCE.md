@@ -47,3 +47,16 @@ Acidanthera attribution is retained. The separate KGP/Codex HAO port and its
 HAO, NullMoth/RenderBox and proshkin2019/Full-Sync source boundaries are
 [documented centrally in Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/iris_xe/NOTICE.md).
 The candidate is offline verified; physical Xe qualification remains open.
+
+## Common RDNA4 source candidate — December 28
+
+[Sunneva N. Mariu / RX4Darwin AMDRadeonRDNA4 v0.6.0](https://github.com/RX4Darwin/AMDRadeonRDNA4/tree/9b20d0f5b663a4a4289957cc9f3b9eda45f700d9)
+supplies the common Navi 44/Navi 48 kernel, native Metal/runtime/display and
+compiler route. KGP/Codex implemented the separate HAO native PCI/KPI fixes,
+OS/device guards, Scoped RenderBox and RDNA4 Full-Sync integration, builders
+and offline checks. NullMoth/Liberator, proshkin2019, lythka/HAO and
+Acidanthera retain the RenderBox, synchronization and foundation attribution.
+The [central build/qualification guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA4-FAMILY-BUILD.md)
+and [component notices](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/rdna4/NOTICE.md)
+keep source and generated local payloads separate. All Golden Gate RDNA4
+hardware tests remain open; this is not a change to the physical X299 GPU.
