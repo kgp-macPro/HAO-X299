@@ -23,7 +23,11 @@ both source helpers locally, GPU-role registration and the complete native
 scoped RenderBox/Full-Sync trial. It now selects the reviewed original X299
 assembly that supplied Mike's working image, with the UHD 630 role and working
 ZBook EFI retained. The unused custom target's `provided` EFI base is unsupported.
-The new image, final collection compatibility and hardware test remain pending.
+The X299-origin image assembled and was transferred, but the first ZBook
+boot failed before Welcome. The current guide corrects the post-KDK Intel
+files/compiler before KCs and checks the selected image snapshot before any
+future transfer. Mike's existing image uses a narrow repair, without a rebuild
+or working-EFI change; its repaired hardware boot remains open.
 
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
@@ -353,6 +357,28 @@ i9-7980XE has no Intel iGPU, and this Radeon VII profile cannot serve as
 an Intel GPU EFI or physical acceleration test. The family guides identify
 the available offline roles and the still-open board integration checks.
 
+### Preserve GPU precedence across the final KDK merge
+
+A prebuilt GPU role passing its checks is not proof that its signed files
+survive the KDK merge. The [GPU assembly-order comparison](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/GPU-ASSEMBLY-ORDER.md)
+records the X299, Z790 and ZBook paths. The current X299 source patch includes
+the self-contained Kaby post-KDK/pre-KC finalizer: it restores only a declared
+Kaby role and finalizes its Intel compiler/LLVM variant. It performs **no AMD
+change** on the Radeon VII recipe. Existing role/reference hashes stay fixed.
+
+For an older X299 source tree used for a **future** image, before staging:
+
+```sh
+python3.14 -I -B tools/zbook/fix_kdk_gpu_order.py \
+  --hao build/intel-stage-source --apply
+```
+
+This changes source only, not a finished image, Runtime or working EFI.
+The staging wrapper also installs/checks the correction automatically for a
+new stage. Completed images are not rebuilt for this documentation change.
+Intel GPU derivatives must use the [ZBook selected-snapshot GPU audit](ZBOOK-UHD630-BUILD.md#mandatory-gpu-audit-before-transferring-a-fresh-image)
+before transfer; the Radeon VII retains the separate X299 checks below.
+
 ## Assemble and verify
 
 Prepare two file-backed APFS disks with the [media tool](../sources/prepare-intel-assembly-media.py). It targets newly created virtual files. The kit stays mounted until staging. Supply your validated Intel `HAOBOOT` Tahoe Recovery image, the x86_64 QEMU/HVF build with OVMF and the local VM security probes required by the [Recovery launcher](../sources/intel-recovery-console.py). The [VM input guide](INTEL-RECOVERY-VM.md) gives the build path and checks. You can also use your own QEMU frontend with the prepared kit and work images.
@@ -391,6 +417,18 @@ The end-link changes the offsets that the boot patches and IntelCommpage table d
 **Exact APFS boot driver source.** The X299 driver was not produced by padding or modifying `apfs.efi`. HAO's `25G342` installer unpack and native donor role retained Apple's separate `tree/usr/standalone/i386/apfs_aligned.efi`, then copied it to `build/intel-x299-donor-roles/native/payload/system/usr/standalone/i386/apfs_aligned.efi`. That file is **751,108 bytes**, SHA-256 `b671a487460b26bc5db0f7f3e7149d40f0c0c53a9e42930ba9081286d178162d`. The adjacent `apfs.efi` is **745,912 bytes**, SHA-256 `8b19b9d3aa27b008503ddb84e63171c1e23fc50297c248c02f6f3a765f413eee`; it is a different file and does not satisfy the driver pin. The native donor `manifest.json` identifies both paths, sizes, hashes and the exact `25G342` installer hash. [`prepare-x299-apfs-candidate.py`](../sources/prepare-x299-apfs-candidate.py) checks that manifest and the aligned file before copying the driver into a **new file-backed test image** and enabling `GlobalConnect`. Do not substitute an aligned driver from another Tahoe build or OCLP package merely because its name matches.
 
 The QEMU test used a virtual NVMe without SATA, Standard VGA, a VM-only MCE reporter disabler and eight OVMF-specific Booter changes. Keep that test on its own copy. The published EFI template does not contain the VM-only settings or a Darwin-27 FileVault patch. The [release candidate record](../evidence/release-candidate.json) describes the three ESP changes after assembly. Reproduction from a second clean machine remains unverified.
+
+The existing read-only X299 image audit is mandatory **before transfer**:
+
+```sh
+sudo python3.14 -I -B sources/verify-x299-test-image.py --filevault-candidate
+```
+
+Use the candidate option matching the image prepared in the preceding steps
+(`--filevault-candidate`, `--avx2-candidate`, or neither for the base image).
+It mounts the selected boot snapshot read-only and checks that X299 image's
+Vega files, Runtime, collections, group and image ESP. It is not the Intel ZBook GPU checker. Do not copy the
+Kaby LLVM correction into AMD bundles or relabel historical verified packages.
 
 ### Transfer the initial image to a dedicated X299 test disk
 

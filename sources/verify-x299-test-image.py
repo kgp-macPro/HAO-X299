@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import plistlib
 import re
@@ -36,6 +37,11 @@ def main():
     modes.add_argument('--avx2-candidate',action='store_true')
     modes.add_argument('--filevault-candidate',action='store_true')
     options=parser.parse_args()
+    if os.geteuid()!=0:
+        raise SystemExit('Use sudo on the Intel maintenance host for the read-only selected-snapshot mount')
+    native_spec=importlib.util.spec_from_file_location('x299_snapshot_reader',ROOT/'tools/snapshots/snapshot.py')
+    native=importlib.util.module_from_spec(native_spec)
+    native_spec.loader.exec_module(native)
     candidate_mode=options.avx2_candidate or options.filevault_candidate
     if options.filevault_candidate:
         out=OUT/'boot-candidate-filevault'
@@ -106,33 +112,35 @@ def main():
             assert config['UEFI']['APFS']['GlobalConnect']
         probe.command('diskutil','unmount',dev+'s1')
 
-        system=mount(sysdev,'inspect-system',out)
-        snapshots=probe.plist('diskutil','apfs','listSnapshots',system,'-plist')
-        assert any(snap.get('RootTo') for snap in snapshots['Snapshots']),snapshots
-        ver=plistlib.loads((system/'System/Library/CoreServices/SystemVersion.plist').read_bytes())
-        assert ver['ProductBuildVersion']=='26B131'
-        for kind, label in (('Boot','boot_kc_sha256'),('System','system_kc_sha256')):
-            path=system/f'System/Library/KernelCollections/{kind}KernelExtensions.kc'
-            assert sha(path)==kc[label],label
-        vega=json.loads((ROOT/'build/vega20-overlay-25G342/manifest.json').read_text())
-        for rel, wanted in vega['sha256'].items():
-            path=system/'System/Library/Extensions'/rel
-            assert sha(path)==wanted,rel
-        runtime=ROOT/'build/intel-runtime-full-x299/root'
-        runtime_paths=('usr/libexec/hao','usr/lib/hao/libhao.dylib','usr/lib/hao/libhao_identity.dylib')
-        for rel in runtime_paths:
-            assert sha(system/rel)==sha(runtime/rel),rel
-        probe.command('diskutil','unmount',sysdev)
+        snapshots=probe.plist('diskutil','apfs','listSnapshots',sysdev,'-plist')
+        selected_snapshot=native.selected(snapshots['Snapshots'])
+        with native.mounted(sysdev,out/'inspect-selected-snapshot',snapshot=selected_snapshot) as system:
+            ver=plistlib.loads((system/'System/Library/CoreServices/SystemVersion.plist').read_bytes())
+            assert ver['ProductBuildVersion']=='26B131'
+            for kind, label in (('Boot','boot_kc_sha256'),('System','system_kc_sha256')):
+                path=system/f'System/Library/KernelCollections/{kind}KernelExtensions.kc'
+                assert sha(path)==kc[label],label
+            vega=json.loads((ROOT/'build/vega20-overlay-25G342/manifest.json').read_text())
+            for rel, wanted in vega['sha256'].items():
+                path=system/'System/Library/Extensions'/rel
+                assert sha(path)==wanted,rel
+            runtime=ROOT/'build/intel-runtime-full-x299/root'
+            runtime_paths=('usr/libexec/hao','usr/lib/hao/libhao.dylib','usr/lib/hao/libhao_identity.dylib')
+            for rel in runtime_paths:
+                assert sha(system/rel)==sha(runtime/rel),rel
         layout=dict(scheme='GPT',os_build=ver['ProductBuildVersion'],group_uuid=sys['APFSVolumeGroupID'],
                     roles=sorted(vols),snapshots=snapshots['Snapshots'],esp_manifest_files=len(manifest['files']),
                     vega_userspace_files=len(vega['sha256']),runtime_binaries=list(runtime_paths),
-                    boot_and_system_kcs_verified=True,verified_read_only=True)
+                    boot_and_system_kcs_verified=True,verified_read_only=True,
+                    selected_snapshot=selected_snapshot)
     finally:
         probe.command('hdiutil','detach',dev)
     if options.filevault_candidate:
         layout['apfs_crypto_state']=crypto
         layout['filevault_guard']=candidate['filevault_guard']
-    layout['image_sha256']=sha(image) if candidate_mode else record['image_sha256']
+    layout['image_sha256']=sha(image)
+    if not candidate_mode:
+        assert layout['image_sha256']==record['image_sha256'],'base image hash differs'
     if candidate_mode:
         (out/'SHA256SUMS').write_text(f"{layout['image_sha256']}  {image.name}\n")
     (out/'image-layout.json').write_text(json.dumps(layout,indent=2,default=str)+'\n')

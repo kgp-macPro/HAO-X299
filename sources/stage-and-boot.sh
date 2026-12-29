@@ -12,6 +12,7 @@ current=$(diskutil info -plist /Volumes/HAOX299KIT | plutil -extract VolumeUUID 
 expected=$("$py" -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["kit"]["uuid"])' "$media/media.json")
 test "$current" = "$expected"
 if [[ "${1:-}" != --resume-staged ]]; then
+"$py" -I -B "$root/tools/zbook/fix_kdk_gpu_order.py" --hao "$stage" --apply
 test ! -e "$record"
 test ! -e /Volumes/HAOX299KIT/stage
 test "$(cat "$build/intel-runtime-full-work/runtime-exit")" = 0
@@ -22,6 +23,8 @@ test -f "$corewifi"
 "$py" -B "$stage/pipeline/golden-run" "$stage/pipeline/assemblies/x299-26B131-local.json" \
     --stage-kit --link-on-target --no-cryptex-cache --work /Volumes/HAOX299KIT/stage --record "$record"
 fi
+"$py" -I -B "$root/tools/zbook/fix_kdk_gpu_order.py" --hao "$stage"
+cmp "$stage/pipeline/stages/golden-pristine.sh" /Volumes/HAOX299KIT/stage/share/assembly-source/golden-pristine.sh
 cmp "$record/kit.json" /Volumes/HAOX299KIT/stage/share/kit.json
 test -f /Volumes/HAOX299KIT/stage/share/kit.json
 "$py" -B - "$media" <<'PY'
