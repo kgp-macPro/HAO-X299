@@ -97,3 +97,11 @@ The repository now has guarded tools, historical source profiles and an ordered 
 5. **Gate new claims at the source.** Every new fix report should identify its upstream pin, minimal diff or configuration key, build command, exact changed files, physical before/after evidence, rollback and outstanding tests. Add a link from the README result to that report and back to the source. Keep third-party drivers and the separate FeatureUnlock project linked to their original maintainers.
 
 This index is the first step of that plan. It exposes the existing code and exact gaps now, so a reader can distinguish a proven physical result from a complete reproduction procedure.
+
+## Related contributor workaround — outside the physical X299 fix set
+
+[bliss95's Setup Assistant account-preparation bypass](SETUP-BYPASS-USER-WORKAROUND.md)
+is a separate user report with static code-review boundaries. It is not part
+of the measured X299 fix set, a complete migration tool or a demonstrated
+AvatarKit/VFX/FSKit/TCC repair. The standard first-boot sequence and Mike's
+existing-image repair remain unchanged; no executable migration helper is added.

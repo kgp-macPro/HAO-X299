@@ -185,6 +185,20 @@ other component authors** retain their attribution and licences.
 [Full credits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/CREDITS.md). Existing packages and reference hashes
 are unchanged; the detailed build documentation remains in Graphics Stacks.
 
+### User workaround · Setup Assistant bypass by pre-created account
+
+**[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)** reports
+reaching login and Welcome after copying a source account record, preparing
+its home from the target template and marking setup complete. This is a
+**separate user workaround**, not a full user-data migration or a demonstrated
+FSKit/TCC/AvatarKit root-cause repair. The original block can overwrite an
+existing account record and has no target/collision, backup or rollback guards.
+
+[Reported method, source post and qualification boundaries](docs/SETUP-BYPASS-USER-WORKAROUND.md).
+**The standard first-boot route and Mike's existing-image repair remain unchanged.**
+No account-migration helper or executable installation command is added.
+Thank you, bliss95, for sharing the report.
+
 ### December 28, 2026 · LuLu 4.6.0: bliss95's Tahoe-migration user report
 
 **Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!** He reports
@@ -1175,6 +1189,8 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
   configuration, screenshot and follow-up documenting flicker-free operation,
   component hash inventories and synchronization activation. Thank you for sharing
   the result; this remains a user report of his local variant.
+  Also reported the separate [Setup Assistant account-preparation workaround](docs/SETUP-BYPASS-USER-WORKAROUND.md),
+  recorded with its limits and without changing the standard installation route.
   Also supplied the [LuLu 4.6.0 Tahoe-migration activation report](docs/DECEMBER-28-LULU-USER-REPORT.md) and its screenshot; thank you.
 
 

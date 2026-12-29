@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "separate contributor-reported setup workaround and static review",
+  "status": "not independently executed; not part of the standard first-boot workflow",
+  "reporter": "bliss95",
+  "source_url": "https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858452",
+  "context": {
+    "related_report": "B360 / i5-8400 / RX 6600 XT / Golden Gate 26B131",
+    "build_in_this_tip": "not independently identified by new logs",
+    "source_hosts_proposed": [
+      "Tahoe",
+      "Sequoia"
+    ],
+    "independent_test_matrix_supplied": false
+  },
+  "reported_outcome": "login with source-account password, remaining native initial configuration and Welcome/desktop",
+  "posted_actions": [
+    "derive source account name/full name/UID from shell context",
+    "create or merge target home from target user template; recursively set ownership",
+    "copy source dslocal user plist; set name, realname, home and UID",
+    "edit target admin and wheel group records",
+    "create .AppleSetupDone",
+    "remove AvatarRepresentation; lint/list selected files"
+  ],
+  "scope": "account-record copy and target home-template preparation; not complete user-data migration",
+  "missing_guards": [
+    "verified target APFS Data identity",
+    "independent console-user validation",
+    "existing account/home and UID collision protection",
+    "backup and transactional rollback",
+    "explicit fail-fast execution"
+  ],
+  "target_overwrite_possible": true,
+  "user_documents_or_personal_keychain_copied_by_posted_script": false,
+  "maintainer_execution": false,
+  "new_crash_before_after_evidence_supplied": false,
+  "general_tcc_or_efi_fix_established": false,
+  "issue2_avatarkit_vfx_fix_established": false,
+  "standard_firstboot_modified": false,
+  "mike_repair_modified": false,
+  "efi_runtime_or_gpu_package_modified": false,
+  "reference_hashes_modified": false,
+  "publication": "documentation and source-post links only; no executable migration helper or real account data included",
+  "filesystem_root_cause_fix_established": false
+}
