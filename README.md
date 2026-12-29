@@ -136,6 +136,31 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### December 29, 2026 · First Ryzen milestone: Navi 23 and Picasso desktop boots
+
+**Our first user-reported successful Ryzen build reaching the desktop!**
+Thank you and congratulations, **[artefvck](https://github.com/artefvck)**,
+who [reports desktop boots with both Navi 23 and Picasso](https://github.com/kgp-macPro/HAO-X299/issues/2#issuecomment-8199589353)
+after a Zen+-related workaround for the AvatarKit/VFX Setup Assistant blocker.
+His preceding baseline is **ASRock B450M-HDV R4.0 / Ryzen 5 3400G /
+Golden Gate 27.2.1 (`26B131`)**, with **RX 6600 `1002:73ff`** and
+**Picasso `1002:15d8`**. The second screenshot displays **Ryzen 5 3400G,
+16 GB RAM and Golden Gate 27.2.1**; the final build/driver fingerprint remains pending.
+
+**Contributor report: Zen+ patch unreviewed; graphics/desktop post-installation
+OPEN.** The screenshots still show missing/placeholder icons and black widgets.
+This milestone is scoped to our project’s recorded results; complete
+GPU/Full-Sync qualification remains open. Picasso's separate contributor
+path does not create a maintained HAO APU package or extend the Navi 23 guard.
+Existing packages and reference hashes remain unchanged.
+[Full report, evidence and qualification limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md).
+
+<a href="screenshots/images/december-29-artefvck-ryzen/ryzen-navi23-picasso-desktop.png"><img src="screenshots/images/december-29-artefvck-ryzen/ryzen-navi23-picasso-desktop.png" alt="artefvck's first user-reported Ryzen desktop milestone, with remaining placeholder icons and black widgets" width="760"></a>
+
+<a href="screenshots/images/december-29-artefvck-ryzen/ryzen-3400g-about-this-mac.png"><img src="screenshots/images/december-29-artefvck-ryzen/ryzen-3400g-about-this-mac.png" alt="artefvck's second supplied screenshot showing Ryzen 5 3400G, 16 GB RAM and Golden Gate 27.2.1, with desktop graphics still incomplete" width="760"></a>
+
+*Both original contributor screenshots are unmodified. [SHA-256 checksums](screenshots/images/december-29-artefvck-ryzen/SHA256SUMS).*
+
 ### December 28, 2026 · AMD and Intel graphics overview — hardware testers welcome
 
 The companion **[HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks)** library now covers selected AMD
@@ -325,7 +350,9 @@ inventories**, weak-dependency excerpt and GFX10 activation log with
 This is a **contributor hardware report**, not a maintainer rerun or an
 identical generic Full-Sync artifact. Reference packages/hashes and our
 Full-Sync code remain unchanged; HDR and extended stability remain open.
-The separate Ryzen/RX 6600 first-setup issue is unchanged.
+The later separate [first Ryzen boot report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md) now records
+Navi 23 and Picasso desktop boots; its Zen+ patch is unreviewed and
+post-installation remains open.
 [Configuration, inventories and comparison](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
 · [Original report](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385)
 · [Follow-up](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858445).
@@ -1171,6 +1198,12 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **ChatGPT** helped interpret results and prepare the technical documentation.
 
 ## Community Credits
+
+- **[artefvck](https://github.com/artefvck):** the [first user-reported successful
+  Ryzen build reaching the desktop in this project](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md), on Ryzen 5 3400G
+  with Navi 23 and Picasso, and the supplied screenshots. Thank you for the
+  investigation and persistence. The announced Zen+ workaround is unreviewed;
+  graphics/desktop post-installation and exact package qualification remain open.
 
 - **[watchthelight / WTLIntelGfx/XeGfx](https://github.com/watchthelight-labs/WTLIntelGfx):**
   primary driver foundation for the separate [Core Ultra 8086:7d67 / 26B131 candidate](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/CORE-ULTRA-200S-7D67-BUILD.md).

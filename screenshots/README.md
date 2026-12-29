@@ -1,5 +1,24 @@
 # X299 evidence gallery
 
+## December 29: first user-reported Ryzen desktop milestone
+
+**Thank you, [artefvck](https://github.com/artefvck), for the first successful
+Ryzen build reaching the desktop reported to our project.** He reports Navi 23
+and Picasso boots after a Zen+-related AvatarKit/VFX workaround. This is a
+contributor result, not a physical X299 test. The Zen+ patch is unreviewed;
+post-installation remains open, with placeholder icons and black widgets
+visible. The screenshot does not identify which GPU drives this session.
+[Full report and limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md)
+· [Source comment](https://github.com/kgp-macPro/HAO-X299/issues/2#issuecomment-8199589353)
+· [Original-image SHA-256](images/december-29-artefvck-ryzen/SHA256SUMS).
+
+<a href="images/december-29-artefvck-ryzen/ryzen-navi23-picasso-desktop.png"><img src="images/december-29-artefvck-ryzen/ryzen-navi23-picasso-desktop.png" alt="artefvck's supplied Ryzen desktop screenshot, with post-installation icons and widgets still incomplete" width="760"></a>
+
+<a href="images/december-29-artefvck-ryzen/ryzen-3400g-about-this-mac.png"><img src="images/december-29-artefvck-ryzen/ryzen-3400g-about-this-mac.png" alt="artefvck's second screenshot displays Ryzen 5 3400G, 16 GB RAM and Golden Gate 27.2.1" width="760"></a>
+
+*The second unmodified screenshot displays the reported CPU, memory and OS
+version. It does not show the build number or identify the active GPU.*
+
 ## December 28 community report: LuLu 4.6.0 after Tahoe migration
 
 **Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/), for the activation report and screenshot.**
