@@ -164,8 +164,8 @@ for exact identities, excluded models and component-specific evidence.
 **Physical progress:** beyond the tested X299/Radeon VII,
 [dogansan reports RX 6800 XT/Z790 SDR success](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md)
 (HDR artifacts open), [galisrule reports RX 6900 XT/Z370 SDR and Metal/OpenCL success](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RX6900XT-FULL-SYNC-RESULT.md)
-(HDR untested; responsiveness open), and [bliss95 reports an accelerated B360/RX 6600 XT desktop](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
-(exact generic Full-Sync correspondence unverified). These results belong to
+(HDR untested; responsiveness open), and [bliss95 reports a flicker-free B360/RX 6600 XT desktop](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+(his scoped RenderBox + local synchronization/MPSGraph variant). These results belong to
 the documented machines and components. Offline builds/signatures, CPU models
 and collection links establish their stated checks; physical GPU/display and
 workload results are separate. Later macOS builds are not qualified by this overview.
@@ -296,22 +296,25 @@ or new hardware acceleration result is claimed.
 
 ### December 27: bliss95 reports an accelerated Navi 23 desktop on B360
 
-**Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!**
-He reports building the image and applying the patch stack with our GitHub
-tools on **ASUS TUF B360 Pro Gaming / Intel Core i5-8400 / 32 GB DDR4 /
-Radeon RX 6600 XT 8 GB (`1002:73ff`)**, running Golden Gate **27.2.1 /
-`26B131`**. His user report describes Metal 3 acceleration and shader
-compilation, scoped RenderBox with working desktop/menu icons, active
-synchronization and MPSGraph helpers, video encode/decode, OpenGL/OpenCL,
-and the X299 TCP PRR/filesystem stability fixes.
+**Follow-up: flicker-free with Scoped RenderBox and his synchronization/MPSGraph variant.**
+Thank you, **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!**
+On **ASUS TUF B360 Pro Gaming / Core i5-8400 / 32 GB DDR4 / RX 6600 XT
+(`1002:73ff`, reported revision `0x00c1`)**, Golden Gate **27.2.1 / `26B131`**,
+he reports **100% flicker-free transparent Liquid Glass**,
+`ReduceTransparency=0` and stable sleep/wake. Scoped RenderBox and his external
+`amd_onequeue.dylib` / bundled `73ff`-guarded MPSGraph configuration are active.
 
-This is the project's **first contributor-reported accelerated Navi 23
-desktop**, with a screenshot and validation summary. It is not a maintainer
-hardware rerun; complete installed hashes, exact generic Full-Sync package
-correspondence, HDR and extended stability are not established. The separate
-Ryzen/RX 6600 Setup Assistant issue remains open.
-[Detailed configuration and evidence limits in HAO Graphics Stacks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
-· [Original forum report](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385).
+His follow-up supplies the **11-file Metal and seven-file RenderBox hash
+inventories**, weak-dependency excerpt and GFX10 activation log with
+`wait_mode=2`, `wait_us=25000`. The complete compiler hash matches our
+`26B131` reference, and eight common Metal stock/resource files match.
+This is a **contributor hardware report**, not a maintainer rerun or an
+identical generic Full-Sync artifact. Reference packages/hashes and our
+Full-Sync code remain unchanged; HDR and extended stability remain open.
+The separate Ryzen/RX 6600 first-setup issue is unchanged.
+[Configuration, inventories and comparison](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+· [Original report](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385)
+· [Follow-up](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858445).
 
 <a href="screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg"><img src="screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg" alt="bliss95's user-reported ASUS B360, i5-8400 and RX 6600 XT Golden Gate 26B131 desktop" width="760"></a>
 
@@ -1169,8 +1172,9 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 - **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
   The first [user-reported accelerated Navi 23 desktop](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
   on ASUS B360 / Core i5-8400 / RX 6600 XT / `26B131`, with a detailed working
-  configuration, validation summary and screenshot. Thank you for sharing
-  the result; exact package correspondence and extended qualification remain separate.
+  configuration, screenshot and follow-up documenting flicker-free operation,
+  component hash inventories and synchronization activation. Thank you for sharing
+  the result; this remains a user report of his local variant.
   Also supplied the [LuLu 4.6.0 Tahoe-migration activation report](docs/DECEMBER-28-LULU-USER-REPORT.md) and its screenshot; thank you.
 
 
