@@ -52,6 +52,10 @@ for `prev-lang:kbd` absent from `NVRAM/Add` and present once in
 additional FAT16/FAT32/exFAT **data** volumes. Keep the target and its FAT
 EFI connected. This is separate from build, BootKC and GPU verification.
 
+For a new Z790 build, begin with the separate [downloads, prerequisites and
+AI-assisted preparation](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/START-HERE.md).
+It distinguishes a new machine's hardware review from the recorded ASUS recipe.
+
 For dogansan's ASUS Z790 Dark Hero and RX 6800 XT, use the separate
 [HAO / Navi 21 installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md)
 and [post-boot plan](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/POST-BOOT.md).

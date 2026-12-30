@@ -23,6 +23,11 @@ own compatibility and hardware-test boundary. The
 links the central build guides and distinguishes offline candidates from
 physical results.
 
+**Starting a new Z790 build?** The Graphics Stacks [start-from-zero guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/START-HERE.md)
+collects downloads, prerequisites, source pins and AI-assisted preparation.
+Follow its board/GPU adaptation before using the Z790 build sequence;
+the X299 EFI and Radeon VII recipe remain specific to this workstation.
+
 **Full credit to [lythka](https://github.com/lythka) and the HAO contributors.** [HAO Patcher](https://github.com/lythka/hao-patcher) and [HAO Runtime](https://github.com/lythka/hao-runtime) provide the image assembly pipeline, Intel boot and recovery workflow, kernel-collection tooling, OpenCore patch binder and runtime. HAO-X299 is our experimental adaptation for this board.
 
 [Breaking News](#breaking-news) · [Complete fix/source index](docs/FIX-SOURCE-INDEX.md) · [Tested applications](docs/APP-COMPATIBILITY.md) · [Build guide](docs/BUILD.md) · [Graphics library](https://github.com/kgp-macPro/HAO-Graphics-Stacks)
