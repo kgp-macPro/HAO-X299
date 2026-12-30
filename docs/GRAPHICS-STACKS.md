@@ -6,6 +6,12 @@ before choosing a fresh-image route. The read-only HD 630/HD 5500 inventory,
 family-specific continuation and final Scoped RenderBox/Full-Sync selection
 are maintained there; no instructions or helper scripts are duplicated here.
 
+**Separate Runtime user report:** [galisrule reports improved RX 6900 XT /
+Z370 desktop responsiveness](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/GALISRULE-RUNTIME-PERFORMANCE.md)
+after a newer unpatched Runtime trial with the graphics stack retained.
+Measurements and open questions are recorded centrally; the daily X299,
+Continuity adaptations and reference packages are unchanged.
+
 **December 29 — our first user-reported successful Ryzen desktop build:**
 [artefvck reports Navi 23 and Picasso boots on Ryzen 5 3400G](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md)
 after a Zen+-related AvatarKit/VFX workaround. Thank you for the result and

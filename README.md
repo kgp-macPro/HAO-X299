@@ -136,6 +136,15 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### Runtime follow-up · galisrule's RX 6900 XT user report
+
+Thank you, **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/)**!
+He reports smoother dragging and quicker menus on his Z370 / RX 6900 XT /
+`26B131` after a separate newer-Runtime trial, keeping his graphics stack.
+[The central report and its qualification limits](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/GALISRULE-RUNTIME-PERFORMANCE.md)
+are maintained in Graphics Stacks. **Our daily X299, working AirDrop/Apple
+Watch adaptations and reference packages remain unchanged.**
+
 ### December 29, 2026 · First Ryzen milestone: Navi 23 and Picasso desktop boots
 
 **Our first user-reported successful Ryzen build reaching the desktop!**
