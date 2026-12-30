@@ -1233,6 +1233,48 @@ This hardware follow-up covers Golden Gate 27.2.1 (`26B131`) on the same X299, R
 
 - **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT Golden Gate testing, snapshot hashes and graphics diagnostics, plus the sanitized OpenCL and MPSGraph source, builder and manifests in [HAO Graphics Stacks PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1). His [December 24 full-sync SDR test report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md) records flicker-free SDR with matching supplied 12/12 hashes, native/signature and activation output; HDR artifacts remain open. The separate X299 / Radeon VII results are documented above.
 
+### Community testing and reports
+
+Thank you to the community members whose hardware tests, reproducibility work
+and diagnostic reports help improve these projects, including contributions
+shared outside pull requests. The linked records retain their individual
+verification limits.
+
+- **[Doğan (dogansan)](https://github.com/dogansan):** Z790 / RX 6800 XT
+  hardware testing, snapshot and signature checks, and graphics diagnostics;
+  contributed the OpenCL/MPSGraph source, builder and manifests in
+  [merged Graphics Stacks PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
+  His [Full-Sync report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-24-RX6800XT-SDR.md)
+  documents flicker-free SDR; HDR artifacts remain open.
+- **[Mike (mnfesq)](https://www.insanelymac.com/forum/profile/270804-mnfesq/):**
+  Kaby/UHD 630 build and signing reproducibility reports, preserved manifests
+  and reconstruction of his X299-origin ZBook assembly. His signature-allocation
+  observations helped establish the [recovery procedure](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md).
+  His reduced shader-sampling test cases and compiler-crash evidence support
+  the ongoing UHD 630 investigation; flicker-free desktop operation is not
+  yet confirmed. [ZBook build and integration guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/ZBOOK-UHD630-BUILD.md).
+- **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
+  detailed ASUS B360 / Core i5-8400 / RX 6600 XT `26B131` configuration,
+  screenshots, installed hashes and activation output for his
+  [flicker-free Navi 23 user report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md).
+  His result uses Scoped RenderBox and his own dual weak-link synchronization
+  and MPSGraph variant; he did not test our generic Full-Sync package. Also shared
+  the [LuLu Tahoe-migration report](docs/DECEMBER-28-LULU-USER-REPORT.md) and
+  the separate [Setup Assistant workaround](docs/SETUP-BYPASS-USER-WORKAROUND.md).
+- **[artefvck](https://github.com/artefvck):** the
+  [first user-reported Ryzen desktop milestone in these projects](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md),
+  on Ryzen 5 3400G with Navi 23 and Picasso; supplied screenshots and
+  investigated the Zen+ AvatarKit/VFX setup failure in
+  [HAO-X299 issue #2](https://github.com/kgp-macPro/HAO-X299/issues/2).
+  The announced Zen+ workaround is unreviewed and post-installation remains open.
+- **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/):**
+  Z370 / Core i9-9900K / RX 6900 XT hardware testing of MPSGraph, OpenCL,
+  retained scoped RenderBox and Full-Sync, with readbacks, benchmarks and
+  detailed performance/spindump investigations. His
+  [Full-Sync user report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RX6900XT-FULL-SYNC-RESULT.md)
+  records flicker-free SDR; HDR is untested and desktop responsiveness is
+  documented separately.
+
 ## Upstream Credits
 
 - **Common RDNA3 source and targeted ports:** **[Sunneva N. Mariu/RX4Darwin](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)** and **[NullMoth](https://github.com/nullmoth/nvidia-macos-driver)** provide the v0.5.0/GEN=3 foundation; **[Helemen7/RedNavi](https://github.com/Helemen7/RedNavi)** supplies selected BSD GC11 clear-state logic and **[leolivm/Vermilion](https://github.com/leolivm/vermilion)** selected canonical queue-address handling. AMD/Linux, Mesa/AddrLib, LLVM, vit9696/Acidanthera, lythka/HAO, NullMoth/RenderBox and proshkin2019/Full-Sync retain their component credits. KGP/Codex implemented the [common HAO source candidate, proof-gated UI integration and offline checks](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RDNA3-FAMILY-BUILD.md). Original [notices and licenses](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/tools/rdna3/NOTICE.md) are retained; all Golden Gate RDNA3 hardware tests remain open.
