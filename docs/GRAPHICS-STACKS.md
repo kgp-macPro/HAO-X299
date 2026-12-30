@@ -1,5 +1,11 @@
 # Graphics support library
 
+**Already running HAO with an Intel iGPU?** Use the central
+[existing-installation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-EXISTING-HAO.md)
+before choosing a fresh-image route. The read-only HD 630/HD 5500 inventory,
+family-specific continuation and final Scoped RenderBox/Full-Sync selection
+are maintained there; no instructions or helper scripts are duplicated here.
+
 **December 29 — our first user-reported successful Ryzen desktop build:**
 [artefvck reports Navi 23 and Picasso boots on Ryzen 5 3400G](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md)
 after a Zen+-related AvatarKit/VFX workaround. Thank you for the result and

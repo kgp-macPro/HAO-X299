@@ -346,13 +346,20 @@ The [X299 source patch](../patches/0001-hao-patcher-x299-local.patch) deliberate
 For other discrete AMD GPUs, the separate [HAO Graphics Stacks support library](GRAPHICS-STACKS.md) lists source and Apple-donor starting points. Its candidate entries do not replace this X299 recipe or establish that a different GPU boots Golden Gate. The Radeon VII package supplies HAO helper source and binaries, not the complete Apple-derived driver overlay.
 
 For an **alternative AMD card or Intel HD/UHD target**, use the
+following fresh-image route only when a new or changed GPU base is needed.
+For an **existing Intel HAO installation**, begin with the
+[central continuation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-EXISTING-HAO.md);
+an already matching accelerated base does not require another image build.
+The detailed inventory and userspace-update procedure remain in Graphics Stacks.
+
+For a new target-specific image, use the
 [graphics fresh-build and snapshot map](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
 at this point in the assembly: build and verify that GPU family's HAO
 `extensions` role from its pinned Tahoe donor, register it in a *new*
 target-specific image before the final KDK merge and collection link, then
 inspect the final kexts, PCI personalities and BootKC before generating
 image-specific EFI repairs. Only after a physical accelerated boot can its
-scoped RenderBox and ring-sync userspace trials be evaluated. The X299's
+scoped RenderBox and final Full-Sync userspace updates be evaluated. The X299's
 i9-7980XE has no Intel iGPU, and this Radeon VII profile cannot serve as
 an Intel GPU EFI or physical acceleration test. The family guides identify
 the available offline roles and the still-open board integration checks.

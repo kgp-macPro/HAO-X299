@@ -1,5 +1,10 @@
 # HP ZBook Fury 17 G7: GPU role, scoped RenderBox and final Full-Sync
 
+**Existing HD 630/HD 5500 installations on other machines:** start with the
+[central Intel continuation guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-EXISTING-HAO.md),
+not this ZBook's target or repair steps. That guide is maintained in Graphics
+Stacks; it is linked here without copying its workflow or collector.
+
 This is the public continuation of mnfesq's Kaby/UHD 630 build handoff.
 It targets Golden Gate `26B131`, the verified Tahoe `25G342` donor/KDK and
 HAO Patcher `b3367205d7244fb4289a186cb487fea3f3a40235` on an Intel build host.
