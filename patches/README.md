@@ -1,5 +1,11 @@
 # X299 source patch order
 
+**Separate newer-Runtime hardware report:** [Galisrule's combined candidate](../docs/JANUARY-2-GALISRULE-CONTINUITY.md)
+uses exact d25585f source with 0003 and 0004 directly, without the Freeform
+delta. It has tester-reported wireless AirDrop and Watch results. That
+candidate keeps its own source/build and ABI boundary; it does not change
+the historical ordered chain below or qualify every feature on d25585f.
+
 The initial assembly in [the build guide](../docs/BUILD.md) uses HAO Runtime
 `5a7d3fc49758f1555042a5a6f0fb6523a56b124b`. The later physical Freeform,
 AirDrop and Apple Watch tests were developed against the **December 3 audited

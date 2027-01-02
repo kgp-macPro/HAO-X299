@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "recorded_on": "2027-01-02",
+  "status": "physical-tester-report",
+  "reporter": "galisrule",
+  "reporter_url": "https://www.insanelymac.com/forum/profile/848298-galisrule/",
+  "source": "Written private tester report relayed to KGP; no raw private messages or logs published",
+  "maintainer_hardware_reproduction": false,
+  "cleaned_results_archive_reviewed": false,
+  "wireless_event_logs_reviewed": false,
+  "system": {
+    "macos_build": "26B131",
+    "board_family": "Gigabyte Z370",
+    "cpu": "Intel Core i9-9900K",
+    "gpu": "AMD Radeon RX 6900 XT",
+    "storage": "NVMe",
+    "wifi": "BCM4360",
+    "wifi_pci_id": "14e4:43a0",
+    "bluetooth": "BCM20702B0"
+  },
+  "candidate_provenance": {
+    "runtime_source_commit": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+    "runtime_patch_order": [
+      "0003-hao-runtime-airdrop-26B131.patch",
+      "0004-hao-applekeystore-selector57-26B131.patch"
+    ],
+    "freeform_delta_applied": false,
+    "expected_build_sha256": {
+      "libhao.dylib": "b07fc5cde6e067898b1f2e347a666fa216ba112795234a1c98dba994b7d5f360",
+      "libhao_identity.dylib": "5622a92127c47d9b3b3545a86d8bba7af137cf7cc0c6dbb508ffb96a098b8643",
+      "SimpleBCM": "d6408ebbe6c3a0d2091fdb0b9aa12041ac98f24020f98cab4eeb4b2bb4a6fdbb"
+    },
+    "expected_build_hashes_are_not_new_installed_measurements": true,
+    "simplebcm": "1.2.1 custom GoldenGateX299 Debug; exact native ABI matched before preparation",
+    "functional_system_paths": [
+      "/usr/lib/hao/libhao.dylib",
+      "/usr/lib/hao/libhao_identity.dylib"
+    ],
+    "existing_graphics_and_desktop_retained": true,
+    "new_installed_hash_receipt_reviewed": false
+  },
+  "reported_results": {
+    "prepare_and_install": "completed without STOP",
+    "postboot_verification": "Combined candidate verified",
+    "prepared_usb_efi_used": true,
+    "candidate_and_fallback_retained": true,
+    "wifi": "connected, no problems noticed during the day",
+    "awdl0": "active; traffic during unplugged transfers reported",
+    "wireless_airdrop": {
+      "iphone_to_mac": {
+        "passed": 3,
+        "attempted": 3
+      },
+      "mac_to_iphone": {
+        "passed": 3,
+        "attempted": 3
+      },
+      "iphone_usb_disconnected": true,
+      "not_in_existing_collected_log_window": true
+    },
+    "earlier_transfers": {
+      "mac_to_iphone_passed": 6,
+      "iphone_to_mac_passed": 5,
+      "iphone_to_mac_initial_failure": 1,
+      "sharingd_crash_on_failure": false,
+      "usb_connected_for_at_least_last_attempt": true,
+      "directWired_reported": true,
+      "not_counted_as_wireless": true
+    },
+    "apple_watch": {
+      "passed": 4,
+      "attempted": 4,
+      "after_initial_password_login": true,
+      "two_logged_attempts_error_code": 0,
+      "two_logged_attempts_seconds_approx": 1.7,
+      "selector57_notice_reported": true
+    },
+    "sharingd_crash_free_hours_approx": 12,
+    "restarts_included": true,
+    "regressions_noticed": false
+  },
+  "support_findings": {
+    "v1_raw_logs_require_private_handling": true,
+    "v1_1_collector": "Fixed fields only; no unified logs, crash reports, EFI, transaction state or pairing records read/copied",
+    "original_snapshot_guard_retained": true,
+    "csr_requirement": "(current_boot_csr & 0x802) == 0x802; sudo alone is insufficient",
+    "ordinary_sip_enabled_tahoe_boot_will_be_refused": true,
+    "offline_maintenance_rollback_qualified": false,
+    "support_update_requires_payload_reinstall": false
+  },
+  "not_established": [
+    "necessity of custom SimpleBCM versus original 1.2.2",
+    "long-term reliability",
+    "explicit sleep/wake unlock qualification",
+    "completed physical rollback",
+    "Freeform, AirPlay and Continuity Camera on this candidate",
+    "other cards or OS builds",
+    "new GPU benchmark or HDR qualification"
+  ],
+  "project_changes": {
+    "daily_x299_changed": false,
+    "reference_runtime_graphics_or_efi_packages_changed": false,
+    "private_v1_archive_changed": false
+  },
+  "report": "docs/JANUARY-2-GALISRULE-CONTINUITY.md"
+}

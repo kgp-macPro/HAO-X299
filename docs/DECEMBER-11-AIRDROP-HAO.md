@@ -1,5 +1,11 @@
 # December 11, 2026: two-way AirDrop on physical Golden Gate X299
 
+**Later contributor result, documented January 2:** [Galisrule reports 3/3
+wireless transfers in each direction](JANUARY-2-GALISRULE-CONTINUITY.md) on a
+separate patched d25585f candidate with our SimpleBCM profile. That report
+keeps wireless and earlier USB-connected transfers separate. The historical
+X299 source chain and measurements below retain their original scope.
+
 **Result:** On the ASUS WS X299 Sage/10G with Core i9-7980XE, Radeon VII and macOS Golden Gate 27.2.1 (`26B131`), AirDrop now sends and receives files between the X299, an iPhone 18 Pro and a MacBook Pro M1. The files reached their destinations and opened. This is a physical result for the tested installation and HAO runtime, not a universal macOS 27 patch or a new release. [Three screenshots](../screenshots/README.md#december-11-two-way-airdrop-on-physical-golden-gate-x299) show the completed transfers.
 
 ## The two failures were different

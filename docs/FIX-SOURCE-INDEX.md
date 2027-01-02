@@ -1,5 +1,12 @@
 # Fixes, source and reproducibility for the physical X299
 
+**January 2 contributor follow-up:** [Galisrule's combined d25585f Continuity
+test](JANUARY-2-GALISRULE-CONTINUITY.md) reports 3/3 wireless AirDrop transfers
+in each direction, 4/4 Watch unlocks and about twelve hours without a new
+sharingd crash. Source/build pins and test limits are recorded separately from
+the daily X299. The [support update](../tools/continuity-support/README.md)
+corrects collection and maintenance guidance without changing the payloads.
+
 **December 26 addition:** [Logi Tune, OBS and Loopback/ARK camera/audio permission repair](DECEMBER-26-DEVICE-PERMISSIONS.md), with exact executed source, public build/consent guards and six-grant physical verification.
 
 **December 27 live-use follow-up:** a telephone call and a FaceTime video call
@@ -71,8 +78,8 @@ This index maps the **changes used or tested on the physical ASUS WS X299 Sage/1
 | Change and observed role | Public source or input | Reproduction and physical evidence | Status |
 | --- | --- | --- | --- |
 | HyperX QuadCast 2 and MX Brio USB host method count | [Guarded OpenCore candidate generator](../tools/usb-host-buffer/make_candidate.py) | [Exact offsets, hash and physical test](DECEMBER-10-USB-HOST-BUFFER.md) | **Recipe** only for the guarded `26B131` driver identity. |
-| Outgoing and incoming AirDrop: two HAO ABI corrections | [Patch 0003](../patches/0003-hao-runtime-airdrop-26B131.patch), [prior Freeform patch and order](../patches/README.md), [small Swift probes](../tools/airdrop-hao/error_async_cases.swift) | [Patch application boundary and physical transfers](DECEMBER-11-AIRDROP-HAO.md) | **Source**. The ordered Freeform → AirDrop source chain is now published and checked against the audited local runtime. A fully independent build and boot remain to be verified. |
-| Apple Watch Unlock: AppleKeyStore selector-57 scalar count | [Patch 0004 and order](../patches/README.md) | [One successful unlock](DECEMBER-11-APPLE-WATCH-UNLOCK.md) | **Source**. This follows the Freeform and AirDrop deltas; repeatability remains unmeasured. |
+| Outgoing and incoming AirDrop: two HAO ABI corrections | [Patch 0003](../patches/0003-hao-runtime-airdrop-26B131.patch), [historical patch order](../patches/README.md), [Swift probes](../tools/airdrop-hao/error_async_cases.swift) | [Historical X299 transfers](DECEMBER-11-AIRDROP-HAO.md), [later d25585f contributor test](JANUARY-2-GALISRULE-CONTINUITY.md) | **Source + scoped hardware reports.** Historical chain retained. A separate direct 0003/0004 candidate on d25585f passed the tester's six wireless transfers; it is not a general two-library upgrade package. |
+| Apple Watch Unlock: AppleKeyStore selector-57 scalar count | [Patch 0004 and order](../patches/README.md) | [One X299 unlock](DECEMBER-11-APPLE-WATCH-UNLOCK.md), [4/4 on the contributor candidate](JANUARY-2-GALISRULE-CONTINUITY.md) | **Source + scoped hardware reports.** The newer candidate has repeated tester-reported unlocks; long-term and explicit sleep/wake reliability remain separate. |
 | Two-way AirPlay video and audio | No separate patch; tested on the runtime carrying patch 0003 | [Two physical movie tests](DECEMBER-11-TWO-WAY-AIRPLAY.md) | **Result**, not an independently isolated fix. The AirPlay-relevant one of the two ABI changes is unknown. |
 | Two-way Screen Mirroring | [FeatureUnlock-Tahoe Screen release and source](https://github.com/kgp-macPro/FeatureUnlock-Tahoe/releases/tag/screen-t2-tahoe-golden-gate-1.4.0) | [Physical progress and limits](EXPERIMENTAL-4-PROGRESS.md) | **Upstream/separate project**; do not merge its code into HAO-X299 without its own provenance. |
 | Wireless Continuity Camera host flag | [Guarded helper source](../tools/continuity-camera-host-flag.m), [setting discovery](https://github.com/quantumaks/macos-continuity-camera-fix) | [Compile, inspect, enable, rollback and physical QuickTime/FaceTime test](DECEMBER-12-CONTINUITY-CAMERA.md) | **Recipe** for the observed host setting. Its original disabled value has not been attributed to HAO. |

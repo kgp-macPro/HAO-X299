@@ -141,6 +141,19 @@ The dated entries below preserve their results and limits as recorded at the tim
 
 ## Breaking News
 
+### January 2, 2027 · galisrule confirms wireless AirDrop and Apple Watch on d25585f
+
+Thank you, **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/)**!
+On his Z370 / RX 6900 XT / `26B131`, the combined newer-Runtime candidate with
+our SimpleBCM profile and AirDrop/Watch adaptations passed **3/3 wireless
+AirDrop transfers in each direction and 4/4 Watch unlocks**. He reports about
+twelve hours without another sharingd crash, including restarts, and no
+noticed regression. This is separate from his earlier unpatched Runtime trial.
+[Candidate provenance, results and limits](docs/JANUARY-2-GALISRULE-CONTINUITY.md).
+The [support update](tools/continuity-support/README.md) replaces the pilot's
+raw-log collector and clarifies maintenance rollback prerequisites without
+changing the successful payloads. The daily X299 and reference packages are retained.
+
 ### Runtime follow-up · galisrule's RX 6900 XT user report
 
 Thank you, **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/)**!
@@ -1287,7 +1300,10 @@ verification limits.
   detailed performance/spindump investigations. His
   [Full-Sync user report](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/RX6900XT-FULL-SYNC-RESULT.md)
   records flicker-free SDR; HDR is untested and desktop responsiveness is
-  documented separately.
+  documented separately. His later [combined Continuity test](docs/JANUARY-2-GALISRULE-CONTINUITY.md)
+  reports wireless AirDrop in both directions and repeated Apple Watch unlocks
+  on the patched d25585f candidate; he also identified the pilot collector and
+  maintenance-documentation issues.
 
 ## Upstream Credits
 

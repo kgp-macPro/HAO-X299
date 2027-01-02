@@ -1,5 +1,11 @@
 # Apple Watch Unlock on physical Golden Gate X299 — 11 December 2026
 
+**Later contributor result, documented January 2:** [Galisrule reports 4/4
+Watch unlocks](JANUARY-2-GALISRULE-CONTINUITY.md) on the separate combined
+d25585f/BCM4360 candidate, alongside wireless AirDrop in both directions.
+This does not replace the original X299 observation below or establish
+long-term or explicit sleep/wake reliability on either system.
+
 **Observed result:** After booting the guarded test snapshot and logging in once with a password, the owner locked the physical X299 and unlocked it with the paired, unlocked Apple Watch. The Watch displayed “Mac Pro – Mit dieser Apple Watch entsperrt.” This is one confirmed physical unlock on macOS Golden Gate 27.2.1 (`26B131`), not a reliability test or a universal patch.
 
 [![Apple Watch showing that it unlocked the physical X299 Mac Pro](../screenshots/images/december-11-apple-watch-unlock/apple-watch-unlocked-x299.jpg)](../screenshots/images/december-11-apple-watch-unlock/apple-watch-unlocked-x299.jpg)

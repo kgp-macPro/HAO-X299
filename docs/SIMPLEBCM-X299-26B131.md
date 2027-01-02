@@ -62,6 +62,13 @@ drivers are not published as source.
 
 ## Physical scope
 
+**Additional contributor report, documented January 2:** the same pinned
+profile was selected for galisrule after his BootKC and native-family UUIDs
+matched. He reports working Wi-Fi/AWDL, six wireless AirDrop transfers and
+four Watch unlocks with the [combined patched d25585f candidate](JANUARY-2-GALISRULE-CONTINUITY.md).
+This is an additional BCM4360 result. It does not isolate the driver from the
+Runtime changes or establish that replacing his original 1.2.2 was necessary.
+
 On this machine the kext bound the BCM943602CDP as `AirPort_BrcmNIC` on `en5`.
 A WPA3-Personal Wi-Fi join and interface-bound HTTPS test passed separately
 from Ethernet. The working wireless setup was used for AirDrop discovery,
